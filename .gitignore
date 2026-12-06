@@ -1,0 +1,7 @@
+/target
+**/target
+/formal/.lake
+keys/
+*.keypair.json
+.env
+.env.*
