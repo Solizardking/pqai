@@ -1,1 +1,109 @@
-# pqai
+# Solana PQai
+
+**Help build and test a path toward post-quantum authorization for Solana applications.**
+
+What happens when a wallet needs new cryptography? How do its owners move safely,
+keep a recovery path, and check what the program actually enforces? This is an open
+working repo for answering those questions with code, shared vectors, and reproducible tests.
+
+**Start here:** [contribution guide](CONTRIBUTING.md) · [five contribution tracks](https://github.com/Solizardking/pqai/issues) · [design](docs/design.md)
+
+## What you can use today
+
+We adapted [solana-os-pq](https://github.com/Solizardking/solana-os-pq) as the code
+foundation and preserved its Git history, Apache-2.0 license, registry, signature
+library, Lean model and test vectors. Existing crate names and wire formats remain
+unchanged so that renaming the project doesn't silently change anyone's keys.
+
+| Component | Role in PQai | Important boundary |
+|---|---|---|
+| [`registry/`](registry/) | Solana-compatible program and interface for PQ key commitments | Stores commitments; does **not** check PQ signatures. Mutations use classical authority signatures. |
+| [`signatures/`](signatures/) | Host-side SLH-DSA, Falcon/FN-DSA and ML-DSA wrappers | A host verifier is not an on-chain verifier. Exact schemes and encodings matter. |
+| [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | Six upstream proof goals remain open. Model proofs are not proofs of deployed bytes. |
+| [`integrations/pqsb`](integrations/pqsb) | Pinned [PQSB](https://github.com/Solizardking/PQSB) research and Bitcoin implementation | Bitcoin introspection/signing-work research, not a completed Solana port. |
+| [`integrations/bunker-mode`](integrations/bunker-mode) | Vault policy, recovery, receipts and host PQ checks | On-chain approval trusts an Ed25519 attester quorum; it does **not** verify PQ signatures. |
+| [`integrations/bunkr`](integrations/bunkr) | Browser-wallet / Squads multisig UI reference | Classical multisig UX, not PQ protection. Licensing needs clarification before copying code. |
+| [`integrations/molt`](integrations/molt) | From-spec Falcon verifier, fixtures and runtime research | Experimental verification profiles; signing/keygen are stubs. No production or on-chain security claim. |
+
+These modules are pinned source dependencies for collaboration. They are not yet
+wired together into one wallet. [Integration status and exact revisions](docs/integrations.md).
+
+## Run something in two minutes
+
+You need Git and Python 3.10+ for these dependency-free checks:
+
+```sh
+git clone --recurse-submodules https://github.com/Solizardking/pqai.git
+cd pqai
+python3 scripts/clawd/check_vectors.py
+python3 -m unittest discover -s tests -v
+python3 src/pqai_budget.py
+python3 scripts/check_integrations.py
+```
+
+The budget tool estimates **legacy** Solana transaction bytes. It helps ask whether
+an authorization can fit; it does not verify signatures or measure compute. Its
+example sizes are attributed draft inputs, not new cryptographic benchmarks.
+Current documentation distinguishes legacy/v0 and v1 limits; pin the format,
+client and cluster before drawing a runtime conclusion.
+
+For Rust and Lean contributors:
+
+```sh
+cargo test --workspace --all-features --release --locked --lib
+cargo test -p clawd-pq-signatures --all-features --release --locked --test vectors
+cd formal
+lake build
+lake exe conformance ../vectors/pq-key-registry-v1.json
+```
+
+[Full validation commands and limitations](docs/validation.md).
+
+## The design we're exploring
+
+Inspired by the [Bitcoin cryptography-upgrade discussion](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338):
+
+1. Commit to explicit, versioned authorization policies.
+2. Explore a PQ-only path, a hybrid path requiring both signatures, and optional
+   classical transition paths with clearly defined disabling rules.
+3. Make recovery usable before a path needs to be retired.
+4. Check the whole journey: valid authorization, state transition, and the actual
+   destination-account effect. Publish the failing cases too.
+
+This is a **Solana account/program research design**, not a Bitcoin BIP or an
+adopted Solana upgrade. **P-521 is classical ECC, not post-quantum. SHRINCS is a
+draft with nonstandard parameters, not itself a NIST-standardized algorithm.**
+The supplied article's claimed cryptanalytic breakthrough is attributed, not
+independently established here. [Sources and claim boundaries](docs/sources.md).
+
+Application-level PQ authorization also cannot replace Solana's native Ed25519
+transactions or validator cryptography by itself. A compromised program upgrade
+authority or an alternate classical spending path can undo the intended protection.
+
+## Everyone can contribute
+
+| Your interest | A useful first contribution |
+|---|---|
+| New to crypto | Improve one explanation or reproduce a pinned source/result. |
+| Solana / Rust | Add a negative authorization test or measure a pinned runtime path. |
+| Cryptography | Review assumptions, parameters, signing state, and hybrid semantics. |
+| Lean / verification | Close an explicit open goal or strengthen the code/model correspondence. |
+| Wallets / design | Make recovery, signing intent and actual trust boundaries understandable. |
+| AI tooling | Help generate reproducible tests and reviewable explanations; disclose assistance. |
+
+Pick one of the [five open tracks](https://github.com/Solizardking/pqai/issues),
+comment with a small task, then submit a focused PR. No invitation is needed to
+open an issue or PR. AI can assist contributors; it is not a source of cryptographic
+truth and never needs your wallet seed. [How to contribute](CONTRIBUTING.md).
+
+## Status and provenance
+
+Research software; experimental and unaudited. The imported upstream deployment
+records are historical claims, not a PQai deployment. This project has not deployed
+a new program or made an existing Solana account quantum-safe.
+
+Root code and original documentation: **Apache-2.0**. Included source modules retain
+their own licenses and exclusions. See [LICENSE](LICENSE), [NOTICE](NOTICE),
+[upstream README](docs/UPSTREAM-README.md), [integration licenses](docs/integrations.md),
+and [governance](GOVERNANCE.md). The Bitcoin proposal's authors and referenced
+projects are not represented as endorsing or collaborating on this adaptation.
