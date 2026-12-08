@@ -1,0 +1,17 @@
+Solana PQai
+
+This repository adapts Solizardking/solana-os-pq at
+ ef5456191c02154e5eb5504af1266f8dee128590
+under Apache License 2.0. Its history and existing attribution are retained.
+That source credits Solizardking/clawd-chain-sdk at a0c471a7 as its upstream.
+See docs/UPSTREAM-README.md for the unmodified foundation README.
+
+PQai modifies the workspace dependency/repository configuration and adds
+research design, contribution infrastructure, reproducibility checks and a
+legacy transaction-budget tool. Existing crate IDs, domains, vectors and
+cryptographic source logic are not rebranded.
+
+The Git modules under integrations/ are separate works with their own licenses.
+Their inclusion is not an endorsement, relicensing, security audit, or claim of
+runtime integration. PQSB has explicit license exclusions; bunkr has no license
+file at the recorded revision. See docs/integrations.md.
