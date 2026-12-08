@@ -64,6 +64,13 @@ unchanged so that renaming the project doesn't silently change anyone's keys.
 original PQai scaffolds, not copies of any upstream project. None are wired together
 into one wallet. [Integration status and exact revisions](docs/integrations.md).
 
+The original requested sources are also available at [`upstream/molt`](upstream/molt),
+[`upstream/bunker-mode`](upstream/bunker-mode) and [`upstream/bunkr`](upstream/bunkr),
+pinned independently from the local implementations. Clone with submodules and run
+`python3 scripts/check_upstream_pins.py` to check the source pins. Their own license
+terms and trust boundaries are recorded in [the integration guide](docs/integrations.md).
+
+
 ## Run something in two minutes
 
 You need Git and Python 3.10+ for these dependency-free checks:
@@ -127,6 +134,12 @@ authority or an alternate classical spending path can undo the intended protecti
 | Lean / verification | Close an explicit open goal or strengthen the code/model correspondence. |
 | Wallets / design | Make recovery, signing intent and actual trust boundaries understandable. |
 | AI tooling | Help generate reproducible tests and reviewable explanations; disclose assistance. |
+
+The five contribution tracks are [policy design (#1)](https://github.com/Solizardking/pqai/issues/1),
+[PQSB comparison (#2)](https://github.com/Solizardking/pqai/issues/2),
+[Molt/runtime checks (#3)](https://github.com/Solizardking/pqai/issues/3),
+[wallet recovery (#4)](https://github.com/Solizardking/pqai/issues/4), and
+[Lean proofs (#5)](https://github.com/Solizardking/pqai/issues/5).
 
 Pick one of the [five open tracks](https://github.com/Solizardking/pqai/issues),
 comment with a small task, then submit a focused PR. No invitation is needed to

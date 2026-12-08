@@ -3,8 +3,9 @@
 Help make cryptographic migration proposals understandable, testable and reviewable.
 You do not need to be a cryptographer to make a useful first contribution.
 
-This repository is a research collaboration. Its initial code estimates legacy
-transaction wire sizes; it does not sign transactions or verify post-quantum signatures.
+This collaboration builds on the solana-os-pq registry, host signature library
+and Lean model, with local policy/verifier research and pinned source modules.
+See [the integration guide](docs/integrations.md) for what each component enforces.
 
 ## Pick a starting point
 

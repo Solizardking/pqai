@@ -1,0 +1,37 @@
+name: Research proposal
+description: Propose a design question, source review or experiment.
+title: "[Research] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What question should we answer?
+      description: Explain the user or engineering problem in ordinary language.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources and assumptions
+      description: Link primary sources and exact versions. Separate confirmed facts from proposals or unresolved claims.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach and alternatives
+      description: Include failure cases and affected security or compatibility assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know this work is complete?
+      description: Give concrete review, reproduction or test criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: assistance
+    attributes:
+      label: AI assistance or conflicts of interest
+      description: Disclose material assistance, relevant affiliations or funding, if any.

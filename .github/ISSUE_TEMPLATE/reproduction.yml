@@ -1,0 +1,32 @@
+name: Reproduce a result
+description: Check a published claim or experiment independently.
+title: "[Reproduction] "
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Result being checked
+      description: Link the original source, revision and claim.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Exact setup and commands
+      description: Include versions, formats and synthetic inputs.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed output
+      description: Supply raw output or a small artifact. Redact secrets and user data.
+    validations:
+      required: true
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: What agrees, differs or remains uncertain?
+      description: Explain the practical limits of the comparison.
+    validations:
+      required: true

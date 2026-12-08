@@ -1,7 +1,9 @@
 # Security reporting
 
-Solana PQai is a research scaffold. The starter tool calculates wire budgets; it
-is not an audited wallet, custody system or post-quantum verifier.
+Solana PQai contains an experimental registry, host signature/verifier code and
+policy models. Its combined wallet/authorization layer is open research. See
+[the integration guide](docs/integrations.md) for the classical authority and
+attester boundaries that remain in the referenced prototypes.
 
 For ordinary documentation mistakes, arithmetic bugs and non-sensitive
 reproductions, open a bug or reproduction issue. Include the relevant revision,

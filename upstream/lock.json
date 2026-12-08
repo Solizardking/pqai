@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "foundation": {
+    "url": "https://github.com/Solizardking/solana-os-pq.git",
+    "commit": "ef5456191c02154e5eb5504af1266f8dee128590"
+  },
+  "modules": [
+    {
+      "name": "pqsb",
+      "path": "integrations/pqsb",
+      "url": "https://github.com/Solizardking/PQSB",
+      "commit": "4fac166eaac22ac97fdf49d3242f35451c57f1d9"
+    },
+    {
+      "name": "bunkr",
+      "path": "upstream/bunkr",
+      "url": "https://github.com/Solizardking/bunkr.git",
+      "commit": "6a1c4a64f1c6712c7585bdf748b78748a841bb34"
+    },
+    {
+      "name": "bunker-mode",
+      "path": "upstream/bunker-mode",
+      "url": "https://github.com/Solizardking/bunker-mode.git",
+      "commit": "6c862e9e2e8c85d4fa98d93ec8070e35621ae007"
+    },
+    {
+      "name": "molt",
+      "path": "upstream/molt",
+      "url": "https://github.com/Solizardking/molt.git",
+      "commit": "d311ec65f67bf5638bfb04d02d0a6478aa499a5e"
+    }
+  ]
+}

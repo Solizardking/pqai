@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -18,5 +19,21 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/gen_bitsol_vectors.py --check
       - run: python3 scripts/check_integrations.py
+      - run: python3 scripts/check_upstream_pins.py
       - run: python3 src/bitsol_vm.py demo
       - run: python3 src/pqai_budget.py
+  rust-lean-conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
+      - name: Install elan for the model's pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: cargo test -p clawd-pq-key-registry-interface --release --locked --test vectors --test lean_conformance
+        env:
+          CLAWD_REQUIRE_LEAN: "1"

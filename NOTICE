@@ -16,3 +16,8 @@ explicit exclusions. Its inclusion is not an endorsement, relicensing, security
 audit, or claim of runtime integration. integrations/molt, bunker-mode and bunkr
 are original PQai code (Apache-2.0), not copies of any upstream project.
 See docs/integrations.md.
+
+Additional source references under upstream/ are pinned Git submodules. They
+remain separate works with their own licensing. This addition also contributes
+issue/PR templates, a source-pin checker and validation notes. The local bitSOL VM,
+Python verifier, policy model, UI and existing attribution are preserved.

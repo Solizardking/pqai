@@ -25,3 +25,41 @@ project with a similar name and carry no third-party license.
 | `integrations/bunkr` | Static synthetic signing-intent page | Manual inspection only |
 
 `python3 scripts/check_integrations.py` checks the PQSB pin and runs the tests.
+
+## Original upstream repositories
+
+The local Python/UI implementations above are preserved. The original repositories
+requested for this collaboration are included separately as pinned Git submodules:
+
+| Path | Source | Pinned revision | Role and license boundary |
+|---|---|---|---|
+| `upstream/bunkr` | https://github.com/Solizardking/bunkr | `6a1c4a64f1c6712c7585bdf748b78748a841bb34` | Classical Squads browser UI reference. No license file was found at this pin; clarify permission before copying or relicensing code. |
+| `upstream/bunker-mode` | https://github.com/Solizardking/bunker-mode | `6c862e9e2e8c85d4fa98d93ec8070e35621ae007` | Rust vault/state-machine and receipt research. Apache-2.0 with its own NOTICE. |
+| `upstream/molt` | https://github.com/Solizardking/molt | `d311ec65f67bf5638bfb04d02d0a6478aa499a5e` | From-spec Rust Falcon verification profiles. Manifests declare Apache-2.0; license text was absent at this pin. |
+
+`upstream/lock.json` records these pins and the existing PQSB pin in one place.
+Run `git submodule update --init --recursive` after pulling, then
+`python3 scripts/check_upstream_pins.py` to check their URLs, indexed Git links,
+checked-out revisions, and the preserved foundation ancestry. Updates must change
+both the Git link and lock file in a reviewed commit. No submodule is silently
+compiled into the root wallet or registry.
+
+Important source-specific limits:
+
+- **bunkr** is a classical multisig interface. Its reported Clawd Chain deployment
+  status was not probed during this work. Wallet connection does not establish PQ
+  verification or protection against compromise of an alternate authority.
+- **bunker-mode** checks PQ signatures on the host. Its on-chain vault trusts
+  classical Ed25519 attesters; a colluding or forged quorum can authorize invalid
+  PQ witnesses. Watcher receipts permit detection rather than automatic prevention.
+- **Molt** has explicit historical Round 3 and SDK Falcon profiles. Key generation
+  and signing are gated/unimplemented. Its host tests and Lean acceptance lemmas do
+  not establish Rust correspondence or successful on-chain verification.
+- **PQSB** remains a Bitcoin-specific research reference with the license
+  exclusions described above. Its security targets and benchmarks are not Solana
+  measurements.
+
+These source snapshots complement the original PQai implementations; they do not
+represent a completed interoperable signing pipeline. Contributors can compare
+them through [track 3](https://github.com/Solizardking/pqai/issues/3) and prototype
+recovery through [track 4](https://github.com/Solizardking/pqai/issues/4).

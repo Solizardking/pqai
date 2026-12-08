@@ -56,3 +56,34 @@ The Rust-conformance test can be forced with `CLAWD_REQUIRE_LEAN=1`.
 - Everything here is experimental and unaudited.
 - Record the toolchain, dependency revisions, inputs and raw output when you
   report a measurement; label estimates as estimates.
+
+## Check the original source pins
+
+```sh
+git submodule update --init --recursive
+python3 scripts/check_upstream_pins.py
+```
+
+The original upstream sources live under `upstream/`, separately from the original
+PQai implementations in `integrations/`. The lock file also includes PQSB. This
+check compares source URLs, Git links, checked-out revisions and foundation ancestry;
+it does not establish runtime interoperability or audit the upstream code.
+
+## Reproduced during the contributor-onboarding update (2026-12-08)
+
+- Current Python suite: 27 tests passed; bitSOL VM vectors match the interpreter.
+- Python checker: all 4 registry cases and 4 signature entries passed.
+- Root Rust host libraries: 10 tests passed with all features enabled.
+- Registry/signature vector suites: 5 tests passed, including malformed inputs
+  and hedged-signature verification.
+- Rust/Lean comparison: 1 test passed with `CLAWD_REQUIRE_LEAN=1`.
+- Existing local Molt/bunker-mode integration tests and the original upstream
+  bunkr Node protocol/vector checks passed. All recorded source pins matched.
+
+The local Rust runs used 1.100.1, with the committed Cargo.lock; the repository's
+existing default is 1.97.1. Lean used the model's pinned 4.36.0 toolchain. The
+conformance harness now probes `lake` from `formal/`, so an elan installation with
+no global default can use that pinned toolchain. CI requires the Rust/Lean check
+with skipping disabled. The six inherited Lean `sorry` goals remain open.
+No SBF build, LiteSVM program run, live RPC/transaction or deployment was part of
+this update. The host test results do not establish on-chain PQ verification.

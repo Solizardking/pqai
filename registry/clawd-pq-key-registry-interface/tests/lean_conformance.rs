@@ -1,3 +1,4 @@
+// Modified for PQai: detect lake from the model directory with its pinned toolchain.
 //! Runs the vectors through the Lean 4 model in `formal/` (`lake exe
 //! conformance`) and checks every value the Lean model computes against the
 //! Rust implementation, computed here independently of the JSON file.
@@ -26,6 +27,8 @@ fn lake() -> Option<PathBuf> {
     candidates.into_iter().flatten().find(|p| {
         Command::new(p)
             .arg("--version")
+            // Resolve elan using this model's pinned toolchain, not a global default.
+            .current_dir(root().join("formal"))
             .output()
             .is_ok_and(|o| o.status.success())
     })

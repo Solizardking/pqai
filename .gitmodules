@@ -1,3 +1,12 @@
 [submodule "integrations/pqsb"]
 	path = integrations/pqsb
 	url = https://github.com/Solizardking/PQSB
+[submodule "upstream/bunkr"]
+	path = upstream/bunkr
+	url = https://github.com/Solizardking/bunkr.git
+[submodule "upstream/bunker-mode"]
+	path = upstream/bunker-mode
+	url = https://github.com/Solizardking/bunker-mode.git
+[submodule "upstream/molt"]
+	path = upstream/molt
+	url = https://github.com/Solizardking/molt.git
