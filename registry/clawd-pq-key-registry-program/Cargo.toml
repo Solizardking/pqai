@@ -1,0 +1,51 @@
+[package]
+name = "clawd-pq-key-registry-program"
+description = "EXPERIMENTAL: Clawd Chain post-quantum key registry on-chain program (stores commitments only; does not verify PQ signatures)."
+version = "0.1.0"
+authors = ["Clawd Chain developers"]
+repository = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+clawd-pq-key-registry-interface = { path = "../clawd-pq-key-registry-interface" }
+solana-account-info = { workspace = true }
+solana-address = { workspace = true, features = ["curve25519"] }
+solana-clock = { workspace = true, features = ["sysvar"] }
+solana-cpi = { workspace = true }
+solana-msg = { workspace = true, features = ["std"] }
+solana-program-entrypoint = { workspace = true }
+solana-program-error = { workspace = true }
+solana-rent = { workspace = true, features = ["sysvar"] }
+solana-sdk-ids = { workspace = true }
+solana-system-interface = { workspace = true, features = ["bincode"] }
+
+
+
+# Integration tests run the built SBF binary (target/deploy) in LiteSVM.
+# LiteSVM uses the crates.io Solana crates, renamed here (sv-*) to keep them
+# apart from this workspace's path crates. LiteSVM 0.18 needs Rust >= 1.97.1.
+[dev-dependencies]
+litesvm = "0.18.3"
+solana-address = { workspace = true }
+solana-instruction = { workspace = true, features = ["std"] }
+sv-account = { package = "solana-account", version = "4.3.0" }
+sv-address = { package = "solana-address", version = ">=2.7.0, <2.9" }
+sv-instruction = { package = "solana-instruction", version = "~3.5.0" }
+sv-instruction-error = { package = "solana-instruction-error", version = "2" }
+sv-keypair = { package = "solana-keypair", version = "3.1.2" }
+sv-signer = { package = "solana-signer", version = "3.0.1" }
+sv-transaction = { package = "solana-transaction", version = "4.1.5" }
+sv-transaction-error = { package = "solana-transaction-error", version = "3" }
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "clawd-pq-key-registry-interface"
+description = "EXPERIMENTAL: instruction, state and commitment encoding for a Clawd Chain post-quantum key registry program."
+version = "0.1.0"
+authors = ["Clawd Chain developers"]
+repository = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+publish = false
+
+[dependencies]
+sha2 = { workspace = true }
+solana-address = { workspace = true, features = ["curve25519", "decode", "std"] }
+solana-instruction = { workspace = true, features = ["std"] }
+solana-rent = { workspace = true }
+solana-sdk-ids = { workspace = true }
+thiserror = { workspace = true, features = ["std"] }
+
+[dev-dependencies]
+hex = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

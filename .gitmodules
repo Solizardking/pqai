@@ -1,0 +1,3 @@
+[submodule "integrations/pqsb"]
+	path = integrations/pqsb
+	url = https://github.com/Solizardking/PQSB

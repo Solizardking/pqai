@@ -1,0 +1,38 @@
+[package]
+name = "clawd-pq-signatures"
+description = "EXPERIMENTAL, UNAUDITED: scheme-agile post-quantum signatures for Clawd Chain (SLH-DSA, Falcon/FN-DSA, ML-DSA) with keys derived from an Ed25519 seed."
+version = "0.1.0"
+authors = ["Clawd Chain developers"]
+repository = { workspace = true }
+license = { workspace = true }
+edition = { workspace = true }
+publish = false
+
+[features]
+default = ["slh-dsa"]
+# Stateless hash-based signatures (FIPS 205). Conservative default.
+slh-dsa = ["dep:slh-dsa"]
+# Falcon-512 via the pure-Rust fn-dsa crate. FN-DSA (FIPS 206) is not final.
+falcon = ["dep:fn-dsa", "dep:sha3"]
+# ML-DSA-44 (FIPS 204).
+ml-dsa = ["dep:ml-dsa"]
+all-schemes = ["slh-dsa", "falcon", "ml-dsa"]
+
+[dependencies]
+clawd-pq-key-registry-interface = { path = "../registry/clawd-pq-key-registry-interface" }
+fn-dsa = { version = "0.4.0", optional = true }
+getrandom = { workspace = true }
+hkdf = "0.12.4"
+ml-dsa = { version = "0.1.2", optional = true }
+sha2 = { workspace = true }
+sha3 = { workspace = true, optional = true }
+slh-dsa = { version = "0.2.0", optional = true }
+thiserror = { workspace = true, features = ["std"] }
+zeroize = { version = "1.8", features = ["zeroize_derive"] }
+
+[dev-dependencies]
+hex = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
