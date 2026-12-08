@@ -21,11 +21,8 @@ Checks the PQSB pin and runs the `molt` (Falcon verifier) and `bunker-mode` test
 
 ## Rust
 
-Known issue: the full workspace does not resolve (the program crate's `litesvm`
-dev-dependency conflicts with the pinned Solana crates, and there is no
-`Cargo.lock`), so `--locked` commands fail. The signatures crate builds in a
-workspace without the program crate; run
-`cargo test -p clawd-pq-signatures --all-features --release --test vectors` there.
+Toolchain: Rust 1.97.1 (pinned in `rust-toolchain.toml`; LiteSVM 0.18 needs it).
+`Cargo.lock` is committed, so `--locked` works.
 
 ```sh
 cargo test --workspace --all-features --release --locked --lib
@@ -35,6 +32,10 @@ Unit tests and signature vectors. Requires a Rust toolchain compatible with the
 workspace. Registry interface tests: `registry/clawd-pq-key-registry-interface/tests/{vectors,lean_conformance}.rs`;
 program tests: `registry/clawd-pq-key-registry-program/tests/litesvm.rs`.
 A passing host test is not on-chain verification.
+
+The LiteSVM integration tests (`cargo test -p clawd-pq-key-registry-program --test litesvm`)
+build the SBF binary first and need `cargo-build-sbf` from the Agave/Solana CLI.
+`lean_conformance` skips when `lake` is missing unless `CLAWD_REQUIRE_LEAN=1`.
 
 ## Lean
 

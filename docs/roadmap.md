@@ -13,9 +13,7 @@ see [sources](sources.md).
 
 ## Near-term housekeeping
 
-- Resolve the Cargo workspace: `registry/clawd-pq-key-registry-program` dev-depends
-  on `litesvm`, whose Solana crate versions conflict with the workspace pins, and
-  there is no `Cargo.lock`. The signatures crate builds on its own.
+- Run the LiteSVM integration tests in CI (needs `cargo-build-sbf`) and the Lean build.
 - Grow the `molt`, `bunker-mode` and `bunkr` scaffolds (see issues #3 and #4).
 
 ## Not planned here
