@@ -5,3 +5,5 @@ keys/
 *.keypair.json
 .env
 .env.*
+__pycache__/
+*.pyc
