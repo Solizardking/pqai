@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bitSOL VM cypherpunk poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#00E5FF}a:hover{color:#8AF3FF}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1000px; box-sizing: border-box; padding: 56px 64px; background: #050607; color: #D9E4DD; font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 28px">
+
+<div style="display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: #8C9A92; letter-spacing: 0.04em; border-bottom: 1px dashed #2A3330; padding-bottom: 12px">
+<span><span style="color: {{accent}}">■</span> PQai // bitSOL VM // policy/v1</span>
+<span>commit 0x1f8bd56c…444e290940</span>
+<span>BTC · SOL · ZEC · ETH</span>
+</div>
+
+<section style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 14px; color: {{accent}}; letter-spacing: 0.14em">&gt; POST-QUANTUM AUTHORIZATION, ONE BYTECODE</div>
+<h1 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 112px; line-height: 1; letter-spacing: -0.03em; color: #F2F7F4">bitSOL VM<span style="color: {{accent}}">_</span></h1>
+<div style="font-size: 24px; line-height: 34px; color: #F2F7F4; max-width: 760px">Don't trust. Verify. Then lint the escape hatch.</div>
+<div style="font-size: 15px; line-height: 24px; color: #A9B8B0; max-width: 760px">One canonical policy, one 32-byte commitment, the same meaning on every chain. The lint finds every height where classical keys alone can still move the coins.</div>
+<div style="font-size: 14px; line-height: 22px; color: #8C9A92; border-left: 2px solid #2A3330; padding-left: 14px; margin-top: 4px">"Cypherpunks write code."<br>Eric Hughes, A Cypherpunk's Manifesto, 1993</div>
+</div>
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-radius: 4px; padding: 20px 22px; font-size: 14px; line-height: 22px; color: #C9D6CF; white-space: pre">-----BEGIN BITSOL POLICY-----
+Version: bitsol-vm/policy/v1
+Text: hybrid → PQ-only → recovery
+
+4253564d0103030203050084d717000000000101800101000202
+060084d7170000000001010002020600b1081900000000011000
+-----END BITSOL POLICY-----
+<span style="color: #8C9A92">sha256(domain ‖ policy) =</span>
+<span style="color: {{accent}}">1f8bd56c815c66060bdffdd9d79c9f0c
+79f536e78d7ebe3eea3897444e290940</span></div>
+</section>
+
+<section aria-label="Chains" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #F7931A; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; color: #F7931A">Bitcoin</span><span style="font-size: 12px; color: #8C9A92">chain(1)</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">today</span> secp256k1 ECDSA / Schnorr</div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> BIP-360 (P2MR) draft, not activated</div>
+<div style="font-size: 12px; color: #8C9A92">clock: block height</div>
+</div>
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #14F195; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; color: #14F195">Solana</span><span style="font-size: 12px; color: #8C9A92">chain(2)</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">today</span> Ed25519</div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> PQ key registry (PQai) on a phased path</div>
+<div style="font-size: 12px; color: #8C9A92">clock: slot</div>
+</div>
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #F4B728; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; color: #F4B728">Zcash</span><span style="font-size: 12px; color: #8C9A92">chain(3)</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">today</span> RedPallas (Orchard)</div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> ZIP 2005 quantum recoverability, draft</div>
+<div style="font-size: 12px; color: #8C9A92">clock: block height</div>
+</div>
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #8FA4F3; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; color: #8FA4F3">Ethereum</span><span style="font-size: 12px; color: #8C9A92">chain(4)</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">today</span> secp256k1 ECDSA</div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> EIP-8052 Falcon / EIP-8051 ML-DSA, drafts</div>
+<div style="font-size: 12px; color: #8C9A92">clock: block number</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; flex: 1 1 auto">
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-radius: 4px; padding: 16px 20px; font-size: 14px; line-height: 24px; color: #C9D6CF">
+<div><span style="color: {{accent}}">$</span> python3 src/bitsol_vm.py demo</div>
+<div>any(sig(ed25519), sig(fn-dsa-512)) <span style="color: #FF6B6B">…… OPEN forever</span></div>
+<div>bitcoin: schnorr until 1,000,000 <span style="color: #FFC857">…… CLOSES at 1,000,000</span></div>
+<div>hybrid → falcon-512 → slh-dsa recovery <span style="color: {{accent}}">…… CLOSED</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-size: 13px; color: #8C9A92; text-align: right">
+<span style="font-size: 15px; color: #F2F7F4">github.com/Solizardking/pqai</span>
+<span>Discrete-log signatures fall to Shor.</span>
+<span>Hash and lattice keys are the way out.</span>
+</div>
+</section>
+
+<footer style="font-size: 11px; line-height: 16px; color: #7F8C85; border-top: 1px dashed #2A3330; padding-top: 10px">Chain names and colours identify networks only; PQai is not affiliated with or endorsed by any of them. Chain PQ paths are third-party proposals as of 2026-12-08. Reference interpreter: verifies no signature, runs on no chain. Unaudited.</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#00E5FF","options":["#00E5FF","#3CFF9A","#C792FF"]},"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#00E5FF' };
+}
+}
+</script>
+</body>
+</html>

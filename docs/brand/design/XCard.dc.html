@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bitSOL VM social card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:#00E5FF}a:hover{color:#8AF3FF}
+</style>
+</helmet>
+<div style="width: 1200px; height: 675px; box-sizing: border-box; padding: 52px 56px; background: #050607; color: #D9E4DD; font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #8C9A92">
+<span><span style="font-family: 'Space Mono', monospace; font-weight: 700; color: #F2F7F4">bS<span style="color: {{accent}}">_</span></span>  PQai // bitSOL VM</span>
+<span>github.com/Solizardking/pqai</span>
+</div>
+
+<h1 style="margin: 0; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 50px; line-height: 1.1; letter-spacing: -0.02em; color: #F2F7F4">Is your quantum migration leaving a back door open<span style="color: {{accent}}">?</span></h1>
+
+<div style="background: #0B0F0E; border: 1px solid #2A3330; border-radius: 4px; padding: 16px 20px; font-size: 16px; line-height: 26px; color: #C9D6CF">
+<div><span style="color: {{accent}}">$</span> python3 src/bitsol_vm.py lint "any(sig(ed25519), sig(fn-dsa-512))"</div>
+<div>solana   escape hatch <span style="color: #FF6B6B">OPEN</span>  classical keys alone authorize forever</div>
+<div><span style="color: {{accent}}">$</span> python3 src/bitsol_vm.py demo</div>
+<div>bitcoin  escape hatch <span style="color: #FFC857">CLOSES</span> at block 1,000,000 · solana <span style="color: {{accent}}">CLOSED</span></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: auto">
+<div style="border-top: 4px solid #F7931A; padding-top: 8px; font-size: 14px"><b style="color: #F7931A">Bitcoin</b> <span style="color: #8C9A92">block height</span></div>
+<div style="border-top: 4px solid #14F195; padding-top: 8px; font-size: 14px"><b style="color: #14F195">Solana</b> <span style="color: #8C9A92">slot</span></div>
+<div style="border-top: 4px solid #F4B728; padding-top: 8px; font-size: 14px"><b style="color: #F4B728">Zcash</b> <span style="color: #8C9A92">block height</span></div>
+<div style="border-top: 4px solid #8FA4F3; padding-top: 8px; font-size: 14px"><b style="color: #8FA4F3">Ethereum</b> <span style="color: #8C9A92">block number</span></div>
+</div>
+
+<div style="font-size: 12px; line-height: 16px; color: #7F8C85">One policy, one 32-byte commitment, exact lint. Reference interpreter; unaudited. Not affiliated with any chain named.</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#00E5FF","options":["#00E5FF","#3CFF9A","#C792FF"]},"$preview":{"width":1200,"height":675}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#00E5FF' };
+}
+}
+</script>
+</body>
+</html>

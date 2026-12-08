@@ -6,7 +6,7 @@ What happens when a wallet needs new cryptography? How do its owners move safely
 keep a recovery path, and check what the program actually enforces? This is an open
 working repo for answering those questions with code, shared vectors, and reproducible tests.
 
-**Start here:** [contribution guide](CONTRIBUTING.md) · [five contribution tracks](https://github.com/Solizardking/pqai/issues) · [design](docs/design.md) · [cross-chain convergence](docs/convergence.md)
+**Start here:** [contribution guide](CONTRIBUTING.md) · [five contribution tracks](https://github.com/Solizardking/pqai/issues) · [design](docs/design.md) · [cross-chain convergence](docs/convergence.md) · [poster + brand kit](docs/brand/)
 
 [![checks](https://github.com/Solizardking/pqai/actions/workflows/ci.yml/badge.svg)](https://github.com/Solizardking/pqai/actions/workflows/ci.yml)
 
