@@ -13,11 +13,10 @@ see [sources](sources.md).
 
 ## Near-term housekeeping
 
-- Import the integration modules named in the README (`molt`, `bunker-mode`,
-  `bunkr`) once their licenses and pinned revisions are confirmed; `bunkr` has
-  no license file at the recorded revision.
-- Add the legacy transaction wire-budget tool and tests that CONTRIBUTING.md
-  describes (`src/pqai_budget.py`).
+- Resolve the Cargo workspace: `registry/clawd-pq-key-registry-program` dev-depends
+  on `litesvm`, whose Solana crate versions conflict with the workspace pins, and
+  there is no `Cargo.lock`. The signatures crate builds on its own.
+- Grow the `molt`, `bunker-mode` and `bunkr` scaffolds (see issues #3 and #4).
 
 ## Not planned here
 

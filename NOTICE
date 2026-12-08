@@ -11,7 +11,8 @@ research design, contribution infrastructure, reproducibility checks and a
 legacy transaction-budget tool. Existing crate IDs, domains, vectors and
 cryptographic source logic are not rebranded.
 
-The Git modules under integrations/ are separate works with their own licenses.
-Their inclusion is not an endorsement, relicensing, security audit, or claim of
-runtime integration. PQSB has explicit license exclusions; bunkr has no license
-file at the recorded revision. See docs/integrations.md.
+integrations/pqsb is a Git submodule: a separate work with its own license and
+explicit exclusions. Its inclusion is not an endorsement, relicensing, security
+audit, or claim of runtime integration. integrations/molt, bunker-mode and bunkr
+are original PQai code (Apache-2.0), not copies of any upstream project.
+See docs/integrations.md.
