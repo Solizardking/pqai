@@ -32,14 +32,13 @@ solana-system-interface = { workspace = true, features = ["bincode"] }
 
 
 # Integration tests run the built SBF binary (target/deploy) in LiteSVM.
-# LiteSVM uses the crates.io Solana crates, renamed here (sv-*) to keep them
-# apart from this workspace's path crates. LiteSVM 0.18 needs Rust >= 1.97.1.
+# LiteSVM uses crates.io Solana crates; the ones that differ in major version are renamed (sv-*).
+# solana-address is shared: the workspace pin must stay within LiteSVM's range (>=2.7,<2.9).
 [dev-dependencies]
 litesvm = "0.18.3"
 solana-address = { workspace = true }
 solana-instruction = { workspace = true, features = ["std"] }
 sv-account = { package = "solana-account", version = "4.3.0" }
-sv-address = { package = "solana-address", version = ">=2.7.0, <2.9" }
 sv-instruction = { package = "solana-instruction", version = "~3.5.0" }
 sv-instruction-error = { package = "solana-instruction-error", version = "2" }
 sv-keypair = { package = "solana-keypair", version = "3.1.2" }

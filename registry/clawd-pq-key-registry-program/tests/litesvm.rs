@@ -14,7 +14,7 @@ use {
     clawd_pq_key_registry_program::processor::error_code,
     litesvm::LiteSVM,
     sv_account::Account,
-    sv_address::Address,
+    solana_address::Address,
     sv_instruction::{AccountMeta, Instruction},
     sv_instruction_error::InstructionError,
     sv_keypair::Keypair,
