@@ -1,0 +1,547 @@
+{
+  "description": "bitSOL VM v1 policy vectors. Reference interpreter: src/bitsol_vm.py. 'verified' lists schemes the caller has already verified; the VM verifies no signatures. Intervals are [lo, hi) with null meaning unbounded.",
+  "domain": "bitsol-vm/policy/v1",
+  "policies": [
+    {
+      "name": "either",
+      "text": "any(sig(ed25519), sig(fn-dsa-512))",
+      "policy_hex": "4253564d010302010180010100",
+      "commitment": "855b037b6821f1ab5d9049d485f20c9739296d7c65393eaa27c8792506957f0d",
+      "cases": [
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [],
+          "authorized": false
+        },
+        {
+          "chain": "bitcoin",
+          "height": 0,
+          "verified": [
+            "secp256k1-schnorr"
+          ],
+          "authorized": false
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "solana",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [
+            [
+              0,
+              null
+            ]
+          ],
+          "pq_unreachable": []
+        }
+      ]
+    },
+    {
+      "name": "hybrid-then-pq-with-recovery",
+      "text": "any(all(before(400000000), sig(ed25519), sig(fn-dsa-512)), all(after(400000000), sig(fn-dsa-512)), all(after(420000000), sig(slh-dsa-sha2-128s)))",
+      "policy_hex": "4253564d0103030203050084d717000000000101800101000202060084d7170000000001010002020600b1081900000000011000",
+      "commitment": "1f8bd56c815c66060bdffdd9d79c9f0c79f536e78d7ebe3eea3897444e290940",
+      "cases": [
+        {
+          "chain": "solana",
+          "height": 399999999,
+          "verified": [
+            "ed25519",
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 399999999,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 399999999,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 400000000,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 400000000,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 419999999,
+          "verified": [
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 420000000,
+          "verified": [
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": true
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        },
+        {
+          "chain": "solana",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              400000000
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cross-chain",
+      "text": "any(all(chain(bitcoin), before(1000000), sig(secp256k1-schnorr)), all(chain(bitcoin), sig(slh-dsa-sha2-128s)), all(chain(solana), sig(fn-dsa-512)))",
+      "policy_hex": "4253564d010303020307010540420f00000000000103800202070101100002020702010100",
+      "commitment": "a3a553aedd50756942475fc310281ec1098ef09d490a1264ac099556c79c9aac",
+      "cases": [
+        {
+          "chain": "bitcoin",
+          "height": 999999,
+          "verified": [
+            "secp256k1-schnorr"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "bitcoin",
+          "height": 1000000,
+          "verified": [
+            "secp256k1-schnorr"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "bitcoin",
+          "height": 1000000,
+          "verified": [
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [
+            "secp256k1-schnorr"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "ethereum",
+          "height": 0,
+          "verified": [
+            "fn-dsa-512",
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": false
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [
+            [
+              0,
+              1000000
+            ]
+          ],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "solana",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "threshold-2-of-3",
+      "text": "thresh(2, sig(ed25519), sig(fn-dsa-512), sig(ml-dsa-44))",
+      "policy_hex": "4253564d01040203010180010100012000",
+      "commitment": "8247ce0481e84c4ab78f5e00109cb17132adb3ce2d90022783cfa0d13a2c5b46",
+      "cases": [
+        {
+          "chain": "tempo",
+          "height": 7,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "tempo",
+          "height": 7,
+          "verified": [
+            "ed25519",
+            "ml-dsa-44"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "tempo",
+          "height": 7,
+          "verified": [
+            "fn-dsa-512",
+            "ml-dsa-44"
+          ],
+          "authorized": true
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "solana",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [],
+          "pq_unreachable": []
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [],
+          "pq_unreachable": []
+        }
+      ]
+    },
+    {
+      "name": "zcash-orchard-hybrid",
+      "text": "all(chain(zcash), sig(redpallas), sig(slh-dsa-shake-128s))",
+      "policy_hex": "4253564d0102030703010580011100",
+      "commitment": "979d28e3b15281a65dfeb9ac2b33429669056fb14d9168a006bd7eb4ceec1458",
+      "cases": [
+        {
+          "chain": "zcash",
+          "height": 3000000,
+          "verified": [
+            "redpallas"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "zcash",
+          "height": 3000000,
+          "verified": [
+            "redpallas",
+            "slh-dsa-shake-128s"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "midnight",
+          "height": 3000000,
+          "verified": [
+            "redpallas",
+            "slh-dsa-shake-128s"
+          ],
+          "authorized": false
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "solana",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              null
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "why": "bad magic",
+      "policy_hex": "4253564e01010100"
+    },
+    {
+      "why": "bad version",
+      "policy_hex": "4253564d02010100"
+    },
+    {
+      "why": "truncated sig",
+      "policy_hex": "4253564d010101"
+    },
+    {
+      "why": "trailing byte",
+      "policy_hex": "4253564d0101010000"
+    },
+    {
+      "why": "unknown opcode",
+      "policy_hex": "4253564d0108"
+    },
+    {
+      "why": "empty all",
+      "policy_hex": "4253564d010200"
+    },
+    {
+      "why": "threshold k=0",
+      "policy_hex": "4253564d01040001010100"
+    },
+    {
+      "why": "threshold k>n",
+      "policy_hex": "4253564d01040201010100"
+    },
+    {
+      "why": "17 children",
+      "policy_hex": "4253564d010311010100010100010100010100010100010100010100010100010100010100010100010100010100010100010100010100010100"
+    }
+  ]
+}

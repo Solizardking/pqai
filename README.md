@@ -6,7 +6,41 @@ What happens when a wallet needs new cryptography? How do its owners move safely
 keep a recovery path, and check what the program actually enforces? This is an open
 working repo for answering those questions with code, shared vectors, and reproducible tests.
 
-**Start here:** [contribution guide](CONTRIBUTING.md) · [five contribution tracks](https://github.com/Solizardking/pqai/issues) · [design](docs/design.md)
+**Start here:** [contribution guide](CONTRIBUTING.md) · [five contribution tracks](https://github.com/Solizardking/pqai/issues) · [design](docs/design.md) · [cross-chain convergence](docs/convergence.md)
+
+[![checks](https://github.com/Solizardking/pqai/actions/workflows/ci.yml/badge.svg)](https://github.com/Solizardking/pqai/actions/workflows/ci.yml)
+
+## Is your wallet's quantum migration leaving a back door open?
+
+Bitcoin, Solana, Zcash, Ethereum, Tempo and Midnight are all converging on the same
+plan: commit to PQ keys early, run hybrid for a while, close the classical path on a
+schedule, keep a recovery key. The **bitSOL VM** writes that plan down once, as one
+canonical ~50-byte policy with one 32-byte commitment, and **lints it for escape
+hatches** on every chain. No dependencies, ten seconds:
+
+```sh
+python3 src/bitsol_vm.py demo
+```
+
+```text
+== naive 'either' transition (common first attempt)
+   policy:     any(sig(ed25519), sig(fn-dsa-512))
+   solana    escape hatch OPEN    classical keys alone authorize from slot 0 onward (forever)
+
+== hybrid until slot 400,000,000, then PQ-only, SLH-DSA recovery after 420,000,000
+   solana    escape hatch CLOSED  no height lets classical keys alone authorize
+               liveness gap: PQ keys alone cannot authorize slot 0 up to 400,000,000
+
+== cross-chain: Bitcoin keeps Schnorr until block 1,000,000; Solana is PQ-only now
+   bitcoin   escape hatch CLOSES  classical-only path ends at block height 1,000,000
+   solana    escape hatch CLOSED  no height lets classical keys alone authorize
+```
+
+Lint your own: `python3 src/bitsol_vm.py lint "any(all(before(1000), sig(ed25519)), sig(ml-dsa-44))"`.
+The lint is exact, not heuristic, and the [vectors](vectors/bitsol-vm-v1.json) pin
+the wire format. It is a **reference interpreter**: it verifies no signature and
+runs on no chain. Where each chain stands and how a commitment could be anchored
+there: [convergence](docs/convergence.md).
 
 ## What you can use today
 
@@ -20,6 +54,7 @@ unchanged so that renaming the project doesn't silently change anyone's keys.
 | [`registry/`](registry/) | Solana-compatible program and interface for PQ key commitments | Stores commitments; does **not** check PQ signatures. Mutations use classical authority signatures. |
 | [`signatures/`](signatures/) | Host-side SLH-DSA, Falcon/FN-DSA and ML-DSA wrappers | A host verifier is not an on-chain verifier. Exact schemes and encodings matter. |
 | [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | Six upstream proof goals remain open. Model proofs are not proofs of deployed bytes. |
+| [`src/bitsol_vm.py`](src/bitsol_vm.py) + [`vectors/bitsol-vm-v1.json`](vectors/bitsol-vm-v1.json) | bitSOL VM: canonical cross-chain PQ policy bytecode, commitment, evaluator and exact escape-hatch/liveness lint | Takes already-verified schemes as input; verifies no signature, binds no message, runs on no chain. |
 | [`integrations/pqsb`](integrations/pqsb) | Pinned [PQSB](https://github.com/Solizardking/PQSB) research and Bitcoin implementation | Bitcoin introspection/signing-work research, not a completed Solana port. |
 | [`integrations/bunker-mode`](integrations/bunker-mode) | Original PQai model of vault policy modes, attester quorum, timelocked recovery and receipts | On-chain approval trusts an Ed25519 attester quorum; it does **not** verify PQ signatures. |
 | [`integrations/bunkr`](integrations/bunkr) | Original synthetic signing-intent reference page | Classical multisig UX, not PQ protection. Not the upstream bunkr; no code copied. |
@@ -39,6 +74,7 @@ cd pqai
 python3 scripts/clawd/check_vectors.py
 python3 -m unittest discover -s tests -v
 python3 src/pqai_budget.py
+python3 src/bitsol_vm.py demo
 python3 scripts/check_integrations.py
 ```
 
