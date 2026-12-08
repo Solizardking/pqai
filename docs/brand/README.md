@@ -19,6 +19,16 @@ The `.dc.html` files are Design canvas sources. They expect the canvas runtime
 (`support.js`), which is not vendored here, so open them in a Design canvas or
 export from there rather than straight from a browser.
 
+The standalone PDF can also be generated from the repository root with
+Python 3, ReportLab and DejaVu Sans Mono:
+
+```sh
+python3 docs/brand/render-bitsol-poster.py docs/brand/bitsol-vm-poster.pdf
+```
+
+The poster uses a color-only claw illustration, not chain logos. Its
+example slots and lint results describe a sample policy, not live activation.
+
 ## Mark and wordmark
 
 - Mark: `bS_` in Space Mono 700, cursor in Signal. Minimum 32 px.
