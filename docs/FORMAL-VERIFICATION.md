@@ -83,11 +83,11 @@ Status as of this commit (✅ proved in Lean, ⏳ `sorry`, left for the prover).
 | `Serialization.leBytes_length`, `flatMap_leBytes_length`, `validateSchemes_length` | helper lemmas | ✅ |
 | `Serialization.encode_length` | a well-formed record packs to exactly 120 bytes | ✅ |
 | `Serialization.decode_length` | `unpack` accepts only 120-byte inputs | ✅ |
-| `Serialization.readLe_leBytes` | little-endian round trip | ⏳ |
-| `Serialization.decode_encode` | `unpack(pack(r)) = r` for well-formed `r` | ⏳ |
-| `Serialization.encode_decode` | `pack(unpack(b)) = b` (canonical encoding) | ⏳ |
-| `Serialization.decode_wf` | decoded records are well formed | ⏳ |
-| `Serialization.unpack_pack` | instruction round trip | ⏳ |
+| `Serialization.readLe_leBytes` | little-endian round trip | ✅ |
+| `Serialization.decode_encode` | `unpack(pack(r)) = r` for well-formed `r` | ✅ |
+| `Serialization.encode_decode` | `pack(unpack(b)) = b` (canonical encoding) | ✅ |
+| `Serialization.decode_wf` | decoded records are well formed | ✅ |
+| `Serialization.unpack_pack` | instruction round trip | ✅ |
 
 **Refund property.** Remove transfers the record account's entire balance to
 the owner, which is ≥ the stored deposit (`processor.rs:159`). The balance can
@@ -119,7 +119,7 @@ verify Lean-only projects. An Aristotle run over these Rust crates is recorded
 in the clawd-chain-sdk history (run `53cc44c7`): **0 proved / 0 refuted / 12
 unresolved** — that run neither proved nor refuted any property. The Lean model
 in `formal/` is hand-written and is the standing proof artifact; its open
-goals are exactly the six `sorry`s in the table above.
+goals are the `sorry`s marked ⏳ in the table above.
 
 ---
 
