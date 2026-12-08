@@ -74,12 +74,12 @@ Status as of this commit (✅ proved in Lean, ⏳ `sorry`, left for the prover).
 | `Theorems.replace_updated_slot_monotone` | with a monotonic clock, `updated_slot` only increases | ✅ |
 | `Theorems.remove_deletes` | Remove deletes the record | ✅ |
 | `Theorems.remove_requires_record` | Remove needs an existing record naming the signer | ✅ |
-| `Theorems.remove_transfers_entire_balance` | **Remove refund property:** Remove transfers the record account's entire balance to the owner, which is ≥ the stored deposit (record account ends at 0; uses the `DepositBacked` invariant) | ✅ (given `DepositBacked`, whose preservation is ⏳) |
+| `Theorems.remove_transfers_entire_balance` | **Remove refund property:** Remove transfers the record account's entire balance to the owner, which is ≥ the stored deposit (record account ends at 0; uses the `DepositBacked` invariant) | ✅ (given `DepositBacked`, whose preservation is ✅ below) |
 | `Theorems.remove_refunds_balance` | balance part: owner gains the record account's whole balance, record account ends at 0 | ✅ |
 | `Theorems.remove_refunds_exactly_deposit` | corollary: refund = stored deposit exactly when the balance equals the deposit | ✅ |
 | `Theorems.step_conserves_lamports` | lamports conserved between signer and PDA | ✅ |
 | `Theorems.step_preserves_records_bound` | invariant: every record names its owner | ✅ |
-| `Theorems.step_preserves_deposit_backed` | invariant: every record's PDA holds ≥ its deposit (PDA injective, PDAs never sign) | ⏳ |
+| `Theorems.step_preserves_deposit_backed` | invariant: every record's PDA holds ≥ its deposit (PDA injective, PDAs never sign) | ✅ |
 | `Serialization.leBytes_length`, `flatMap_leBytes_length`, `validateSchemes_length` | helper lemmas | ✅ |
 | `Serialization.encode_length` | a well-formed record packs to exactly 120 bytes | ✅ |
 | `Serialization.decode_length` | `unpack` accepts only 120-byte inputs | ✅ |
