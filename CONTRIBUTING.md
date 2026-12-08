@@ -29,6 +29,7 @@ From the repository root:
 
 ```sh
 python3 src/pqai_budget.py
+python3 src/bitsol_vm.py demo
 python3 -m unittest discover -s tests -v
 ```
 

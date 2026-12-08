@@ -9,6 +9,7 @@ see [sources](sources.md).
 | PQSB comparison | A sourced table of what transfers from Bitcoin introspection research and what does not | #2 |
 | Runtime verification | A reproducible report of a Falcon verifier's behaviour and measured cost on a pinned runtime | #3 |
 | Wallet recovery | A recovery-flow spec and negative tests against the registry | #4 |
+| Cross-chain policy | bitSOL VM: a reviewed v1 encoding, a Lean model of `evaluate` and the lint, and one chain prototype that verifies PQ signatures then evaluates the policy | new |
 | Lean proofs | The six open `sorry` goals closed, or shown to need changed statements | #5 |
 
 ## Near-term housekeeping
