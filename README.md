@@ -21,12 +21,13 @@ unchanged so that renaming the project doesn't silently change anyone's keys.
 | [`signatures/`](signatures/) | Host-side SLH-DSA, Falcon/FN-DSA and ML-DSA wrappers | A host verifier is not an on-chain verifier. Exact schemes and encodings matter. |
 | [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | Six upstream proof goals remain open. Model proofs are not proofs of deployed bytes. |
 | [`integrations/pqsb`](integrations/pqsb) | Pinned [PQSB](https://github.com/Solizardking/PQSB) research and Bitcoin implementation | Bitcoin introspection/signing-work research, not a completed Solana port. |
-| [`integrations/bunker-mode`](integrations/bunker-mode) | Vault policy, recovery, receipts and host PQ checks | On-chain approval trusts an Ed25519 attester quorum; it does **not** verify PQ signatures. |
-| [`integrations/bunkr`](integrations/bunkr) | Browser-wallet / Squads multisig UI reference | Classical multisig UX, not PQ protection. Licensing needs clarification before copying code. |
-| [`integrations/molt`](integrations/molt) | From-spec Falcon verifier, fixtures and runtime research | Experimental verification profiles; signing/keygen are stubs. No production or on-chain security claim. |
+| [`integrations/bunker-mode`](integrations/bunker-mode) | Original PQai model of vault policy modes, attester quorum, timelocked recovery and receipts | On-chain approval trusts an Ed25519 attester quorum; it does **not** verify PQ signatures. |
+| [`integrations/bunkr`](integrations/bunkr) | Original synthetic signing-intent reference page | Classical multisig UX, not PQ protection. Not the upstream bunkr; no code copied. |
+| [`integrations/molt`](integrations/molt) | Original pure-Python FN-DSA-512 verifier, checked against the repo vector and `fn-dsa` 0.4.0 intermediates | Verification only, draft profile, variable-time. No production or on-chain security claim. |
 
-These modules are pinned source dependencies for collaboration. They are not yet
-wired together into one wallet. [Integration status and exact revisions](docs/integrations.md).
+`integrations/pqsb` is a pinned Git submodule. `molt`, `bunker-mode` and `bunkr` are
+original PQai scaffolds, not copies of any upstream project. None are wired together
+into one wallet. [Integration status and exact revisions](docs/integrations.md).
 
 ## Run something in two minutes
 

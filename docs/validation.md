@@ -12,7 +12,20 @@ instruction data, record bytes and HKDF-SHA512 seed derivation from the JSON
 vectors alone. Expected: `checked 4 registry cases and 4 signature entries: OK`.
 It does **not** recheck PDA addresses or PQ public keys/signatures.
 
+## Integrations
+
+```sh
+python3 scripts/check_integrations.py
+```
+Checks the PQSB pin and runs the `molt` (Falcon verifier) and `bunker-mode` tests.
+
 ## Rust
+
+Known issue: the full workspace does not resolve (the program crate's `litesvm`
+dev-dependency conflicts with the pinned Solana crates, and there is no
+`Cargo.lock`), so `--locked` commands fail. The signatures crate builds in a
+workspace without the program crate; run
+`cargo test -p clawd-pq-signatures --all-features --release --test vectors` there.
 
 ```sh
 cargo test --workspace --all-features --release --locked --lib
