@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bitSOL VM for PQai</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070B16}
+a{color:#7FE7DA}a:hover{color:#B5F3EB}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1040px; box-sizing: border-box; padding: 56px; background: #0B1020; color: #E8ECF5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: {{pq}}">PQai · bitSOL VM · v1</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; letter-spacing: -0.01em; max-width: 1080px">One post-quantum policy. One 32-byte commitment. Every chain.</h1>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; color: #B7C0D4">
+<span style="padding: 6px 12px; border: 1px solid #26314D; border-radius: 999px">1 · Commit to PQ keys early</span>
+<span style="padding: 6px 12px; border: 1px solid #26314D; border-radius: 999px">2 · Hybrid first</span>
+<span style="padding: 6px 12px; border: 1px solid #26314D; border-radius: 999px">3 · Close the classical path on a schedule</span>
+<span style="padding: 6px 12px; border: 1px solid #26314D; border-radius: 999px">4 · Keep a recovery key alive</span>
+</div>
+</div>
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; padding-top: 30px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; background: #121A2E; border: 1px solid #26314D; border-radius: 10px; padding: 12px 16px; color: #E8ECF5"><span style="color: {{pq}}">$</span> python3 src/bitsol_vm.py demo</div>
+<div style="font-size: 13px; color: #9AA6BF">No dependencies · github.com/Solizardking/pqai</div>
+</div>
+</header>
+
+<section aria-label="Pipeline" style="display: flex; align-items: stretch; gap: 14px">
+<div style="flex: 1 1 0; min-width: 0; background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Write the policy</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 20px; white-space: pre; color: #C9D2E6">any(
+  all(before(400_000_000),
+      sig(ed25519), sig(fn-dsa-512)),
+  all(after(400_000_000),
+      sig(fn-dsa-512)),
+  all(after(420_000_000),
+      sig(slh-dsa-sha2-128s)))</div>
+</div>
+<div aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; color: #5B6886"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 L13 10 L7 16"/></svg></div>
+<div style="flex: 1 1 0; min-width: 0; background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Canonical bytes</div>
+<div style="display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
+<span style="padding: 8px 10px; border-radius: 8px; background: #1B2540">BSVM</span>
+<span style="padding: 8px 10px; border-radius: 8px; background: #1B2540">v1</span>
+<span style="padding: 8px 10px; border-radius: 8px; background: #1B2540; flex: 1 1 auto; text-align: center">expr …</span>
+</div>
+<div style="font-size: 15px; line-height: 22px; color: #B7C0D4">52 bytes for this policy. Exactly one encoding per policy: unknown opcodes, bad counts and trailing bytes are rejected.</div>
+<div style="font-size: 13px; line-height: 20px; color: #9AA6BF">Depth ≤ 16 · nodes ≤ 64 · heights u64 LE</div>
+</div>
+<div aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; color: #5B6886"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 L13 10 L7 16"/></svg></div>
+<div style="flex: 1 1 0; min-width: 0; background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">32-byte commitment</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 20px; color: #C9D2E6">SHA-256(<br>  "bitsol-vm/policy/v1" ‖ bytes)</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 20px; color: {{pq}}; word-break: break-all">1f8bd56c815c66060bdffdd9d79c9f0c 79f536e78d7ebe3eea3897444e290940</div>
+<div style="font-size: 15px; line-height: 22px; color: #B7C0D4">Publish it once. Anyone on any chain can lint the policy behind it.</div>
+</div>
+<div aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; color: #5B6886"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 L13 10 L7 16"/></svg></div>
+<div style="flex: 1 1 0; min-width: 0; background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Same meaning on six chains</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Bitcoin</div><div style="font-size: 12px; color: #9AA6BF">block height</div></div>
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Solana</div><div style="font-size: 12px; color: #9AA6BF">slot</div></div>
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Zcash</div><div style="font-size: 12px; color: #9AA6BF">block height</div></div>
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Ethereum</div><div style="font-size: 12px; color: #9AA6BF">block number</div></div>
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Tempo</div><div style="font-size: 12px; color: #9AA6BF">block number</div></div>
+<div style="background: #1B2540; border-radius: 10px; padding: 8px 12px"><div style="font-weight: 600; font-size: 15px">Midnight</div><div style="font-size: 12px; color: #9AA6BF">block number</div></div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; flex: 1 1 auto; min-height: 0">
+
+<div style="background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">The migration, on Solana's clock</div>
+<div style="font-size: 13px; color: #9AA6BF">slots · not to scale</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px; height: 56px">
+<div style="flex: 5 1 0; border-radius: 10px; background: #1B2540; border: 2px solid {{classical}}; display: flex; align-items: center; padding: 0 14px; font-size: 15px; font-weight: 600">Hybrid: Ed25519 AND Falcon-512</div>
+<div style="flex: 6 1 0; border-radius: 10px; background: {{pq}}; color: #06231F; display: flex; align-items: center; padding: 0 14px; font-size: 15px; font-weight: 600">Falcon-512 only</div>
+</div>
+<div style="display: flex; gap: 6px; height: 44px">
+<div style="flex: 7 1 0"></div>
+<div style="flex: 4 1 0; border-radius: 10px; border: 2px dashed {{pq}}; display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: #E8ECF5">+ SLH-DSA-128s recovery key</div>
+</div>
+<div style="display: flex; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA6BF">
+<span style="flex: 5 1 0">0</span>
+<span style="flex: 2 1 0">400,000,000</span>
+<span style="flex: 4 1 0">420,000,000 → ∞</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: {{pq}}; color: #06231F">CLOSED</span>
+<span style="font-size: 15px; line-height: 22px; color: #C9D2E6">Escape hatch: no slot lets classical keys alone authorize.</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid {{classical}}; color: {{classical}}">GAP</span>
+<span style="font-size: 15px; line-height: 22px; color: #C9D2E6">Liveness: until slot 400,000,000 the Ed25519 key is still required. Lose it then and funds wait for the PQ-only phase.</span>
+</div>
+</div>
+</div>
+
+<div style="background: #121A2E; border: 1px solid #26314D; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Lint: is a back door left open?</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid #26314D">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D2E6">any(sig(ed25519), sig(fn-dsa-512))</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: {{classical}}; color: #2A1400">OPEN</span>
+</div>
+<div style="font-size: 14px; line-height: 20px; color: #9AA6BF">The naive "either" transition. Classical keys alone authorize forever.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid #26314D">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D2E6">Bitcoin: Schnorr until block 1,000,000</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: #F5D547; color: #2A2200">CLOSES</span>
+</div>
+<div style="font-size: 14px; line-height: 20px; color: #9AA6BF">Classical-only path ends at block 1,000,000; after that, SLH-DSA.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C9D2E6">Solana: Falcon-512 only, now</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: {{pq}}; color: #06231F">CLOSED</span>
+</div>
+<div style="font-size: 14px; line-height: 20px; color: #9AA6BF">Same policy, same commitment as the Bitcoin row.</div>
+</div>
+<div style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B7C0D4">
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">SIG</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">ALL</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">ANY</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">THRESHOLD</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">BEFORE</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">AFTER</span>
+<span style="padding: 4px 8px; border-radius: 6px; background: #1B2540">CHAIN</span>
+<span style="padding: 4px 0; color: #9AA6BF; font-family: Inter, sans-serif; font-size: 13px">No NOT, so the lint is exact.</span>
+</div>
+</div>
+
+</section>
+
+<footer style="display: flex; justify-content: space-between; gap: 32px; align-items: center; font-size: 13px; line-height: 20px; color: #9AA6BF; border-top: 1px solid #26314D; padding-top: 16px">
+<span>Reference interpreter: verifies no signature, binds no message, runs on no chain. Unaudited research. Other chains' PQ plans are third-party proposals.</span>
+<span style="flex: 0 0 auto; color: #C9D2E6">docs/convergence.md</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pq":{"editor":"color","default":"#3DD6C6","options":["#3DD6C6","#7FB2FF","#9BE36B"]},"classical":{"editor":"color","default":"#FF9F43","options":["#FF9F43","#FF7A7A","#F5D547"]},"$preview":{"width":1600,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return { pq: this.props.pq ?? '#3DD6C6', classical: this.props.classical ?? '#FF9F43' };
+}
+}
+</script>
+</body>
+</html>
