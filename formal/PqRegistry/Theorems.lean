@@ -330,6 +330,45 @@ theorem step_preserves_deposit_backed (hinv : DepositBacked env s)
     (hInj : ∀ a b, env.derive a = env.derive b → a = b)
     (hSigner : ∀ o, env.derive o ≠ c.authority)
     (h : step env s c ix = .ok s') : DepositBacked env s' := by
-  sorry
+  obtain ⟨-, hpda, -⟩ := step_ok_preconditions h
+  have hd := step_ok_dispatch h
+  intro o r' ho
+  -- every account the step touches is `c.authority` or `derive c.authority`
+  have hne : env.derive o ≠ c.authority := hSigner o
+  cases ix with
+  | register com sch =>
+    obtain ⟨-, -, -, -, -, rfl⟩ := stepRegister_ok hd
+    simp only [update] at ho
+    by_cases hoa : o = c.authority
+    · subst hoa
+      simp only [↓reduceIte, Option.some.injEq] at ho
+      subst ho
+      simp only [move, hpda, hne, ↓reduceIte, registerTopUp]
+      split <;> omega
+    · simp only [hoa, ↓reduceIte] at ho
+      have hp : env.derive o ≠ c.recordAddr := by
+        rw [hpda]; exact fun e => hoa (hInj _ _ e)
+      simp only [move, hne, hp, ↓reduceIte]
+      exact hinv o r' ho
+  | replace com sch =>
+    obtain ⟨r, hr, -, -, rfl⟩ := stepReplace_ok hd
+    simp only [update] at ho
+    by_cases hoa : o = c.authority
+    · subst hoa
+      simp only [↓reduceIte, Option.some.injEq] at ho
+      subst ho
+      exact hinv _ r hr
+    · simp only [hoa, ↓reduceIte] at ho
+      exact hinv o r' ho
+  | remove =>
+    obtain ⟨r, -, -, -, rfl⟩ := stepRemove_ok hd
+    simp only [update] at ho
+    by_cases hoa : o = c.authority
+    · simp [hoa] at ho
+    · simp only [hoa, ↓reduceIte] at ho
+      have hp : env.derive o ≠ c.recordAddr := by
+        rw [hpda]; exact fun e => hoa (hInj _ _ e)
+      simp only [hne, hp, ↓reduceIte]
+      exact hinv o r' ho
 
 end PqRegistry
