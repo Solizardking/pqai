@@ -1,0 +1,39 @@
+[package]
+name = "clawd-pq-registry-v1-compat"
+description = "EXPERIMENTAL, UNAUDITED: client-side compatibility layer for the Solana PQ Key Registry v1 protocol (solana-program/pq-key-registry docs/PROTOCOL.md): seed-derived keygen, key set, Merkle tree and root, update lock, registry PDA, account layout, instruction encoding, key file and self-check, checked against the official known-answer tests."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+# Standalone workspace: the backends are pinned exactly to the versions the
+# official crates pin (keygen output must never change), and those pins do
+# not co-resolve with the older PQ crates the rest of this repo uses.
+[workspace]
+
+[dependencies]
+argon2 = "0.5"
+base64 = "0.22"
+hex = "0.4"
+hkdf = "0.13.0"
+# Exact pins, identical to solana-program/pq-key-registry's root Cargo.toml.
+ml-dsa = "=0.1.2"
+slh-dsa = "=0.2.0-rc.5"
+tide-fn-dsa = "=0.5.0"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11"
+solana-instruction = "4"
+solana-keypair = "4"
+solana-pubkey = { version = "4", features = ["curve25519"] }
+solana-signer = "4"
+solana-system-interface = { version = "3.3", features = ["bincode"] }
+unicode-normalization = "0.1"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+aes = "0.8"
+
+[profile.test]
+opt-level = 3
