@@ -1,0 +1,72 @@
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use solana_pq_key_registry_interface::{self as iface, instruction, merkle, scheme::SchemeId, state};
+use solana_pq_key_registry_keygen::{backend::{RustCryptoBackend, SignatureBackend}, derive::{WalletSeed, LockSecret}, keyfile::KeyFile, keyset::KeySet, tree};
+use solana_pubkey::Pubkey;
+
+fn h(b: &[u8]) -> String { hex::encode(b) }
+
+fn commit(w: &WalletSeed, ks: &str) -> serde_json::Value {
+    let ks: KeySet = ks.parse().unwrap();
+    let c = tree::checked_commitment(&RustCryptoBackend, w, &ks).unwrap();
+    let keys: Vec<_> = c.keys.iter().map(|k| json!({
+        "scheme_id": format!("0x{:04x}", k.scheme.to_u16()),
+        "key_index": k.key_index,
+        "leaf_index": k.leaf_index,
+        "keygen_seed": h(&w.keygen_seed(k.scheme, k.key_index)),
+        "pk_sha256": h(&Sha256::digest(&k.public_key)),
+        "pk": h(&k.public_key),
+        "leaf": h(&c.tree.leaf(k.leaf_index)),
+        "proof": c.tree.proof(k.leaf_index).iter().map(|p| h(p)).collect::<Vec<_>>(),
+    })).collect();
+    json!({
+        "key_set": ks.to_string(),
+        "key_set_encoded": h(ks.encoded().as_bytes()),
+        "tree_root": h(&c.tree.tree_root()),
+        "root": h(&c.root()),
+        "keys": keys,
+        "key_file": serde_json::from_str::<serde_json::Value>(&KeyFile::from_commitment(&c).to_json()).unwrap(),
+    })
+}
+
+fn main() {
+    let w = WalletSeed::new([7; 32]);
+    let wallet = Pubkey::new_from_array(w.address());
+    let nonce: [u8;16] = core::array::from_fn(|i| i as u8);
+    let nonce2: [u8;16] = [0xaa; 16];
+    let programs = [Pubkey::new_from_array(iface::PROGRAM_ID), Pubkey::new_from_array([3;32])];
+    let pdas: Vec<_> = programs.iter().map(|p| { let (a,b) = iface::find_registry_address(p, &wallet); json!({"program_id": p.to_string(), "program_id_hex": h(p.as_ref()), "registry": a.to_string(), "registry_hex": h(a.as_ref()), "bump": b}) }).collect();
+    let default = commit(&w, "0x0101=1,0x0201=1,0x0301=1");
+    let bigger = commit(&w, "0x0101=2,0x0201=1,0x0301=1,0x0302=1");
+    let root: [u8;32] = hex::decode(default["root"].as_str().unwrap()).unwrap().try_into().unwrap();
+    let lock = w.lock(&nonce);
+    let unlock = *w.unlock(&nonce);
+    let lock2 = w.lock(&nonce2);
+    let ix_create = instruction::RegistryInstruction::Create{root, lock_nonce: nonce, lock}.pack();
+    let ix_update = instruction::RegistryInstruction::Update{new_root: root, unlock, next_lock_nonce: nonce2, next_lock: lock2}.pack();
+    let ix_close = instruction::RegistryInstruction::Close{unlock: *w.unlock(&nonce2)}.pack();
+    let (reg, bump) = iface::find_registry_address(&programs[1], &wallet);
+    let acct = state::Registry{account_version: state::ACCOUNT_VERSION, bump, wallet: w.address(), root, lock_nonce: nonce, lock};
+    let mut buf = [0u8; state::ACCOUNT_LEN]; acct.pack(&mut buf).unwrap();
+    let ixs = instruction::create_with_deposit(&programs[1], &Pubkey::new_from_array([9;32]), &wallet, 1_684_320, root, nonce, lock);
+    let metas = |ix: &solana_instruction::Instruction| ix.accounts.iter().map(|m| json!({"pubkey": m.pubkey.to_string(), "is_signer": m.is_signer, "is_writable": m.is_writable})).collect::<Vec<_>>();
+    let pp = LockSecret::from_passphrase("correct horse battery staple", &w.address()).unwrap();
+    let out = json!({
+        "source": "Generated with the official solana-program/pq-key-registry crates (keygen + interface, shallow clone at /workspace/work/pqcompat/official) via RustCryptoBackend. Cross-implementation vectors for v1 clients.",
+        "wallet_seed": h(&[7u8;32]),
+        "wallet": wallet.to_string(),
+        "wallet_hex": h(wallet.as_ref()),
+        "registry_pdas": pdas,
+        "commitments": [default, bigger],
+        "empty_node": h(&merkle::node_hash(&[0;32],&[0;32])),
+        "lock": {"nonce": h(&nonce), "unlock": h(&unlock), "lock": h(&lock), "nonce2": h(&nonce2), "lock2": h(&lock2), "unlock2": h(&*w.unlock(&nonce2))},
+        "passphrase_lock": {"passphrase": "correct horse battery staple", "nonce": h(&nonce), "lock": h(&pp.lock(&nonce)), "unlock": h(&*pp.unlock(&nonce))},
+        "instructions": {"create": h(&ix_create), "update": h(&ix_update), "close": h(&ix_close),
+            "create_with_deposit": {"program_id": programs[1].to_string(), "payer": Pubkey::new_from_array([9;32]).to_string(), "deposit": 1_684_320u64,
+              "transfer_program": ixs[0].program_id.to_string(), "transfer_data": h(&ixs[0].data), "transfer_accounts": metas(&ixs[0]),
+              "create_program": ixs[1].program_id.to_string(), "create_data": h(&ixs[1].data), "create_accounts": metas(&ixs[1])}},
+        "registry_account": {"program_id": programs[1].to_string(), "hex": h(&buf)},
+    });
+    let _ = SchemeId::ALL; let _ = &RustCryptoBackend as &dyn std::any::Any; let _ = <RustCryptoBackend as SignatureBackend>::verify;
+    println!("{}", serde_json::to_string_pretty(&out).unwrap());
+}

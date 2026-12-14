@@ -1,0 +1,17 @@
+# Generator for vectors/solana-pq-key-registry-v1/official-cross-impl.json.
+# Copy this file to Cargo.toml and gen_official_vectors.rs to src/main.rs in a
+# scratch crate next to a clone of solana-program/pq-key-registry, copy that
+# repo's Cargo.lock in, and run `cargo +1.98.1 run --release > out.json`.
+[package]
+name = "xgen"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[dependencies]
+solana-pq-key-registry-keygen = { path = "../pq-key-registry/keygen" }
+solana-pq-key-registry-interface = { path = "../pq-key-registry/interface" }
+solana-pubkey = "4"
+sha2 = "0.11"
+hex = "0.4"
+serde_json = "1.0.157"
+solana-instruction = "4"
