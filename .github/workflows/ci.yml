@@ -10,7 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          # Module pins are checked from the Git links; some module repositories
+          # are not readable by this job's token, so no submodule checkout.
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
