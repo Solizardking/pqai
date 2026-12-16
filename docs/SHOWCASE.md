@@ -20,8 +20,8 @@ artifact establishes.*
   scheme. Experimental and unaudited, labelled as such in the crate
   itself.
 - **Lean 4 model of the registry.** A hand-written Lean model of the
-  deployed registry program: 35 theorem statements, 29 proved, 6 open
-  and marked `sorry` (named in the README), plus a three-way conformance
+  deployed registry program, with no `sorry` left (the six once-open
+  goals are proved and pass a named axiom audit), plus a three-way conformance
   harness (Rust / Python / Lean over one vector file). An Aristotle run
   over the Rust crates is recorded at 0 proved / 12 unresolved; a
   separate host-build proof effort over the registry properties P1–P12
