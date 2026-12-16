@@ -37,3 +37,30 @@ jobs:
       - run: cargo test -p clawd-pq-key-registry-interface --release --locked --test vectors --test lean_conformance
         env:
           CLAWD_REQUIRE_LEAN: "1"
+
+  lean-model-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install elan for the pinned model toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test the audit report parser
+        run: python3 scripts/check_lean_axioms.py --self-test
+      - name: Build and check model conformance
+        working-directory: formal
+        run: |
+          lake build
+          lake exe conformance ../vectors/pq-key-registry-v1.json
+      - name: Audit named model goals
+        run: python3 scripts/check_lean_axioms.py --output artifacts/pqai-lean-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pqai-lean-model-audit
+          path: artifacts/pqai-lean-audit.json
+          if-no-files-found: error
