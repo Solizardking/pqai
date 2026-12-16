@@ -27,6 +27,7 @@ Toolchain: Rust 1.97.1 (pinned in `rust-toolchain.toml`; LiteSVM 0.18 needs it).
 ```sh
 cargo test --workspace --all-features --release --locked --lib
 cargo test -p clawd-pq-signatures --all-features --release --locked --test vectors
+cargo test -p bitsol-vm --release --locked
 ```
 Unit tests and signature vectors. Requires a Rust toolchain compatible with the
 workspace. Registry interface tests: `registry/clawd-pq-key-registry-interface/tests/{vectors,lean_conformance}.rs`;
@@ -87,3 +88,8 @@ no global default can use that pinned toolchain. CI requires the Rust/Lean check
 with skipping disabled. The six inherited Lean `sorry` goals remain open.
 No SBF build, LiteSVM program run, live RPC/transaction or deployment was part of
 this update. The host test results do not establish on-chain PQ verification.
+
+`cargo test -p bitsol-vm` checks that the Rust bitSOL VM reproduces every commitment,
+evaluation case and rejection in `vectors/bitsol-vm-v1.json` (the file the Python
+interpreter generates), and that truncating a policy at any length is an error, not
+a panic. It does **not** measure compute units, run on a chain, or verify signatures.
