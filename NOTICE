@@ -21,3 +21,10 @@ Additional source references under upstream/ are pinned Git submodules. They
 remain separate works with their own licensing. This addition also contributes
 issue/PR templates, a source-pin checker and validation notes. The local bitSOL VM,
 Python verifier, policy model, UI and existing attribution are preserved.
+
+registry/clawd-pq-registry-v1-compat and registry/clawd-pq-registry-v1-program
+are adapted from solana-program/pq-key-registry
+(https://github.com/solana-program/pq-key-registry), licensed under the Apache
+License, Version 2.0. The program crate's instruction handlers, its
+tests/program.rs and its CPI-caller fixture come from that repository's
+program/ directory; see registry/clawd-pq-registry-v1-program/NOTICE.

@@ -1,6 +1,9 @@
 # Solana PQ Key Registry v1 compatibility
 
-Status: local branch `pq-registry-v1-compat`. Nothing is pushed or deployed.
+Status (pqai: `registry/`): client crate on branch `pq-registry-v1-compat`; on-chain program crate
+(`clawd-pq-registry-v1-program`) added on the local branch `pq-registry-v1-program`
+(2026-12-15). The program is tested under Mollusk only: it is **not deployed** to any
+cluster, and the deployed Clawd-format program is unchanged.
 The spec it targets is `docs/PROTOCOL.md` of `solana-program/pq-key-registry` (frozen v1),
 read from a shallow clone on 2026-12-12.
 
@@ -41,17 +44,36 @@ so its column is the same.
 | 23 | Account | 114 B: version, bump, wallet, root, lock_nonce, lock | 120 B: `CLWDPQKR`, version, key_count, authority, commitment, schemes, deposit, slots | **yes** | `state::Registry` |
 | 24 | Instruction data | `0 Create(root,lock_nonce,lock)`, `1 Update(new_root,unlock,next_nonce,next_lock)`, `2 Close(unlock)`, fixed length, no trailing bytes | `0 Register(commitment,count,schemes)`, `1 Replace(…)`, `2 Remove` | **yes** | `instruction::RegistryInstruction` |
 | 25 | Account lists | Create `[s]wallet,[w]registry,system`; Update `[s]wallet,[w]registry`; Close `+[w]destination` | Register: authority signer+writable payer; Remove refunds to authority | **yes** | `instruction::{create,update,close}` |
-| 26 | Create funding | client pre-funds PDA with System `Transfer`; program uses `CreateAccountAllowPrefund`; `AccountNotRentExempt` | program pays/tops up via `create_account`/`transfer`/`allocate`/`assign` | **yes (on-chain)** | client side: `create_with_deposit`; program unchanged |
-| 27 | Top level only | CPI fails `NotTopLevel` (9) | no CPI check | **yes (on-chain)** | not in scope (program unchanged) |
-| 28 | Zero root / zero lock / lock reuse | rejected (`ZeroRoot` 3, `ZeroLock` 7, `LockReused` 8) | zero commitment accepted | **yes (on-chain)** | not in scope |
-| 29 | Error codes | `Custom(0..9)` as tabled | Clawd's own `RegistryError` | **yes (on-chain)** | not in scope |
+| 26 | Create funding | client pre-funds PDA with System `Transfer`; program uses `CreateAccountAllowPrefund`; `AccountNotRentExempt` | program pays/tops up via `create_account`/`transfer`/`allocate`/`assign` | **yes (on-chain)** | **closed in `clawd-pq-registry-v1-program`** (Mollusk): prefund `Create` via `CreateAccountAllowPrefund`, pre-existing lamports count, `AccountNotRentExempt`; client side `create_with_deposit` |
+| 27 | Top level only | CPI fails `NotTopLevel` (9) | no CPI check | **yes (on-chain)** | **closed in `clawd-pq-registry-v1-program`**: `sol_get_stack_height` check, tested through a CPI caller for `Create`, `Update`, `Close` |
+| 28 | Zero root / zero lock / lock reuse | rejected (`ZeroRoot` 3, `ZeroLock` 7, `LockReused` 8) | zero commitment accepted | **yes (on-chain)** | **closed in `clawd-pq-registry-v1-program`**, plus the update lock (`WrongUnlock` 6) enforced on `Update` and `Close` |
+| 29 | Error codes | `Custom(0..9)` as tabled | Clawd's own `RegistryError` | **yes (on-chain)** | **closed in `clawd-pq-registry-v1-program`**: codes 0-9 identical, each produced by a test |
 | 30 | Versioning | values frozen; change needs `v2` tags, new scheme ID or account version | own namespace `clawd-pqkr-v1`, record version 1 | none (separate namespace) | v1 values pinned by tests |
 | 31 | Program ID | placeholder all-zero (= System Program ID) until deployment | `ArWF…PWvD` on Clawd Chain | n/a | builders take `program_id` |
 
 Client-side rows 3-25 are closed by `clawd-pq-registry-v1-compat` (Rust) and, for everything
-that is hashing or encoding, by pqai's `src/pq_registry_v1.py`. Rows 26-29 are program
-behaviour: the Clawd program is still the Clawd format. A Clawd Chain v1 registry would mean
-deploying the official program (or a port of it) under a new program ID. That is not done here.
+that is hashing or encoding, by pqai's `src/pq_registry_v1.py`. Rows 22-29 on chain (PDA,
+114-byte account, instruction bytes and account lists, prefund `Create`, `NotTopLevel`, the
+update lock, the zero/reuse checks and error codes 0-9) are closed by the new
+`clawd-pq-registry-v1-program`, adapted from the official Apache-2.0 program. Its tests are the
+official program tests ported unchanged in substance, plus spec-conformance tests and an
+end-to-end test that runs the official cross-implementation vectors through the compiled program
+and gets the vectors' account bytes. The official `.so` passes the same 14 Mollusk tests.
+
+Still open, stated plainly:
+
+- **Not deployed.** No program ID has been generated; `ID` is the all-zero placeholder unless
+  `CLAWD_PQ_REGISTRY_V1_PROGRAM_ID` is set at build time. Nothing runs on mainnet, devnet or
+  Clawd Chain under the v1 format.
+- **Mollusk only.** Not yet run on a validator (`solana-test-validator`/LiteSVM) or a live
+  cluster; `CreateAccountAllowPrefund` needs the runtime feature `create_account_allow_prefund`
+  on whatever cluster it is deployed to.
+- **Unaudited.** Neither the official program nor this adaptation has had an audit.
+- **The existing Clawd-format program** (`clawd-pq-key-registry-program`, mainnet
+  `E47J9WGgbnTUE4fi5s9kfeq3cpgCGXV273itGNEA6weW`, Clawd Chain `ArWF…PWvD`) is unchanged and
+  stays on the Clawd format; v1 registrations would live under a new program ID.
+- The SBF build here used `cargo-build-sbf 4.4.0` / platform-tools v1.57 on aarch64 Linux;
+  the `.so` hash is not yet reproduced on x86_64 or with `solana-verify`.
 
 ## Migration
 

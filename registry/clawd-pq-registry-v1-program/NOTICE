@@ -1,0 +1,33 @@
+clawd-pq-registry-v1-program
+Copyright 2026 Clawd Chain developers
+
+EXPERIMENTAL, UNAUDITED.
+
+This crate is adapted from solana-program/pq-key-registry
+(https://github.com/solana-program/pq-key-registry), commit
+eed3366291b2a1dbcf17eb9664efc059a97a437b, licensed under the Apache License,
+Version 2.0 (see LICENSE). Copyright the solana-program/pq-key-registry
+contributors.
+
+Derived files and what changed:
+
+- src/lib.rs: from program/src/lib.rs. The instruction handlers
+  (process_instruction, load, process_create, process_update,
+  process_close, the NotTopLevel check) are unchanged. Changed: imports point
+  at src/interface.rs; the entrypoint, allocator and panic handler sit behind
+  an `entrypoint` feature; a configurable program ID constant (`ID`) is added;
+  module documentation is rewritten.
+- src/interface.rs: the no_std subset of interface/src/{error,lock,state,
+  instruction,merkle,lib}.rs that the program uses. Logic and constants are
+  unchanged; `Registry::unpack` uses `.ok()?` where upstream uses `.unwrap()`
+  on infallible conversions; tests added.
+- tests/program.rs: from program/tests/program.rs. Same scenarios and
+  assertions; instructions are built with clawd-pq-registry-v1-compat (itself
+  vendored from the official interface crate) and the program is loaded under
+  this crate's name.
+- tests/fixtures/cpi-caller/src/lib.rs: from
+  program/tests/fixtures/cpi-caller/src/lib.rs, unmodified apart from a header.
+- Cargo.lock: seeded from the upstream Cargo.lock.
+
+tests/common, tests/spec_conformance.rs, tests/e2e_official_vectors.rs and
+tests/interface_parity.rs are new work under Apache-2.0.
