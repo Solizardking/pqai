@@ -44,10 +44,33 @@ cd formal
 lake build
 lake exe conformance ../vectors/pq-key-registry-v1.json
 ```
-Toolchain pinned in `formal/lean-toolchain` (core Lean, no Mathlib). Six goals
-contain `sorry` (five in `PqRegistry/Serialization.lean`, one in
-`PqRegistry/Theorems.lean`); a successful build is not a complete proof.
-The Rust-conformance test can be forced with `CLAWD_REQUIRE_LEAN=1`.
+Toolchain pinned in `formal/lean-toolchain` (core Lean, no Mathlib). The six
+previously open goals now have proof bodies in the source; do not infer assurance
+from that alone. The Rust-conformance test can be forced with `CLAWD_REQUIRE_LEAN=1`.
+
+### Named Lean axiom audit
+
+From a clean checkout at the revision under review, run:
+
+```sh
+python3 scripts/check_lean_axioms.py --self-test
+(cd formal && lake build && lake exe conformance ../vectors/pq-key-registry-v1.json)
+python3 scripts/check_lean_axioms.py --output artifacts/pqai-lean-audit.json
+```
+
+The audit imports the model and asks Lean for the transitive axiom dependencies of
+all six declarations referenced in issue #5. It refuses missing or duplicate
+results, unexpected declarations, and any axiom outside the explicit standard
+Lean allowlist. A successful run emits a commit-bound JSON report with the pinned
+and actual Lean versions and the named dependencies. The dedicated CI job retains
+this report only after the build, conformance and named audit succeed.
+
+Scope: the original 120-byte Clawd-format registry model, not the separate
+114-byte Solana PQ Key Registry v1 program, the bitSOL VM, or executable SBF.
+This is a model-level check under the documented assumptions, not an independent
+security audit or an assurance claim about a deployed wallet. The parser self-tests
+are synthetic and do not substitute for a real Lean run. Material AI assistance:
+audit script, parser fixtures and CI instructions; human review and CI are required.
 
 ## Limitations
 
