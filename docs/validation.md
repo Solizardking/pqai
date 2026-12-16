@@ -107,6 +107,7 @@ The local Rust runs used 1.100.1, with the committed Cargo.lock; the repository'
 existing default is 1.97.1. Lean used the model's pinned 4.36.0 toolchain. The
 conformance harness now probes `lake` from `formal/`, so an elan installation with
 no global default can use that pinned toolchain. CI requires the Rust/Lean check
-with skipping disabled. The six inherited Lean `sorry` goals remain open.
+with skipping disabled. (That note predates the proofs: the six inherited goals are now proved and covered
+by the named axiom audit above.)
 No SBF build, LiteSVM program run, live RPC/transaction or deployment was part of
 this update. The host test results do not establish on-chain PQ verification.

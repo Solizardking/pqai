@@ -10,7 +10,7 @@ Distinguish four kinds of statement: **proposal**, **implementation claim**,
 | Bitcoin cryptography-upgrade design | Third-party discussion | https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338 | Inspiration only; authors are not represented as endorsing this repo |
 | Agave v4.3.2 behaviour (e.g. 4,096-byte v1 transactions, Ed25519 signing sites) | Source-code reading | Agave tag `v4.3.2` per `docs/POST-QUANTUM-PLAN.md` | Re-check against the pinned tag before relying on it |
 | Registry wire format, commitment, record layout | Implementation | `registry/*/src`, `vectors/pq-key-registry-v1.json` | Checked by shared vectors; not audited |
-| Registry model properties | Proof (about the model) | `formal/`; six goals open | Not a proof about deployed bytes |
+| Registry model properties | Proof (about the model) | `formal/`; no `sorry`; six named goals pass the axiom audit | Not a proof about deployed bytes |
 | PQSB results and benchmarks | Third-party research | `integrations/pqsb` @ `4fac166`; its `BENCHMARKS.md` marks [measured]/[estimate]/[paper] | Bitcoin-specific; do not reuse as Solana numbers |
 | BIP-360 (P2MR, formerly P2QRH) merged as a draft BIP; not activated | Third-party proposal | bitcoindev list; secondary news (2026) — see `docs/convergence.md` | Attributed; check the bips repo for current status |
 | BIP-360 implementation on BTQ "Bitcoin Quantum" testnet | Third-party implementation claim | The Quantum Insider, 2026-03-20 | Separate network, not Bitcoin; not reproduced here |
