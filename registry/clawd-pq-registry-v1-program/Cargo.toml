@@ -1,0 +1,57 @@
+[package]
+name = "clawd-pq-registry-v1-program"
+description = "EXPERIMENTAL, UNAUDITED: on-chain program for the Solana PQ Key Registry v1 protocol (solana-program/pq-key-registry docs/PROTOCOL.md): Create / Update / Close, byte-compatible with the official program's instructions, account and error codes. Adapted from the official Apache-2.0 program."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+# Standalone workspace, like clawd-pq-registry-v1-compat: the program tests use
+# mollusk-svm 0.18 (Agave 4.4, rustc >= 1.98.1) and the compat crate's exact PQ
+# pins, neither of which co-resolves with the SDK workspace.
+[workspace]
+members = [".", "tests/fixtures/cpi-caller"]
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(target_os, values("solana"))',
+    'cfg(target_arch, values("bpf"))',
+] }
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# The `entrypoint` symbol. Off when another program links this crate as a
+# library (only the no_std interface module is then of use).
+default = ["entrypoint"]
+entrypoint = []
+
+[dependencies]
+pinocchio = "0.11.2"
+pinocchio-system = "0.6.1"
+solana-sha256-hasher = { version = "3.1.0", features = ["sha2"] }
+solana-address = { version = "2", features = ["decode"] }
+
+# Off-chain builds (tests, IDE) need a software curve check for
+# `find_program_address`; on SBF it is a syscall.
+[target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies]
+solana-address = { version = "2", features = ["curve25519"] }
+
+[dev-dependencies]
+# The v1 client in this repo: the tests build every instruction with it.
+clawd-pq-registry-v1-compat = { path = "../clawd-pq-registry-v1-compat" }
+hex = "0.4"
+mollusk-svm = "0.18"
+serde_json = "1.0.157"
+solana-account = "5"
+solana-instruction = "4"
+solana-program-error = "3"
+solana-pubkey = "4"
+solana-system-interface = { version = "3.3", features = ["bincode"] }
+
+[lints]
+workspace = true
+
+[profile.test]
+opt-level = 3

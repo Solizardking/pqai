@@ -1,0 +1,16 @@
+[package]
+name = "clawd-pq-registry-v1-cpi-caller"
+description = "Test fixture for the v1 registry program tests: forwards an instruction through CPI. Copied from solana-program/pq-key-registry (Apache-2.0)."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "0.11.2", features = ["cpi"] }
+
+[lints]
+workspace = true

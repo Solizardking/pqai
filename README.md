@@ -52,6 +52,7 @@ unchanged so that renaming the project doesn't silently change anyone's keys.
 | Component | Role in PQai | Important boundary |
 |---|---|---|
 | [`registry/`](registry/) | Solana-compatible program and interface for PQ key commitments | Stores commitments; does **not** check PQ signatures. Mutations use classical authority signatures. |
+| [`registry/clawd-pq-registry-v1-compat`](registry/clawd-pq-registry-v1-compat) + [`registry/clawd-pq-registry-v1-program`](registry/clawd-pq-registry-v1-program) | Client and on-chain program for the official [Solana PQ Key Registry v1](https://github.com/solana-program/pq-key-registry) format | Byte-compatible with the official crates and program; experimental, unaudited, **not deployed**. Separate from the Clawd-format program above. |
 | [`signatures/`](signatures/) | Host-side SLH-DSA, Falcon/FN-DSA and ML-DSA wrappers | A host verifier is not an on-chain verifier. Exact schemes and encodings matter. |
 | [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | Six upstream proof goals remain open. Model proofs are not proofs of deployed bytes. |
 | [`src/bitsol_vm.py`](src/bitsol_vm.py) + [`vectors/bitsol-vm-v1.json`](vectors/bitsol-vm-v1.json) | bitSOL VM: canonical cross-chain PQ policy bytecode, commitment, evaluator and exact escape-hatch/liveness lint | Takes already-verified schemes as input; verifies no signature, binds no message, runs on no chain. |
@@ -70,6 +71,23 @@ pinned independently from the local implementations. Clone with submodules and r
 `python3 scripts/check_upstream_pins.py` to check the source pins. Their own license
 terms and trust boundaries are recorded in [the integration guide](docs/integrations.md).
 
+
+
+## Solana PQ Key Registry v1 compatibility
+
+PQai now speaks the official [Solana PQ Key Registry v1](https://github.com/solana-program/pq-key-registry) format alongside its own Clawd format:
+
+- **Client** ([`registry/clawd-pq-registry-v1-compat`](registry/clawd-pq-registry-v1-compat), plus the dependency-free Python port [`src/pq_registry_v1.py`](src/pq_registry_v1.py)): seeded key derivation for all 11 v1 scheme IDs, the height-5 Merkle tree, wallet-bound roots and proofs, key files, update locks, PDA, 114-byte account and `Create`/`Update`/`Close` instructions. It passes all 18 NIST ACVP keyGen vectors and 200 round-3 Falcon-512 key pairs, and matches the official crates byte for byte.
+- **On-chain program** ([`registry/clawd-pq-registry-v1-program`](registry/clawd-pq-registry-v1-program)): adapted from the official Apache-2.0 program. Its instructions, account, PDA and error codes 0-9 match the spec, with prefund-style `Create`, the update lock, and the NotTopLevel, ZeroRoot, ZeroLock and LockReused checks. 22 Mollusk tests pass, including the ported official tests and an end-to-end run against the official cross-implementation vectors. `cargo build-sbf` produces a 10,160-byte program.
+- **Migration:** legacy Clawd Falcon keys do not reproduce v1 keys, so a v1 wallet derives v1 keys and registers a new root. See the [31-row compatibility matrix](docs/PQ-REGISTRY-V1-COMPAT.md).
+
+```sh
+cargo test --manifest-path registry/clawd-pq-registry-v1-compat/Cargo.toml
+cargo test --manifest-path registry/clawd-pq-registry-v1-program/Cargo.toml
+python3 -m unittest tests/test_pq_registry_v1.py
+```
+
+> The v1 program is experimental and unaudited, and it has no deployment or program ID yet. It has only been tested in Mollusk, and it needs a cluster with `create_account_allow_prefund` enabled.
 
 ## Run something in two minutes
 

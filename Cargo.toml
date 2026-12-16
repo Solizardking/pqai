@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 # Own workspace: Solana PQ Key Registry v1 client with PQ crates pinned as upstream pins them.
-exclude = ["registry/clawd-pq-registry-v1-compat"]
+exclude = ["registry/clawd-pq-registry-v1-compat", "registry/clawd-pq-registry-v1-program"]
 members = [
     "registry/clawd-pq-key-registry-interface",
     "registry/clawd-pq-key-registry-program",
