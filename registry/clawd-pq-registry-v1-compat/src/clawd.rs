@@ -52,6 +52,10 @@ pub fn v1_scheme_for(clawd_id: u16) -> Result<SchemeId, Error> {
 
 /// The v1 key set committing one key of the v1 equivalent of every scheme in
 /// a Clawd record's scheme list (Clawd allows at most one key per scheme).
+///
+/// v1 requires ML-DSA-44 as the first entry (upstream a1fb25a), so a Clawd
+/// record without an ML-DSA-44 key cannot be migrated as-is: this fails
+/// rather than add a key the record never committed to.
 pub fn v1_key_set_for(clawd_schemes: &[u16]) -> Result<KeySet, Error> {
     let entries = clawd_schemes
         .iter()
@@ -69,8 +73,10 @@ mod tests {
         use clawd_ids::*;
         let ks = v1_key_set_for(&[FN_DSA_512, SLH_DSA_SHA2_128S, ML_DSA_44]).unwrap();
         assert_eq!(ks, KeySet::default());
-        let ks = v1_key_set_for(&[SLH_DSA_SHAKE_128S, SLH_DSA_SHA2_128S]).unwrap();
-        assert_eq!(ks.to_string(), "0x0301=1,0x0302=1");
+        let ks = v1_key_set_for(&[ML_DSA_44, SLH_DSA_SHAKE_128S, SLH_DSA_SHA2_128S]).unwrap();
+        assert_eq!(ks.to_string(), "0x0101=1,0x0301=1,0x0302=1");
+        // No ML-DSA-44 key: v1 refuses the key set.
+        assert!(v1_key_set_for(&[SLH_DSA_SHAKE_128S, SLH_DSA_SHA2_128S]).is_err());
         assert_eq!(v1_scheme_for(0x0030), Err(Error::NoV1Equivalent(0x0030)));
         assert!(v1_key_set_for(&[]).is_err());
     }

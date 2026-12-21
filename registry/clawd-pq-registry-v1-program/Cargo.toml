@@ -31,6 +31,8 @@ entrypoint = []
 pinocchio = "0.11.2"
 pinocchio-system = "0.6.1"
 solana-sha256-hasher = { version = "3.1.0", features = ["sha2"] }
+solana-hash = { version = "4", features = ["copy", "wincode"] }
+wincode = { version = "0.6", default-features = false, features = ["derive"] }
 solana-address = { version = "2", features = ["decode"] }
 
 # Off-chain builds (tests, IDE) need a software curve check for
@@ -42,6 +44,8 @@ solana-address = { version = "2", features = ["curve25519"] }
 # The v1 client in this repo: the tests build every instruction with it.
 clawd-pq-registry-v1-compat = { path = "../clawd-pq-registry-v1-compat" }
 hex = "0.4"
+solana-hash = { version = "4", features = ["copy", "wincode"] }
+wincode = { version = "0.6", default-features = false, features = ["derive"] }
 mollusk-svm = "0.18"
 serde_json = "1.0.157"
 solana-account = "5"

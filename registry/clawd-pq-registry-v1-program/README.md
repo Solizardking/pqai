@@ -7,7 +7,7 @@ byte-compatible with the official program:
 
 | PROTOCOL.md | Here |
 |---|---|
-| Instructions `0 Create(root, lock_nonce, lock)`, `1 Update(new_root, unlock, next_lock_nonce, next_lock)`, `2 Close(unlock)`, fixed length | `interface::RegistryInstruction::unpack` |
+| Instructions `0 Create(root, lock_nonce, lock)`, `1 Update(new_root, unlock, next_lock_nonce, next_lock)`, `2 Close(unlock)`, fixed length | `interface::{RegistryInstruction, CreateData, UpdateData, CloseData}`, `exact` |
 | Account lists (`[s] wallet, [w] registry, system_program` / `[s] wallet, [w] registry` / `+ [w] destination`) | `process_create`, `process_update`, `process_close` |
 | PDA `[b"registry", wallet]`, 114-byte account (version, bump, wallet, root, lock_nonce, lock) | `interface::{REGISTRY_SEED, Registry}` |
 | Prefund-style `Create`: client transfers the rent-exempt minimum first, program calls `CreateAccountAllowPrefund` without funding; pre-existing lamports count; `AccountNotRentExempt` | `process_create` |
@@ -15,8 +15,9 @@ byte-compatible with the official program:
 | `ZeroRoot`, `ZeroLock`, `LockReused`, `NotTopLevel` | `process_*`, `stack_height` |
 | Errors `Custom(0..9)` | `interface::RegistryError` |
 
-It is adapted from the official Apache-2.0 program; the instruction handlers
-are upstream's, unchanged (see `NOTICE`). The client side (key derivation,
+It is adapted from the official Apache-2.0 program at commit `a1fb25a`
+(2026-12-18): the instruction handlers are upstream's, with one deviation
+(see `NOTICE` and below). The client side (key derivation,
 root, locks, instruction builders) is `../clawd-pq-registry-v1-compat`, which
 the tests use to build every instruction. The Clawd-format program
 (`../clawd-pq-key-registry-program`) is a separate program and is not changed.
@@ -85,5 +86,33 @@ CLAWD_PQ_REGISTRY_V1_PROGRAM_ID=<base58> cargo build-sbf
   interface against the compat crate (constants, lock hash, account bytes,
   instruction decoding).
 
-The official program's `.so`, dropped in as `SBF_OUT_DIR`, passes the same
-14 Mollusk tests (all but the host-only parity and unit tests).
+## Upstream a1fb25a, and the one deviation
+
+Upstream moved the interface to wincode zero-copy types and
+`solana_hash::Hash`, split `check_registry_account` out of `load`, and made
+ML-DSA-44 mandatory as the first key-set entry (enforced client-side; the
+compat crate's `key_set.rs` now does the same). The Merkle hashing, account
+layout and error codes did not change.
+
+Deposit: upstream now quotes 623,150 lamports for the 114-byte account
+((114 + 128) bytes × 2,575 lamports per byte, the rent-exempt minimum).
+
+**Strict length.** wincode's `ZeroCopy::from_bytes` reads a prefix and
+ignores trailing bytes, so the upstream program at `a1fb25a` accepts
+`Create`/`Update`/`Close` data with extra bytes appended. PROTOCOL.md says
+data of the wrong length fails with `InvalidInstructionData`; this program
+checks the exact length first (`exact` in `src/lib.rs`). The upstream `.so`,
+dropped in as `SBF_OUT_DIR`, therefore fails `malformed_instruction_data`
+and passes the other Mollusk tests.
+
+Compute units under Mollusk, same harness, PDA bump 253:
+
+| | Create | Update | Close |
+|---|---|---|---|
+| this program | 2,608 | 612 | 609 |
+| upstream `.so` (`a1fb25a`) | 2,588 | 592 | 594 |
+
+The length check itself costs nothing measurable (2,600 / 605 / 611 with it
+disabled); the remaining ~15-20 CU difference comes from the build, not the
+handler code. Create cost depends on the bump: upstream quotes
+1,924 + 332 × (255 − bump), so 1,924-3,916 CU over the first seven bumps.

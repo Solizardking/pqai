@@ -400,8 +400,9 @@ fn malformed_instruction_data() {
     }
 }
 
-/// Compute units under Mollusk, for the report (PROTOCOL.md quotes about
-/// 6,200 / 970 / 840 for the official program). Only sanity-bounded here.
+/// Compute units under Mollusk, for the report. Upstream a1fb25a quotes
+/// Create 1,924 + 332 x (255 - bump), Update 592, Close 596; Create depends
+/// on the PDA bump, which is printed. Only sanity-bounded here.
 #[test]
 fn compute_units() {
     let env = setup();
@@ -428,6 +429,7 @@ fn compute_units() {
         ],
     );
     let close = r.compute_units_consumed;
-    println!("compute units: create={create} update={update} close={close}");
+    let bump = Pubkey::find_program_address(&[b"registry", env.wallet.as_ref()], &env.program_id).1;
+    println!("compute units: create={create} (bump {bump}) update={update} close={close}");
     assert!(create < 20_000 && update < 5_000 && close < 5_000);
 }
