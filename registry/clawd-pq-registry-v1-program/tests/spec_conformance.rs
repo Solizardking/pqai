@@ -9,7 +9,7 @@ use {
     clawd_pq_registry_v1_compat::{
         instruction,
         lock::{lock_of, LockNonce},
-        state::{find_registry_address, Registry, ACCOUNT_LEN, RENT_EXEMPT_MINIMUM_DEFAULT},
+        state::{find_registry_address, Registry, ACCOUNT_LEN, RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT},
     },
     common::{custom, system_account, RegistryError, CPI_CALLER_SO, SOL, SYSTEM_PROGRAM_ID},
     mollusk_svm::{
@@ -216,7 +216,7 @@ fn every_error_code_0_to_9() {
 #[test]
 fn prefund_create_in_one_transaction() {
     let env = setup();
-    assert_eq!(env.rent(), RENT_EXEMPT_MINIMUM_DEFAULT);
+    assert_eq!(env.rent(), RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT);
     let payer = Pubkey::new_unique();
     let ixs = instruction::create_with_deposit(
         &env.program_id,
@@ -400,9 +400,10 @@ fn malformed_instruction_data() {
     }
 }
 
-/// Compute units under Mollusk, for the report. Upstream a1fb25a quotes
-/// Create 1,924 + 332 x (255 - bump), Update 592, Close 596; Create depends
-/// on the PDA bump, which is printed. Only sanity-bounded here.
+/// Compute units under Mollusk, for the report. PROTOCOL.md (upstream
+/// a20a394, #49) quotes `Create` 1,924 + 332 × (255 − bump), `Update` 592,
+/// `Close` 596 for the official program; before 23c9451 (#61) it was about
+/// 6,200 / 970 / 840. Only sanity-bounded here; see `compute_units_by_bump`.
 #[test]
 fn compute_units() {
     let env = setup();
@@ -429,7 +430,41 @@ fn compute_units() {
         ],
     );
     let close = r.compute_units_consumed;
-    let bump = Pubkey::find_program_address(&[b"registry", env.wallet.as_ref()], &env.program_id).1;
-    println!("compute units: create={create} (bump {bump}) update={update} close={close}");
+    println!("compute units: create={create} update={update} close={close}");
     assert!(create < 20_000 && update < 5_000 && close < 5_000);
+}
+
+/// `Create` cost by PDA bump, as upstream's `program/benches/compute_units.rs`
+/// measures it (bumps 255, 254, 253, 249). Prints the numbers for the report
+/// and checks they follow upstream's shape: a constant step per bump below
+/// 255, since `derive_program_address` pays one address derivation per
+/// candidate.
+#[test]
+fn compute_units_by_bump() {
+    let program_id = Pubkey::new_unique();
+    let mollusk = common::mollusk(&program_id);
+    let rent = mollusk.sysvars().rent.minimum_balance(ACCOUNT_LEN);
+    let mut cus = Vec::new();
+    for want in [255u8, 254, 253, 249] {
+        let wallet = (0..)
+            .map(|_| Pubkey::new_unique())
+            .find(|w| find_registry_address(&program_id, w).1 == want)
+            .unwrap();
+        let registry = find_registry_address(&program_id, &wallet).0;
+        let r = mollusk.process_instruction(
+            &instruction::create(&program_id, &wallet, [7; 32], NONCE_0, lock_of(&UNLOCK_0)),
+            &[
+                (wallet, system_account(SOL)),
+                (registry, system_account(rent)),
+                keyed_account_for_system_program(),
+            ],
+        );
+        assert_eq!(r.program_result, ProgramResult::Success);
+        println!("create (bump {want}): {} CU", r.compute_units_consumed);
+        cus.push(r.compute_units_consumed);
+    }
+    let step = cus[1] - cus[0];
+    assert_eq!(cus[2] - cus[1], step);
+    assert_eq!(cus[3] - cus[0], 6 * step);
+    assert!(cus[0] < 2_500 && cus[3] < 4_500, "{cus:?}");
 }

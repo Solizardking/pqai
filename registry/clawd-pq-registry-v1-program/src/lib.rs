@@ -10,10 +10,11 @@
 //! (`CreateAccountAllowPrefund`), the update lock on `Update` and `Close`, and
 //! the `NotTopLevel` check.
 //!
-//! Adapted from the official program (`program/src/lib.rs`, Apache-2.0; see
-//! `NOTICE`). The instruction handlers below are the official ones unchanged;
-//! the differences are the crate layout (the `no_std` interface subset is in
-//! [`interface`]), the `entrypoint` feature and the configurable [`ID`].
+//! Adapted from the official program (`program/src/lib.rs` at a1fb25a,
+//! Apache-2.0; see `NOTICE`). The instruction handlers below are the official
+//! ones; the differences are the crate layout (the `no_std` interface subset
+//! is in [`interface`]), the `entrypoint` feature, the configurable [`ID`],
+//! and an exact-length check on instruction data (see [`interface::exact`]).
 //!
 //! The program never sees public keys or Merkle proofs: it only stores the
 //! root. `Update` and `Close` also need the unlock of the stored update lock,
@@ -27,8 +28,9 @@ pub mod interface;
 
 use {
     crate::interface::{
-        lock_of, CloseData, CreateData, LockNonce, Registry, RegistryError, RegistryInstruction,
-        UpdateData, ACCOUNT_LEN, ACCOUNT_VERSION, REGISTRY_SEED, ZERO_LOCK, ZERO_ROOT,
+        exact, lock_of, CloseData, CreateData, LockNonce, Registry, RegistryError,
+        RegistryInstruction, UpdateData, ACCOUNT_LEN, ACCOUNT_VERSION, REGISTRY_SEED, ZERO_LOCK,
+        ZERO_ROOT,
     },
     pinocchio::{
         cpi::{Seed, Signer},
@@ -86,7 +88,10 @@ pub fn process_instruction(
                 root,
                 lock_nonce,
                 lock,
-            } = exact::<CreateData>(rest).map_err(|_| ProgramError::InvalidInstructionData)?;
+            } = CreateData::from_bytes(
+                exact::<CreateData>(rest).ok_or(ProgramError::InvalidInstructionData)?,
+            )
+            .map_err(|_| ProgramError::InvalidInstructionData)?;
             process_create(program_id, accounts, root, lock_nonce, lock)
         }
         RegistryInstruction::Update => {
@@ -95,7 +100,10 @@ pub fn process_instruction(
                 unlock,
                 next_lock_nonce,
                 next_lock,
-            } = exact::<UpdateData>(rest).map_err(|_| ProgramError::InvalidInstructionData)?;
+            } = UpdateData::from_bytes(
+                exact::<UpdateData>(rest).ok_or(ProgramError::InvalidInstructionData)?,
+            )
+            .map_err(|_| ProgramError::InvalidInstructionData)?;
             process_update(
                 program_id,
                 accounts,
@@ -107,26 +115,13 @@ pub fn process_instruction(
         }
         RegistryInstruction::Close => {
             let CloseData { unlock } =
-                exact::<CloseData>(rest).map_err(|_| ProgramError::InvalidInstructionData)?;
+                CloseData::from_bytes(
+                exact::<CloseData>(rest).ok_or(ProgramError::InvalidInstructionData)?,
+            )
+            .map_err(|_| ProgramError::InvalidInstructionData)?;
             process_close(program_id, accounts, unlock)
         }
     }
-}
-
-/// Decodes an instruction payload of exactly `size_of::<T>()` bytes.
-///
-/// `ZeroCopy::from_bytes` reads a prefix and ignores trailing bytes, so the
-/// length is checked here: PROTOCOL.md requires `InvalidInstructionData` for
-/// data of the wrong length. (Upstream calls `from_bytes` directly; this is
-/// the one change to its handlers, see `NOTICE`.)
-fn exact<'a, T>(rest: &'a [u8]) -> Result<&'a T, ()>
-where
-    T: ZeroCopy + wincode::SchemaRead<'a, wincode::config::DefaultConfig, Dst = T>,
-{
-    if rest.len() != core::mem::size_of::<T>() {
-        return Err(());
-    }
-    <T as ZeroCopy>::from_bytes(rest).map_err(|_| ())
 }
 
 fn err(e: RegistryError) -> ProgramError {

@@ -58,7 +58,7 @@ update lock, the zero/reuse checks and error codes 0-9) are closed by the new
 `clawd-pq-registry-v1-program`, adapted from the official Apache-2.0 program. Its tests are the
 official program tests ported unchanged in substance, plus spec-conformance tests and an
 end-to-end test that runs the official cross-implementation vectors through the compiled program
-and gets the vectors' account bytes. The official `.so` passes the same 14 Mollusk tests.
+and gets the vectors' account bytes. (Synced with upstream a1fb25a on 2026-12-20: the official a1fb25a `.so` passes 27 of the program's 28 Mollusk tests; it now accepts trailing instruction bytes, which this program refuses. See the program README.)
 
 Still open, stated plainly:
 
@@ -82,4 +82,6 @@ The Clawd keys cannot be carried over. Derivation (#5), Falcon keygen (#9), leaf
 `clawd::v1_key_set_for(&[0x0020, 0x0001, 0x0010])` maps Clawd's three implemented families to
 the v1 default key set `0x0101=1,0x0201=1,0x0301=1`. `tree::checked_commitment` then gives the
 v1 root. The test `migrating_the_clawd_default_scheme_list` checks that root against the one the
-official crates computed.
+official crates computed. Since upstream 09fdd36 (#37) every v1 key set must contain ML-DSA-44, so a
+Clawd record without `0x0020` no longer maps on its own: `clawd::v1_key_set_with_ml_dsa_44` adds one
+ML-DSA-44 key.

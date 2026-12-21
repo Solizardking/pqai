@@ -8,9 +8,12 @@ version = "0.0.0"
 edition = "2021"
 [workspace]
 [dependencies]
-solana-pq-key-registry-keygen = { path = "../pq-key-registry/keygen" }
-solana-pq-key-registry-interface = { path = "../pq-key-registry/interface" }
-solana-pubkey = "4"
+# Upstream a1fb25a layout (clients/keys, interface with `alloc`).
+solana-pq-key-registry-keys = { path = "../pq-key-registry/clients/keys" }
+solana-pq-key-registry-interface = { path = "../pq-key-registry/interface", features = ["alloc"] }
+solana-address = { version = "2", features = ["atomic"] }
+solana-hash = { version = "4", features = ["copy", "wincode"] }
+wincode = { version = "0.6", features = ["alloc", "derive"] }
 sha2 = "0.11"
 hex = "0.4"
 serde_json = "1.0.157"

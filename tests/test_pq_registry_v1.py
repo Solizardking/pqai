@@ -88,9 +88,18 @@ class Tree(unittest.TestCase):
         self.assertEqual(v1.key_set_text(v1.key_set_from_clawd([0x0020, 0x0001, 0x0010])), v1.DEFAULT_KEY_SET)
 
     def test_rejects_bad_key_sets(self):
-        for bad in ["", "0x0101=0", "0x0101=1,0x0101=1", "0x9999=1", "0x0101=33"]:
+        for bad in ["", "0x0101=0", "0x0101=1,0x0101=1", "0x9999=1", "0x0101=33",
+                    # ML-DSA-44 is mandatory (upstream 09fdd36, #37).
+                    "0x0102=1", "0x0201=1,0x0301=1"]:
             with self.assertRaises((ValueError, KeyError)):
                 v1.parse_key_set(bad)
+        with self.assertRaises(ValueError):
+            v1.key_set_from_clawd([0x0001, 0x0010])
+
+    def test_deposits(self):
+        self.assertEqual(v1.RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT, 1_684_320)
+        self.assertEqual(v1.DEPOSIT_MAINNET_2026_12_11, 623_150)
+        self.assertEqual(v1.deposit_at(2575), 623_150)
 
 
 class Chain(unittest.TestCase):
@@ -110,7 +119,7 @@ class Chain(unittest.TestCase):
         self.assertEqual(v1.ix_create(root, n1, h(l["lock"])).hex(), ix["create"])
         self.assertEqual(v1.ix_update(root, h(l["unlock"]), n2, h(l["lock2"])).hex(), ix["update"])
         self.assertEqual(v1.ix_close(v1.unlock_of(seed, n2)).hex(), ix["close"])
-        self.assertEqual(ix["create_with_deposit"]["deposit"], v1.RENT_EXEMPT_MINIMUM_DEFAULT)
+        self.assertEqual(ix["create_with_deposit"]["deposit"], v1.RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT)
         prog = v1.b58decode(V["registry_account"]["program_id"])
         _, bump = v1.find_registry_address(prog, wallet)
         acct = v1.pack_account(bump, wallet, root, n1, h(l["lock"]))

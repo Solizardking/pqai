@@ -2,20 +2,22 @@
 //! update lock, account layout and instruction decoding.
 //!
 //! Adapted from the official `solana-pq-key-registry-interface` crate
-//! (`interface/src/{error,lock,state,instruction,merkle,lib}.rs`,
+//! (`interface/src/{error,lock,state,instruction,merkle,lib}.rs` at a1fb25a,
 //! solana-program/pq-key-registry, Apache-2.0). Only the parts the program
 //! uses are kept; the logic and every constant are unchanged. As upstream,
-//! the account and the instruction payloads are zero-copy `wincode` types
-//! over `solana_hash::Hash`. Off-chain code (instruction builders, PDA
-//! lookup, key sets, Merkle proofs) lives in `clawd-pq-registry-v1-compat`,
-//! and `tests/interface_parity.rs` checks that this module and that crate
-//! agree byte for byte.
+//! hashes are `solana_hash::Hash` and the account and instruction fields are
+//! wincode zero-copy structs; the `tag`/`len`/`offset` tables are kept here
+//! for the tests. Off-chain code
+//! (instruction builders, PDA lookup, key sets, Merkle proofs) lives in
+//! `clawd-pq-registry-v1-compat`, and `tests/interface_parity.rs` checks that
+//! this module and that crate agree byte for byte.
 
-use {
-    solana_hash::Hash,
-    solana_sha256_hasher::hashv,
-    wincode::{SchemaRead, SchemaWrite},
-};
+use {solana_hash::Hash, solana_sha256_hasher::hashv};
+use wincode::{SchemaRead, SchemaWrite};
+
+/// A SHA-256 output: `solana_hash::Hash`, a transparent `[u8; 32]`, as
+/// upstream since ef69988 (#59). Kept as an alias for this crate's tests.
+pub type Hash32 = Hash;
 
 /// The nonce an unlock is derived from.
 pub type LockNonce = [u8; 16];
@@ -37,9 +39,8 @@ pub const fn tag_len(tag: &[u8]) -> [u8; 1] {
     [tag.len() as u8]
 }
 
-/// The lock that `unlock` opens: `SHA256(tag(LOCK_TAG) ‖ unlock)`.
-///
-/// Takes a raw byte array to allow for proper zeroizing from clients.
+/// The lock that `unlock` opens: `SHA256(tag(LOCK_TAG) ‖ unlock)`. Takes raw
+/// bytes, as upstream, so clients can keep unlocks in zeroizing buffers.
 pub fn lock_of(unlock: &[u8; 32]) -> Hash {
     hashv(&[&tag_len(LOCK_TAG), LOCK_TAG, unlock])
 }
@@ -101,7 +102,8 @@ impl From<RegistryError> for u32 {
 pub const ACCOUNT_VERSION: u8 = 1;
 pub const ACCOUNT_LEN: usize = 114;
 
-/// Byte ranges of the account fields.
+/// Byte ranges of the account fields (documentation and tests; the program
+/// reads the account zero-copy through [`Registry`]).
 pub mod offset {
     use core::ops::Range;
     pub const ACCOUNT_VERSION: usize = 0;
@@ -124,8 +126,7 @@ pub mod offset {
 ///  82    32  lock
 /// ```
 ///
-/// Every field is a byte or byte array (`Hash` is a transparent `[u8; 32]`),
-/// so the in-memory layout is exactly the account layout.
+/// Read and written zero-copy with wincode, as upstream since 23c9451 (#61).
 #[repr(C)]
 #[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
 #[wincode(assert_zero_copy)]
@@ -138,6 +139,8 @@ pub struct Registry {
     pub lock: Hash,
 }
 
+// Every field is a byte or byte array (`Hash` is a transparent `[u8; 32]`),
+// so the in-memory layout is exactly the account layout.
 const _: () = assert!(core::mem::size_of::<Registry>() == ACCOUNT_LEN);
 
 /// Instruction discriminators.
@@ -154,8 +157,9 @@ pub mod len {
     pub const CLOSE: usize = 1 + 32;
 }
 
-/// The one-byte discriminator. The fixed-layout payload that follows is
-/// [`CreateData`], [`UpdateData`] or [`CloseData`].
+/// The instruction discriminator: a `u8` tag, as upstream since 23c9451
+/// (#61). The fields follow it as [`CreateData`], [`UpdateData`] or
+/// [`CloseData`].
 #[repr(u8)]
 #[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
 #[wincode(tag_encoding = "u8")]
@@ -172,9 +176,8 @@ pub enum RegistryInstruction {
 }
 
 #[repr(C)]
-#[derive(SchemaWrite, SchemaRead)]
+#[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
 #[wincode(assert_zero_copy)]
-#[cfg_attr(test, derive(Debug, PartialEq))]
 pub struct CreateData {
     pub root: Hash,
     pub lock_nonce: LockNonce,
@@ -182,9 +185,8 @@ pub struct CreateData {
 }
 
 #[repr(C)]
-#[derive(SchemaWrite, SchemaRead)]
+#[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
 #[wincode(assert_zero_copy)]
-#[cfg_attr(test, derive(Debug, PartialEq))]
 pub struct UpdateData {
     pub new_root: Hash,
     pub unlock: Hash,
@@ -193,16 +195,28 @@ pub struct UpdateData {
 }
 
 #[repr(C)]
-#[derive(SchemaWrite, SchemaRead)]
+#[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
 #[wincode(assert_zero_copy)]
-#[cfg_attr(test, derive(Debug, PartialEq))]
 pub struct CloseData {
     pub unlock: Hash,
 }
 
+const _: () = assert!(1 + core::mem::size_of::<CreateData>() == len::CREATE);
+const _: () = assert!(1 + core::mem::size_of::<UpdateData>() == len::UPDATE);
+const _: () = assert!(1 + core::mem::size_of::<CloseData>() == len::CLOSE);
+
+/// Clawd adaptation: the fields after the discriminator, refused unless they
+/// are exactly `size_of::<T>()` bytes. Upstream (23c9451) reads them with
+/// `wincode::ZeroCopy::from_bytes`, which only checks there are enough
+/// bytes and ignores any that follow; PROTOCOL.md says data of the wrong
+/// length is `InvalidInstructionData`, which this keeps.
+pub fn exact<T>(rest: &[u8]) -> Option<&[u8]> {
+    (rest.len() == core::mem::size_of::<T>()).then_some(rest)
+}
+
 #[cfg(test)]
 mod tests {
-    use {super::*, wincode::ZeroCopy};
+    use super::*;
 
     #[test]
     fn error_codes_are_0_to_9() {
@@ -228,44 +242,62 @@ mod tests {
         );
     }
 
+    fn h(b: u8) -> Hash {
+        Hash::new_from_array([b; 32])
+    }
+
     #[test]
     fn account_layout() {
-        let mut buf = [0xffu8; ACCOUNT_LEN];
-        {
-            let r = Registry::from_bytes_mut(&mut buf).unwrap();
-            r.account_version = ACCOUNT_VERSION;
-            r.bump = 254;
-            r.wallet = [1; 32];
-            r.root = Hash::new_from_array([2; 32]);
-            r.lock_nonce = [3; 16];
-            r.lock = Hash::new_from_array([4; 32]);
-        }
-        assert_eq!((buf[offset::ACCOUNT_VERSION], buf[offset::BUMP]), (ACCOUNT_VERSION, 254));
+        use wincode::ZeroCopy;
+        let r = Registry {
+            account_version: ACCOUNT_VERSION,
+            bump: 254,
+            wallet: [1; 32],
+            root: h(2),
+            lock_nonce: [3; 16],
+            lock: h(4),
+        };
+        let buf = wincode::serialize(&r).unwrap();
+        assert_eq!(buf.len(), ACCOUNT_LEN);
+        assert_eq!((buf[0], buf[1]), (ACCOUNT_VERSION, 254));
         assert_eq!(&buf[offset::WALLET], &[1; 32]);
         assert_eq!(&buf[offset::ROOT], &[2; 32]);
         assert_eq!(&buf[offset::LOCK_NONCE], &[3; 16]);
         assert_eq!(&buf[offset::LOCK], &[4; 32]);
+        let mut buf2 = buf.clone();
+        assert_eq!(Registry::from_bytes_mut(&mut buf2).unwrap(), &r);
         assert!(Registry::from_bytes(&buf[..ACCOUNT_LEN - 1]).is_err());
     }
 
     #[test]
-    fn payload_sizes_and_tags() {
-        // `from_bytes` reads a prefix; the program checks the exact length.
-        assert_eq!(core::mem::size_of::<CreateData>(), len::CREATE - 1);
-        assert_eq!(core::mem::size_of::<UpdateData>(), len::UPDATE - 1);
-        assert_eq!(core::mem::size_of::<CloseData>(), len::CLOSE - 1);
-        let d = [0u8; 200];
-        assert!(CreateData::from_bytes(&d[..len::CREATE - 2]).is_err());
-        assert!(UpdateData::from_bytes(&d[..len::UPDATE - 2]).is_err());
-        assert!(CloseData::from_bytes(&d[..len::CLOSE - 2]).is_err());
-        for (t, want) in [
-            (tag::CREATE, RegistryInstruction::Create),
-            (tag::UPDATE, RegistryInstruction::Update),
-            (tag::CLOSE, RegistryInstruction::Close),
-        ] {
-            assert_eq!(wincode::deserialize::<RegistryInstruction>(&[t]).unwrap(), want);
+    fn instruction_layout_and_lengths() {
+        use wincode::ZeroCopy;
+        for (i, ix) in [
+            RegistryInstruction::Create,
+            RegistryInstruction::Update,
+            RegistryInstruction::Close,
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            assert_eq!(wincode::serialize(&ix).unwrap(), [i as u8]);
+            assert_eq!(wincode::deserialize::<RegistryInstruction>(&[i as u8]).unwrap(), ix);
         }
         assert!(wincode::deserialize::<RegistryInstruction>(&[3]).is_err());
-        assert!(wincode::deserialize::<RegistryInstruction>(&[]).is_err());
+        let c = CreateData { root: h(9), lock_nonce: [1; 16], lock: h(2) };
+        let d = wincode::serialize(&c).unwrap();
+        assert_eq!((d.len(), d[0], d[32], d[48]), (len::CREATE - 1, 9, 1, 2));
+        assert_eq!(CreateData::from_bytes(&d).unwrap(), &c);
+        let u = UpdateData { new_root: h(8), unlock: h(3), next_lock_nonce: [4; 16], next_lock: h(5) };
+        let d = wincode::serialize(&u).unwrap();
+        assert_eq!((d.len(), d[0], d[32], d[64], d[80]), (len::UPDATE - 1, 8, 3, 4, 5));
+        assert_eq!(UpdateData::from_bytes(&d).unwrap(), &u);
+        let cl = CloseData { unlock: h(6) };
+        assert_eq!(wincode::serialize(&cl).unwrap(), [6; 32]);
+        // Exact lengths only.
+        assert!(exact::<CreateData>(&[0; 80]).is_some());
+        assert!(exact::<CreateData>(&[0; 79]).is_none());
+        assert!(exact::<CreateData>(&[0; 81]).is_none());
+        assert!(exact::<CloseData>(&[0; 33]).is_none());
     }
 }

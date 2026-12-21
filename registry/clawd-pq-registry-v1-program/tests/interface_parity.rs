@@ -10,6 +10,10 @@ use {
     wincode::ZeroCopy,
 };
 
+fn h(b: [u8; 32]) -> Hash {
+    Hash::new_from_array(b)
+}
+
 fn bytes<const N: usize>(seed: u8) -> [u8; N] {
     core::array::from_fn(|i| seed.wrapping_mul(31).wrapping_add(i as u8 * 7))
 }
@@ -63,42 +67,64 @@ fn account_layout_matches() {
             lock: bytes(s + 3),
         };
         let mut a = [0u8; 114];
-        let mut b = [0u8; 114];
         c.pack(&mut a).unwrap();
-        {
-            let p = prog::Registry::from_bytes_mut(&mut b).unwrap();
-            p.account_version = c.account_version;
-            p.bump = c.bump;
-            p.wallet = c.wallet;
-            p.root = Hash::new_from_array(c.root);
-            p.lock_nonce = c.lock_nonce;
-            p.lock = Hash::new_from_array(c.lock);
-        }
-        assert_eq!(a, b);
-        let p = prog::Registry::from_bytes(&a).unwrap();
-        assert_eq!(p.account_version, prog::ACCOUNT_VERSION);
-        assert_eq!(p.lock.to_bytes(), c.lock);
+        let p = prog::Registry {
+            account_version: c.account_version,
+            bump: c.bump,
+            wallet: c.wallet,
+            root: h(c.root),
+            lock_nonce: c.lock_nonce,
+            lock: h(c.lock),
+        };
+        let b = wincode::serialize(&p).unwrap();
+        assert_eq!(&a[..], &b[..]);
+        let mut a2 = a;
+        assert_eq!(prog::Registry::from_bytes_mut(&mut a2).unwrap(), &p);
     }
 }
 
+/// The program's decoding path (discriminator via wincode, exact-length
+/// fields via zero-copy) recovers exactly what the compat client encodes.
 #[test]
 fn program_decodes_what_the_client_encodes() {
     use compat::instruction::RegistryInstruction as C;
-    let h = Hash::new_from_array;
+    use prog::RegistryInstruction as P;
     for s in 0..16u8 {
         let (r, u, n, l) = (bytes::<32>(s), bytes::<32>(s + 1), bytes::<16>(s + 2), bytes::<32>(s + 3));
-        let create = C::Create { root: r, lock_nonce: n, lock: l }.pack();
-        assert_eq!(wincode::deserialize::<prog::RegistryInstruction>(&create[..1]).unwrap(), prog::RegistryInstruction::Create);
-        let d = prog::CreateData::from_bytes(&create[1..]).unwrap();
-        assert_eq!((d.root, d.lock_nonce, d.lock), (h(r), n, h(l)));
-
-        let update = C::Update { new_root: r, unlock: u, next_lock_nonce: n, next_lock: l }.pack();
-        assert_eq!(wincode::deserialize::<prog::RegistryInstruction>(&update[..1]).unwrap(), prog::RegistryInstruction::Update);
-        let d = prog::UpdateData::from_bytes(&update[1..]).unwrap();
-        assert_eq!((d.new_root, d.unlock, d.next_lock_nonce, d.next_lock), (h(r), h(u), n, h(l)));
-
-        let close = C::Close { unlock: u }.pack();
-        assert_eq!(wincode::deserialize::<prog::RegistryInstruction>(&close[..1]).unwrap(), prog::RegistryInstruction::Close);
-        assert_eq!(prog::CloseData::from_bytes(&close[1..]).unwrap().unlock, h(u));
+        for c in [
+            C::Create { root: r, lock_nonce: n, lock: l },
+            C::Update { new_root: r, unlock: u, next_lock_nonce: n, next_lock: l },
+            C::Close { unlock: u },
+        ] {
+            let data = c.pack();
+            let (d, rest) = data.split_first().unwrap();
+            let tag: P = wincode::deserialize(&[*d]).unwrap();
+            match (&c, tag) {
+                (C::Create { .. }, P::Create) => {
+                    let x = prog::CreateData::from_bytes(prog::exact::<prog::CreateData>(rest).unwrap()).unwrap();
+                    assert_eq!((x.root.to_bytes(), x.lock_nonce, x.lock.to_bytes()), (r, n, l));
+                }
+                (C::Update { .. }, P::Update) => {
+                    let x = prog::UpdateData::from_bytes(prog::exact::<prog::UpdateData>(rest).unwrap()).unwrap();
+                    assert_eq!(
+                        (x.new_root.to_bytes(), x.unlock.to_bytes(), x.next_lock_nonce, x.next_lock.to_bytes()),
+                        (r, u, n, l)
+                    );
+                }
+                (C::Close { .. }, P::Close) => {
+                    let x = prog::CloseData::from_bytes(prog::exact::<prog::CloseData>(rest).unwrap()).unwrap();
+                    assert_eq!(x.unlock.to_bytes(), u);
+                }
+                (c, p) => panic!("{c:?} decoded as {p:?}"),
+            }
+            assert_eq!(C::unpack(&data), Some(c.clone()));
+            // One byte more or less is not an instruction.
+            let mut longer = data.clone();
+            longer.push(0);
+            assert!(prog::exact::<prog::CreateData>(&longer[1..]).is_none());
+            assert!(prog::exact::<prog::UpdateData>(&longer[1..]).is_none());
+            assert!(prog::exact::<prog::CloseData>(&longer[1..]).is_none());
+            assert!(prog::exact::<prog::UpdateData>(&rest[..rest.len() - 1]).is_none());
+        }
     }
 }

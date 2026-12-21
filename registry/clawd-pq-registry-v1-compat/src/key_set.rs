@@ -1,7 +1,7 @@
 //! The encoded key set (PROTOCOL.md, Key sets). Vendored from
-//! solana-pq-key-registry-interface `key_set.rs` (Apache-2.0), at
-//! upstream a1fb25a. ML-DSA-44 is mandatory: it is always the first entry, so
-//! its key 0 always sits at leaf 0.
+//! solana-pq-key-registry-interface `key_set.rs` (Apache-2.0), synced to
+//! upstream a1fb25a: ML-DSA-44 is mandatory (09fdd36, #37), so it is always
+//! the first entry and its key 0 always sits at leaf 0.
 
 use crate::scheme::{SchemeId, NUM_LEAVES};
 

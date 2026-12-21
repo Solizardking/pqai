@@ -51,7 +51,10 @@ fn main() {
         &program,
         &w,
         &w,
-        state::RENT_EXEMPT_MINIMUM_DEFAULT,
+        // Offline, so the Rent sysvar cannot be read here: the 2026-12-11
+        // mainnet/devnet value PROTOCOL.md quotes. Online clients must use
+        // getMinimumBalanceForRentExemption(114) minus what the PDA holds.
+        state::DEPOSIT_MAINNET_2026_12_11,
         c.root(),
         nonce,
         lock,
@@ -63,7 +66,7 @@ fn main() {
     println!("registry    {registry} (bump {bump})");
     println!(
         "ix[0]       system transfer {} lamports, data {}",
-        state::RENT_EXEMPT_MINIMUM_DEFAULT,
+        state::DEPOSIT_MAINNET_2026_12_11,
         hex::encode(&transfer.data)
     );
     println!("ix[1]       Create data {}", hex::encode(&create.data));

@@ -7,17 +7,17 @@ byte-compatible with the official program:
 
 | PROTOCOL.md | Here |
 |---|---|
-| Instructions `0 Create(root, lock_nonce, lock)`, `1 Update(new_root, unlock, next_lock_nonce, next_lock)`, `2 Close(unlock)`, fixed length | `interface::{RegistryInstruction, CreateData, UpdateData, CloseData}`, `exact` |
+| Instructions `0 Create(root, lock_nonce, lock)`, `1 Update(new_root, unlock, next_lock_nonce, next_lock)`, `2 Close(unlock)`, fixed length | `interface::{RegistryInstruction, CreateData, UpdateData, CloseData, exact}` (wincode zero-copy, exact length) |
 | Account lists (`[s] wallet, [w] registry, system_program` / `[s] wallet, [w] registry` / `+ [w] destination`) | `process_create`, `process_update`, `process_close` |
-| PDA `[b"registry", wallet]`, 114-byte account (version, bump, wallet, root, lock_nonce, lock) | `interface::{REGISTRY_SEED, Registry}` |
+| PDA `[b"registry", wallet]`, 114-byte account (version, bump, wallet, root, lock_nonce, lock) | `interface::{REGISTRY_SEED, Registry}` (wincode zero-copy) |
 | Prefund-style `Create`: client transfers the rent-exempt minimum first, program calls `CreateAccountAllowPrefund` without funding; pre-existing lamports count; `AccountNotRentExempt` | `process_create` |
 | Update lock `lock = H(tag(lock) ‖ unlock)`, 16-byte nonce, checked on `Update` and `Close` | `load`, `interface::lock_of` |
 | `ZeroRoot`, `ZeroLock`, `LockReused`, `NotTopLevel` | `process_*`, `stack_height` |
 | Errors `Custom(0..9)` | `interface::RegistryError` |
 
-It is adapted from the official Apache-2.0 program at commit `a1fb25a`
-(2026-12-18): the instruction handlers are upstream's, with one deviation
-(see `NOTICE` and below). The client side (key derivation,
+It is adapted from the official Apache-2.0 program (synced to `a1fb25a`); the
+instruction handlers are upstream's apart from an exact-length check on
+instruction data (see `NOTICE`). The client side (key derivation,
 root, locks, instruction builders) is `../clawd-pq-registry-v1-compat`, which
 the tests use to build every instruction. The Clawd-format program
 (`../clawd-pq-key-registry-program`) is a separate program and is not changed.
@@ -35,7 +35,9 @@ git-ignored. Do not commit it.
 ## Build and test
 
 Needs Rust 1.98.1 (`rust-toolchain.toml`, for mollusk-svm 0.18 / Agave 4.4)
-and `cargo-build-sbf` (Agave 4.4.x, platform-tools v1.57).
+and `cargo-build-sbf` (Agave 4.4.x, platform-tools v1.57). On a fresh
+aarch64 Debian box, `cargo install` needs a C toolchain first
+(`build-essential`).
 
 ```sh
 cd clawd-pq-registry-v1-program
@@ -61,20 +63,26 @@ CLAWD_PQ_REGISTRY_V1_PROGRAM_ID=<base58> cargo build-sbf
 
 ## Tests
 
+Synced with upstream `a1fb25a` (2026-12-18); see `NOTICE`.
+
 - `src/interface.rs` (4 unit tests): error codes 0-9, the official lock
-  vector, account layout and offsets, instruction lengths.
-- `tests/program.rs` (7): the official program tests, ported. Create →
-  Update → Close; deposit checks; bad input on Create (zero root,
-  already initialized, zero lock, foreign PDA, missing signature,
-  read-only registry, wrong System Program); `NotTopLevel` via a CPI caller
-  for all three instructions; ownership, zero root/lock, `LockReused`,
-  `InvalidDestination`, `Uninitialized`, non-PDA, foreign owner; wrong
-  unlock; missing signature, read-only accounts, too few accounts, bad data.
-- `tests/spec_conformance.rs` (6): each error code 0-9 produced by name and
+  vector, account layout and offsets (wincode zero-copy), instruction
+  layout, discriminators and exact lengths.
+- `tests/upstream_access.rs` (7) and `tests/upstream_create.rs` (9): the
+  official program tests at `a1fb25a` (`program/tests/{access,create}.rs`,
+  cb3fa69 #51), ported through a small interface shim
+  (`tests/upstream_common`). Lifecycle; deposit; bad input on `Create`;
+  empty system account; same-root update rotates the lock; close to the
+  wallet; close overflow; `create_with_deposit` in a transaction; Close and
+  Create again in one transaction; `NotTopLevel` via a CPI caller;
+  ownership; unlock; signature and accounts; malformed registry data
+  (empty, short, version 0, version 2 → `InvalidAccountData`).
+- `tests/spec_conformance.rs` (7): each error code 0-9 produced by name and
   all ten covered; prefund `Create` inside one transaction built by
   `create_with_deposit`; a griefed or over-funded PDA cannot block `Create`;
   a short deposit fails; the update lock over a chain of updates (stale
-  unlocks refused on `Update` and `Close`); malformed data; compute units.
+  unlocks refused on `Update` and `Close`); malformed data (including one
+  trailing byte); compute units, and `Create` by PDA bump.
 - `tests/e2e_official_vectors.rs` (1): wallet seed `07×32` → compat client
   derives the root `59a7565c…f81b` (full keygen and self-check), the locks
   and the instructions, which must equal the official cross-implementation
@@ -86,33 +94,37 @@ CLAWD_PQ_REGISTRY_V1_PROGRAM_ID=<base58> cargo build-sbf
   interface against the compat crate (constants, lock hash, account bytes,
   instruction decoding).
 
-## Upstream a1fb25a, and the one deviation
+The official `a1fb25a` program's `.so`, dropped in as `SBF_OUT_DIR`, passes
+27 of these 28 Mollusk tests. The exception is `malformed_instruction_data`:
+upstream now reads instruction fields with `wincode::ZeroCopy::from_bytes`,
+which ignores trailing bytes, so `Close` with 34 bytes of data gets past
+decoding (it then fails on accounts). This crate keeps PROTOCOL.md's rule
+that data of the wrong length is `InvalidInstructionData`.
 
-Upstream moved the interface to wincode zero-copy types and
-`solana_hash::Hash`, split `check_registry_account` out of `load`, and made
-ML-DSA-44 mandatory as the first key-set entry (enforced client-side; the
-compat crate's `key_set.rs` now does the same). The Merkle hashing, account
-layout and error codes did not change.
+## Compute units
 
-Deposit: upstream now quotes 623,150 lamports for the 114-byte account
-((114 + 128) bytes × 2,575 lamports per byte, the rent-exempt minimum).
+Measured under Mollusk (Agave 4.4.2), as upstream's
+`program/benches/compute_units.md`:
 
-**Strict length.** wincode's `ZeroCopy::from_bytes` reads a prefix and
-ignores trailing bytes, so the upstream program at `a1fb25a` accepts
-`Create`/`Update`/`Close` data with extra bytes appended. PROTOCOL.md says
-data of the wrong length fails with `InvalidInstructionData`; this program
-checks the exact length first (`exact` in `src/lib.rs`). The upstream `.so`,
-dropped in as `SBF_OUT_DIR`, therefore fails `malformed_instruction_data`
-and passes the other Mollusk tests.
+| | this crate | upstream a1fb25a |
+|---|---|---|
+| Create, bump 255 | 1,944 | 1,924 |
+| Create, bump 254 | 2,276 | 2,256 |
+| Create, bump 253 | 2,608 | 2,588 |
+| Create, bump 249 | 3,936 | 3,916 |
+| Update | 612 | 592 |
+| Close | 609 | 596 / 594 |
 
-Compute units under Mollusk, same harness, PDA bump 253:
+`Create` costs 1,944 + 332 × (255 − bump): `derive_program_address` pays
+one address derivation per bump candidate (before the sync, with
+`find_program_address`, `Create` was about 6,200). The extra ~20 CU are the
+exact-length check.
 
-| | Create | Update | Close |
-|---|---|---|---|
-| this program | 2,608 | 612 | 609 |
-| upstream `.so` (`a1fb25a`) | 2,588 | 592 | 594 |
+## Deposit
 
-The length check itself costs nothing measurable (2,600 / 605 / 611 with it
-disabled); the remaining ~15-20 CU difference comes from the build, not the
-handler code. Create cost depends on the bump: upstream quotes
-1,924 + 332 × (255 − bump), so 1,924-3,916 CU over the first seven bumps.
+`Create` needs the rent-exempt minimum for 114 bytes at the PDA, read from
+the Rent sysvar: `(128 + 114) × lamports_per_byte`. PROTOCOL.md quotes
+623,150 lamports for mainnet and devnet on 2026-12-11 (2,575 per byte).
+Mollusk and a fresh test validator use Agave's `Rent::default()`, 1,684,320
+lamports, which the tests and vectors use. Clients must read the Rent sysvar
+(`getMinimumBalanceForRentExemption(114)`), not hard-code either value.

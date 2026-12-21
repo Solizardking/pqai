@@ -5,30 +5,35 @@ EXPERIMENTAL, UNAUDITED.
 
 This crate is adapted from solana-program/pq-key-registry
 (https://github.com/solana-program/pq-key-registry), commit
-a1fb25a (2026-12-18; earlier ports were from eed3366), licensed under the Apache License,
+eed3366291b2a1dbcf17eb9664efc059a97a437b, and synced on 2026-12-20 to commit
+a1fb25a305e828acde95acdd8f8425756772489f, licensed under the Apache License,
 Version 2.0 (see LICENSE). Copyright the solana-program/pq-key-registry
 contributors.
 
 Derived files and what changed:
 
-- src/lib.rs: from program/src/lib.rs. The instruction handlers
+- src/lib.rs: from program/src/lib.rs (a1fb25a). The instruction handlers
   (process_instruction, check_registry_account, load, process_create,
-  process_update, process_close, the NotTopLevel check) are upstream's, with
-  one change: payloads are decoded through a helper, `exact`, that refuses
-  instruction data longer than the payload before calling wincode's
-  `ZeroCopy::from_bytes` (which ignores trailing bytes). PROTOCOL.md requires
-  InvalidInstructionData for data of the wrong length. Also changed: imports point
-  at src/interface.rs; the entrypoint, allocator and panic handler sit behind
-  an `entrypoint` feature; a configurable program ID constant (`ID`) is added;
-  module documentation is rewritten.
+  process_update, process_close, the NotTopLevel check) are upstream's.
+  Changed: imports point at src/interface.rs; the entrypoint, allocator and
+  panic handler sit behind an `entrypoint` feature; a configurable program ID
+  constant (`ID`) is added; module documentation is rewritten; the
+  instruction fields must be exactly their size (`interface::exact`), where
+  upstream's `ZeroCopy::from_bytes` ignores trailing bytes.
 - src/interface.rs: the no_std subset of interface/src/{error,lock,state,
-  instruction,merkle,lib}.rs that the program uses, in upstream's wincode
-  zero-copy form (`Registry`, `CreateData`, `UpdateData`, `CloseData`,
-  `solana_hash::Hash`). Logic and constants are unchanged; tests added.
-- tests/program.rs: from program/tests/program.rs. Same scenarios and
-  assertions; instructions are built with clawd-pq-registry-v1-compat (itself
-  vendored from the official interface crate) and the program is loaded under
-  this crate's name.
+  instruction,merkle,lib}.rs (a1fb25a) that the program uses: the same
+  wincode zero-copy `Registry`, `CreateData`, `UpdateData`, `CloseData` and
+  `u8`-tagged `RegistryInstruction`, `solana_hash::Hash` hashes and
+  `lock_of(&[u8; 32])`. Logic and constants are unchanged; the `tag`, `len`
+  and `offset` tables and `exact` are added; tests added.
+- tests/upstream_access.rs, tests/upstream_create.rs,
+  tests/upstream_common/mod.rs: from program/tests/{access,create}.rs and
+  program/tests/common/mod.rs (a1fb25a, cb3fa69 #51). Same scenarios and
+  assertions; the program and CPI fixture are loaded under this crate's
+  names and the interface crate is replaced by a shim over
+  clawd-pq-registry-v1-compat and src/interface.rs. They replace
+  tests/program.rs (the port of the old program/tests/program.rs), as
+  upstream replaced it.
 - tests/fixtures/cpi-caller/src/lib.rs: from
   program/tests/fixtures/cpi-caller/src/lib.rs, unmodified apart from a header.
 - Cargo.lock: seeded from the upstream Cargo.lock.
