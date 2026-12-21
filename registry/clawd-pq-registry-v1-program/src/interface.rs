@@ -4,24 +4,27 @@
 //! Adapted from the official `solana-pq-key-registry-interface` crate
 //! (`interface/src/{error,lock,state,instruction,merkle,lib}.rs`,
 //! solana-program/pq-key-registry, Apache-2.0). Only the parts the program
-//! uses are kept; the logic and every constant are unchanged. Off-chain code
-//! (instruction builders, PDA lookup, key sets, Merkle proofs) lives in
-//! `clawd-pq-registry-v1-compat`, and `tests/interface_parity.rs` checks that
-//! this module and that crate agree byte for byte.
+//! uses are kept; the logic and every constant are unchanged. As upstream,
+//! the account and the instruction payloads are zero-copy `wincode` types
+//! over `solana_hash::Hash`. Off-chain code (instruction builders, PDA
+//! lookup, key sets, Merkle proofs) lives in `clawd-pq-registry-v1-compat`,
+//! and `tests/interface_parity.rs` checks that this module and that crate
+//! agree byte for byte.
 
-use solana_sha256_hasher::hashv;
-
-/// A SHA-256 output.
-pub type Hash32 = [u8; 32];
+use {
+    solana_hash::Hash,
+    solana_sha256_hasher::hashv,
+    wincode::{SchemaRead, SchemaWrite},
+};
 
 /// The nonce an unlock is derived from.
 pub type LockNonce = [u8; 16];
 
 /// The all-zero root, which `Create` and `Update` refuse to store.
-pub const ZERO_ROOT: Hash32 = [0u8; 32];
+pub const ZERO_ROOT: Hash = Hash::new_from_array([0u8; 32]);
 
 /// The all-zero lock, which `Create` and `Update` refuse to store.
-pub const ZERO_LOCK: Hash32 = [0u8; 32];
+pub const ZERO_LOCK: Hash = Hash::new_from_array([0u8; 32]);
 
 /// Seed prefix for registry PDAs: `[REGISTRY_SEED, wallet_address]`.
 pub const REGISTRY_SEED: &[u8] = b"registry";
@@ -35,8 +38,10 @@ pub const fn tag_len(tag: &[u8]) -> [u8; 1] {
 }
 
 /// The lock that `unlock` opens: `SHA256(tag(LOCK_TAG) ‖ unlock)`.
-pub fn lock_of(unlock: &Hash32) -> Hash32 {
-    hashv(&[&tag_len(LOCK_TAG), LOCK_TAG, unlock]).to_bytes()
+///
+/// Takes a raw byte array to allow for proper zeroizing from clients.
+pub fn lock_of(unlock: &[u8; 32]) -> Hash {
+    hashv(&[&tag_len(LOCK_TAG), LOCK_TAG, unlock])
 }
 
 /// Program error codes, surfaced as `ProgramError::Custom(code)`. Codes 0-9
@@ -118,52 +123,22 @@ pub mod offset {
 ///  66    16  lock_nonce
 ///  82    32  lock
 /// ```
+///
+/// Every field is a byte or byte array (`Hash` is a transparent `[u8; 32]`),
+/// so the in-memory layout is exactly the account layout.
 #[repr(C)]
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
+#[wincode(assert_zero_copy)]
 pub struct Registry {
     pub account_version: u8,
     pub bump: u8,
     pub wallet: [u8; 32],
-    pub root: Hash32,
+    pub root: Hash,
     pub lock_nonce: LockNonce,
-    pub lock: Hash32,
+    pub lock: Hash,
 }
 
 const _: () = assert!(core::mem::size_of::<Registry>() == ACCOUNT_LEN);
-
-impl Registry {
-    /// Unpacks exactly [`ACCOUNT_LEN`] bytes, at any version.
-    pub fn unpack(data: &[u8]) -> Option<Self> {
-        let d: &[u8; ACCOUNT_LEN] = data.try_into().ok()?;
-        Some(Self {
-            account_version: d[offset::ACCOUNT_VERSION],
-            bump: d[offset::BUMP],
-            wallet: d[offset::WALLET].try_into().ok()?,
-            root: d[offset::ROOT].try_into().ok()?,
-            lock_nonce: d[offset::LOCK_NONCE].try_into().ok()?,
-            lock: d[offset::LOCK].try_into().ok()?,
-        })
-    }
-
-    /// Writes the account into `data`, which must be exactly
-    /// [`ACCOUNT_LEN`] bytes.
-    pub fn pack(&self, data: &mut [u8]) -> Option<()> {
-        let d: &mut [u8; ACCOUNT_LEN] = data.try_into().ok()?;
-        d[offset::ACCOUNT_VERSION] = self.account_version;
-        d[offset::BUMP] = self.bump;
-        d[offset::WALLET].copy_from_slice(&self.wallet);
-        d[offset::ROOT].copy_from_slice(&self.root);
-        d[offset::LOCK_NONCE].copy_from_slice(&self.lock_nonce);
-        d[offset::LOCK].copy_from_slice(&self.lock);
-        Some(())
-    }
-
-    /// Unpacks a registry that `Create` initialized: exactly
-    /// [`ACCOUNT_LEN`] bytes at [`ACCOUNT_VERSION`].
-    pub fn unpack_initialized(data: &[u8]) -> Option<Self> {
-        Self::unpack(data).filter(|r| r.account_version == ACCOUNT_VERSION)
-    }
-}
 
 /// Instruction discriminators.
 pub mod tag {
@@ -179,73 +154,55 @@ pub mod len {
     pub const CLOSE: usize = 1 + 32;
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// The one-byte discriminator. The fixed-layout payload that follows is
+/// [`CreateData`], [`UpdateData`] or [`CloseData`].
+#[repr(u8)]
+#[derive(Clone, Debug, PartialEq, Eq, SchemaWrite, SchemaRead)]
+#[wincode(tag_encoding = "u8")]
 pub enum RegistryInstruction {
     /// `[0, root:[32], lock_nonce:[16], lock:[32]]`.
     /// Accounts: `[s] wallet`, `[w] registry`, `[] system_program`.
-    Create {
-        root: Hash32,
-        lock_nonce: LockNonce,
-        lock: Hash32,
-    },
+    Create,
     /// `[1, new_root:[32], unlock:[32], next_lock_nonce:[16], next_lock:[32]]`.
     /// Accounts: `[s] wallet`, `[w] registry`.
-    Update {
-        new_root: Hash32,
-        unlock: Hash32,
-        next_lock_nonce: LockNonce,
-        next_lock: Hash32,
-    },
+    Update,
     /// `[2, unlock:[32]]`.
     /// Accounts: `[s] wallet`, `[w] registry`, `[w] destination`.
-    Close { unlock: Hash32 },
+    Close,
 }
 
-/// Splits fixed-size fields off the front of instruction data.
-struct Reader<'a>(&'a [u8]);
-
-impl Reader<'_> {
-    fn take<const N: usize>(&mut self) -> Option<[u8; N]> {
-        let (head, rest) = self.0.split_first_chunk::<N>()?;
-        self.0 = rest;
-        Some(*head)
-    }
-
-    /// `Some(())` if every byte was consumed.
-    fn finish(self) -> Option<()> {
-        self.0.is_empty().then_some(())
-    }
+#[repr(C)]
+#[derive(SchemaWrite, SchemaRead)]
+#[wincode(assert_zero_copy)]
+#[cfg_attr(test, derive(Debug, PartialEq))]
+pub struct CreateData {
+    pub root: Hash,
+    pub lock_nonce: LockNonce,
+    pub lock: Hash,
 }
 
-impl RegistryInstruction {
-    /// Decodes instruction data; `None` for an unknown discriminator or a
-    /// wrong length.
-    pub fn unpack(data: &[u8]) -> Option<Self> {
-        let (&t, rest) = data.split_first()?;
-        let mut r = Reader(rest);
-        let ix = match t {
-            tag::CREATE => Self::Create {
-                root: r.take()?,
-                lock_nonce: r.take()?,
-                lock: r.take()?,
-            },
-            tag::UPDATE => Self::Update {
-                new_root: r.take()?,
-                unlock: r.take()?,
-                next_lock_nonce: r.take()?,
-                next_lock: r.take()?,
-            },
-            tag::CLOSE => Self::Close { unlock: r.take()? },
-            _ => return None,
-        };
-        r.finish()?;
-        Some(ix)
-    }
+#[repr(C)]
+#[derive(SchemaWrite, SchemaRead)]
+#[wincode(assert_zero_copy)]
+#[cfg_attr(test, derive(Debug, PartialEq))]
+pub struct UpdateData {
+    pub new_root: Hash,
+    pub unlock: Hash,
+    pub next_lock_nonce: LockNonce,
+    pub next_lock: Hash,
+}
+
+#[repr(C)]
+#[derive(SchemaWrite, SchemaRead)]
+#[wincode(assert_zero_copy)]
+#[cfg_attr(test, derive(Debug, PartialEq))]
+pub struct CloseData {
+    pub unlock: Hash,
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use {super::*, wincode::ZeroCopy};
 
     #[test]
     fn error_codes_are_0_to_9() {
@@ -272,44 +229,43 @@ mod tests {
     }
 
     #[test]
-    fn account_roundtrip() {
-        let r = Registry {
-            account_version: ACCOUNT_VERSION,
-            bump: 254,
-            wallet: [1; 32],
-            root: [2; 32],
-            lock_nonce: [3; 16],
-            lock: [4; 32],
-        };
+    fn account_layout() {
         let mut buf = [0xffu8; ACCOUNT_LEN];
-        r.pack(&mut buf).unwrap();
-        assert_eq!(Registry::unpack_initialized(&buf), Some(r));
-        assert_eq!((buf[0], buf[1]), (ACCOUNT_VERSION, 254));
-        assert_eq!(&buf[2..34], &[1; 32]);
-        assert_eq!(&buf[34..66], &[2; 32]);
-        assert_eq!(&buf[66..82], &[3; 16]);
-        assert_eq!(&buf[82..114], &[4; 32]);
-        assert_eq!(Registry::unpack(&buf[..ACCOUNT_LEN - 1]), None);
-        assert!(Registry::pack(&Registry::unpack(&buf).unwrap(), &mut [0u8; 115]).is_none());
-        buf[0] = 0;
-        assert!(Registry::unpack(&buf).is_some());
-        assert_eq!(Registry::unpack_initialized(&buf), None);
+        {
+            let r = Registry::from_bytes_mut(&mut buf).unwrap();
+            r.account_version = ACCOUNT_VERSION;
+            r.bump = 254;
+            r.wallet = [1; 32];
+            r.root = Hash::new_from_array([2; 32]);
+            r.lock_nonce = [3; 16];
+            r.lock = Hash::new_from_array([4; 32]);
+        }
+        assert_eq!((buf[offset::ACCOUNT_VERSION], buf[offset::BUMP]), (ACCOUNT_VERSION, 254));
+        assert_eq!(&buf[offset::WALLET], &[1; 32]);
+        assert_eq!(&buf[offset::ROOT], &[2; 32]);
+        assert_eq!(&buf[offset::LOCK_NONCE], &[3; 16]);
+        assert_eq!(&buf[offset::LOCK], &[4; 32]);
+        assert!(Registry::from_bytes(&buf[..ACCOUNT_LEN - 1]).is_err());
     }
 
     #[test]
-    fn unpack_rejects_wrong_lengths_and_tags() {
-        for (t, n) in [
-            (tag::CREATE, len::CREATE),
-            (tag::UPDATE, len::UPDATE),
-            (tag::CLOSE, len::CLOSE),
+    fn payload_sizes_and_tags() {
+        // `from_bytes` reads a prefix; the program checks the exact length.
+        assert_eq!(core::mem::size_of::<CreateData>(), len::CREATE - 1);
+        assert_eq!(core::mem::size_of::<UpdateData>(), len::UPDATE - 1);
+        assert_eq!(core::mem::size_of::<CloseData>(), len::CLOSE - 1);
+        let d = [0u8; 200];
+        assert!(CreateData::from_bytes(&d[..len::CREATE - 2]).is_err());
+        assert!(UpdateData::from_bytes(&d[..len::UPDATE - 2]).is_err());
+        assert!(CloseData::from_bytes(&d[..len::CLOSE - 2]).is_err());
+        for (t, want) in [
+            (tag::CREATE, RegistryInstruction::Create),
+            (tag::UPDATE, RegistryInstruction::Update),
+            (tag::CLOSE, RegistryInstruction::Close),
         ] {
-            let mut d = [0u8; 200];
-            d[0] = t;
-            assert!(RegistryInstruction::unpack(&d[..n]).is_some());
-            assert!(RegistryInstruction::unpack(&d[..n - 1]).is_none());
-            assert!(RegistryInstruction::unpack(&d[..n + 1]).is_none());
+            assert_eq!(wincode::deserialize::<RegistryInstruction>(&[t]).unwrap(), want);
         }
-        assert!(RegistryInstruction::unpack(&[3]).is_none());
-        assert!(RegistryInstruction::unpack(&[]).is_none());
+        assert!(wincode::deserialize::<RegistryInstruction>(&[3]).is_err());
+        assert!(wincode::deserialize::<RegistryInstruction>(&[]).is_err());
     }
 }

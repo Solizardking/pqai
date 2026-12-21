@@ -5,22 +5,26 @@ EXPERIMENTAL, UNAUDITED.
 
 This crate is adapted from solana-program/pq-key-registry
 (https://github.com/solana-program/pq-key-registry), commit
-eed3366291b2a1dbcf17eb9664efc059a97a437b, licensed under the Apache License,
+a1fb25a (2026-12-18; earlier ports were from eed3366), licensed under the Apache License,
 Version 2.0 (see LICENSE). Copyright the solana-program/pq-key-registry
 contributors.
 
 Derived files and what changed:
 
 - src/lib.rs: from program/src/lib.rs. The instruction handlers
-  (process_instruction, load, process_create, process_update,
-  process_close, the NotTopLevel check) are unchanged. Changed: imports point
+  (process_instruction, check_registry_account, load, process_create,
+  process_update, process_close, the NotTopLevel check) are upstream's, with
+  one change: payloads are decoded through a helper, `exact`, that refuses
+  instruction data longer than the payload before calling wincode's
+  `ZeroCopy::from_bytes` (which ignores trailing bytes). PROTOCOL.md requires
+  InvalidInstructionData for data of the wrong length. Also changed: imports point
   at src/interface.rs; the entrypoint, allocator and panic handler sit behind
   an `entrypoint` feature; a configurable program ID constant (`ID`) is added;
   module documentation is rewritten.
 - src/interface.rs: the no_std subset of interface/src/{error,lock,state,
-  instruction,merkle,lib}.rs that the program uses. Logic and constants are
-  unchanged; `Registry::unpack` uses `.ok()?` where upstream uses `.unwrap()`
-  on infallible conversions; tests added.
+  instruction,merkle,lib}.rs that the program uses, in upstream's wincode
+  zero-copy form (`Registry`, `CreateData`, `UpdateData`, `CloseData`,
+  `solana_hash::Hash`). Logic and constants are unchanged; tests added.
 - tests/program.rs: from program/tests/program.rs. Same scenarios and
   assertions; instructions are built with clawd-pq-registry-v1-compat (itself
   vendored from the official interface crate) and the program is loaded under
