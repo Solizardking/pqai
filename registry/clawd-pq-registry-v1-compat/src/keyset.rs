@@ -176,6 +176,9 @@ mod tests {
         assert!(KeySet::new([(SchemeId::MlDsa44, 33)]).is_err());
         assert!(KeySet::new([(SchemeId::MlDsa44, 32)]).is_ok());
         assert!("0x9999=1".parse::<KeySet>().is_err());
+        // ML-DSA-44 is mandatory (upstream 09fdd36, #37).
+        assert!(KeySet::new([(SchemeId::FnDsaR3_512, 1)]).is_err());
+        assert!("0x0201=1,0x0301=1".parse::<KeySet>().is_err());
         assert!("0x0101".parse::<KeySet>().is_err());
     }
 

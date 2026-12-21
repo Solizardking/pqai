@@ -37,9 +37,27 @@ pub fn find_registry_address(
     solana_pubkey::Pubkey::find_program_address(&[REGISTRY_SEED, wallet.as_ref()], program_id)
 }
 
-/// Rent-exempt minimum for [`ACCOUNT_LEN`] bytes at the default rent
-/// (`(128 + 114) × 6960`), per PROTOCOL.md "Registry account".
-pub const RENT_EXEMPT_MINIMUM_DEFAULT: u64 = (128 + ACCOUNT_LEN as u64) * 6960;
+/// Rent-exempt minimum for [`ACCOUNT_LEN`] bytes under Agave's built-in
+/// `Rent::default()` (`(128 + 114) × 6960 = 1,684,320`), which Mollusk and a
+/// fresh test validator use. Not the live network value: PROTOCOL.md (since
+/// upstream 456fd02, #52) says clients must read the deposit from the Rent
+/// sysvar or `getMinimumBalanceForRentExemption`, never hard-code it.
+pub const RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT: u64 = (128 + ACCOUNT_LEN as u64) * 6960;
+
+/// Old name of [`RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT`].
+#[deprecated(note = "the Agave default rent, not the network's: read the Rent sysvar")]
+pub const RENT_EXEMPT_MINIMUM_DEFAULT: u64 = RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT;
+
+/// The deposit PROTOCOL.md quotes for mainnet and devnet on 2026-12-11:
+/// `(128 + 114) × 2,575 = 623,150` lamports. Informational only: the rate
+/// can change, so read the Rent sysvar.
+pub const DEPOSIT_MAINNET_2026_12_11: u64 = (128 + ACCOUNT_LEN as u64) * 2575;
+
+/// The rent-exempt minimum for the registry account at `lamports_per_byte`
+/// (the Rent sysvar's rate): `(128 + ACCOUNT_LEN) × lamports_per_byte`.
+pub const fn deposit_at(lamports_per_byte: u64) -> u64 {
+    (128 + ACCOUNT_LEN as u64) * lamports_per_byte
+}
 
 pub const ACCOUNT_VERSION: u8 = 1;
 pub const ACCOUNT_LEN: usize = 114;
@@ -107,6 +125,13 @@ impl Registry {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn deposits() {
+        assert_eq!(RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT, 1_684_320);
+        assert_eq!(DEPOSIT_MAINNET_2026_12_11, 623_150);
+        assert_eq!(deposit_at(2575), 623_150);
+    }
 
     #[test]
     fn roundtrip() {
