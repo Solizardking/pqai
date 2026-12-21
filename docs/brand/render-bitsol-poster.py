@@ -23,6 +23,9 @@ def claw(x,y):
  c.setStrokeColor(HexColor(violet));c.setLineWidth(4);c.line(0,-51,0,-65);c.restoreState()
 c.setFillColor(HexColor(bg));c.rect(0,0,W,H,stroke=0,fill=1)
 t(42,51,'bS_',28,signal,'bold');t(113,50,'bitSOL VM  /  PQai',17,fg,'bold');claw(1118,94)
+# Archived: the v1 sample slots are in the past on Solana mainnet. See bitsol-vm-v2.
+c.setStrokeColor(HexColor(gold));c.setLineWidth(1.5);c.roundRect(560,H-66,480,36,8,fill=0,stroke=1)
+t(576,47,'ARCHIVED v1 SAMPLE',13,gold,'bold');t(576,61,'slots now past on mainnet · current: bitsol-vm-v2',11,mute)
 t(42,110,'One policy. One 32-byte commitment.',39,fg,'bold')
 t(44,147,'Model and lint post-quantum migration policies before anyone enforces them.',16,mute)
 line(42,169,1158,169)

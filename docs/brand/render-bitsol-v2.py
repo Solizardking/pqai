@@ -225,6 +225,7 @@ td:first-child{{color:var(--mute);width:150px}} td code{{word-break:break-all;co
 <li><b>67 / 67</b><span>Lean theorems about the registry model, no <code>sorry</code>, standard axioms only (<code>formal/check-all-axioms.sh</code>)</span></li>
 <li><b>12 / 12</b><span>registry interface tests at the deployed commit, including Rust ↔ Lean conformance</span></li>
 <li><b>4 / 4</b><span>Rust vector records accepted by the TypeScript registry inspector in solana-pq-sdk-stack (35 / 35 tests)</span></li>
+<li><b>4 / 4</b><span>registrable schemes verified off-chain by pQ-verifier v0.2, including an FN-DSA-512 AND SLH-DSA quorum, this policy’s pair; Crust replays its 11 shared vectors and fails closed where it has no provider (both in draft review)</span></li>
 <li><b>ELF = build</b><span>the on-chain bytes match the runbook build; no reproducible <code>solana-verify</code> build yet</span></li>
 <li><b>unaudited</b><span>audit and formal-verification request open; no independent review yet</span></li>
 </ul></div>
