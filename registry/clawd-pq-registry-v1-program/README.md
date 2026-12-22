@@ -61,6 +61,10 @@ Optional program ID for clients:
 CLAWD_PQ_REGISTRY_V1_PROGRAM_ID=<base58> cargo build-sbf
 ```
 
+CI builds with the checked releases in `scripts/ci_tools.py` (Agave 4.4.2,
+platform-tools v1.57) and compares the program with `program.so.sha256`. A change
+to the source or the tools has to update that file.
+
 ## Tests
 
 Synced with upstream `a1fb25a` (2026-12-18); see `NOTICE`.

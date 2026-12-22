@@ -1,0 +1,101 @@
+[
+  {
+    "name": "genesis",
+    "kind": "genesis"
+  },
+  {
+    "name": "registry-program",
+    "kind": "account",
+    "id": "42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj"
+  },
+  {
+    "name": "registry-program-data",
+    "kind": "account",
+    "id": "3CHkY5kTqyK3xnKcrE2tUsSGsf7h1yPMkLvk2Su7ehBT"
+  },
+  {
+    "name": "registry-deploy",
+    "kind": "transaction",
+    "id": "4nxGDwRfxyB45d6wnKvtPYxaGkdN3q4fSWio26mWxyAe1PNZjVfhG7HN7S8JjuhXWkW45dKEAd1Mhx8eL5jgeHpe"
+  },
+  {
+    "name": "registry-smoke-register",
+    "kind": "transaction",
+    "id": "3zwWqbZEqgeu84ZBdRfZg3iwSCMAbGogjmqD7M6kohEcUDoxhxtQsFh4X5srHUWfnAwtYFK9hif8LYGodzW6rghe"
+  },
+  {
+    "name": "registry-smoke-replace",
+    "kind": "transaction",
+    "id": "3NohUeYkrk53DoHxTPhNfozNwo1c7eiKkm6ebDuM8NDZ8LhignwWQEon5yAUKZV3usUXP6H9HrQVWeg3WyAg9w85"
+  },
+  {
+    "name": "registry-smoke-remove",
+    "kind": "transaction",
+    "id": "ePnZB5uqaKZMKGuRZqQJUQhfH5q6RNLdMtzc1dHU5QB6UW6xtsX3HBJFSpgznJW8N3yGcoYdbW7LZsEAEvZrqSK"
+  },
+  {
+    "name": "challenge-01-transaction",
+    "kind": "transaction",
+    "id": "2mBUZECz2KGUXpPMwEaBZmS6Xr7RhzZCUNs4DvFG8RycSUcHNdmUnXY3VepGt5ak1xxtwP3797d1Veg6KbrvAvju"
+  },
+  {
+    "name": "challenge-03-program",
+    "kind": "account",
+    "id": "DaAvARGsSsamf4AUDgY3LvQGyWasSghsYCpLciYKiCzM"
+  },
+  {
+    "name": "challenge-03-program-data",
+    "kind": "account",
+    "id": "6YJiGBHSCC8Yu1gqpMTyy748M8WVHAqHoHQKCv4RQf2G"
+  },
+  {
+    "name": "challenge-04-program",
+    "kind": "account",
+    "id": "EaZ137rVv4L7nEhvuDFZ223A4F1euq5rHrbp7V1BHZmt"
+  },
+  {
+    "name": "challenge-04-program-data",
+    "kind": "account",
+    "id": "CL8yPCnaXgzZrKRpNE6qJnkYjFDaTyzfEnHCYzRCPhsj"
+  },
+  {
+    "name": "challenge-05-program",
+    "kind": "account",
+    "id": "764SGbssUSLyx1fG71wzeaAyeDdJ2hnyov3fdvoHsFuf"
+  },
+  {
+    "name": "challenge-05-program-data",
+    "kind": "account",
+    "id": "2W8NDHE688yXcJdkJkZeUVifudKwAgZQ6oQGvJQ8Z9EW"
+  },
+  {
+    "name": "challenge-05-transaction",
+    "kind": "transaction",
+    "id": "4jP4CNnMME665BsvbYqmNxZmBe1oR6DeMLzKr3jq5xEFW7bnmtsH52NcRrzogiJCCazGsP6WkJNJm41gN5qwiZUa"
+  },
+  {
+    "name": "challenge-06-transaction",
+    "kind": "transaction",
+    "id": "3dC1WfvVpgZvh236pV3pSLNDAZeXJb16NcFYKrF7TeDUWh9bnxwyfNJYLJHD1meVrbbq3sdHiJxnzWvo4rf6GuVs"
+  },
+  {
+    "name": "challenge-07-transaction",
+    "kind": "transaction",
+    "id": "4mcQy7qsZnu3rWuArnKNkfHgc7fNYxcNLhKcBmRiPJBBa8ScwCwuaoffdRGd5DcAQZDaQxai5GHEnFPKvSkTPjZt"
+  },
+  {
+    "name": "challenge-08-transaction",
+    "kind": "transaction",
+    "id": "21pbXE8LHmAJSk6ag3YTEqFPCVWwyfLyABmhBsDaosqPxfEdw3LQM95A9SVh84qrC6inTZdN9J86ioyT2zeNR675"
+  },
+  {
+    "name": "challenge-09-transaction",
+    "kind": "transaction",
+    "id": "27KXQ7AxxFFDyAK3NBwBHfWxkzw6R7fZwEemg4EdRXtvfqMwgwjzYNdfVdHsdqF42raA27WohXwoUFDj9ADLNVki"
+  },
+  {
+    "name": "challenge-10-transaction",
+    "kind": "transaction",
+    "id": "5LXmu9neXLprXtMfm5vhGGvguX5RKLx6qp3a5EmEjVhm25ZT3PgdbY7ZQsCQ3A5ze3goiWZczD4QEQaVWrH1Hb5L"
+  }
+]
