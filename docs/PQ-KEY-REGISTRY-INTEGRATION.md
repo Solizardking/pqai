@@ -21,7 +21,7 @@ ideally from a record written before Ed25519 is at risk.
 |---|---|
 | Program id | `ArWFpGyeMPSno5dVwcYoHoCuSR2qA8RMHn845AADPWvD` (`PROGRAM_ID` in `clawd-pq-key-registry-interface`) |
 | Live on | **Clawd Chain only** — deployed 2026-12-04 as an upgradeable BPF (loader v3) program, slot 19,392,805; see POST-QUANTUM-PLAN.md §5a for the deployment tx and ProgramData account |
-| Live on Solana devnet | `42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj`, a test deployment since 2026-12-05. See [DEVNET-DEPLOY.md](DEVNET-DEPLOY.md) and the [raw receipts](../receipts/devnet/) |
+| Live on Solana devnet | `42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj`, a test deployment since 2026-12-05. See [DEVNET-DEPLOY.md](DEVNET-DEPLOY.md) and the [raw receipts](../receipts/devnet/). Its bytes differ from the program CI builds from this source today |
 | Retired placeholder | `C1awdPQKeyRegistry1111111111111111111111111` was never deployed; do not use it |
 
 The devnet program is for tests only. A mainnet deployment is a separate decision

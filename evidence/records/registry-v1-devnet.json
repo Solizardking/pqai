@@ -1,0 +1,44 @@
+{
+  "schema": "solana-evidence/v1",
+  "project": "pqai",
+  "source_commit": "f7edeff0d12a7e58b8d16e498a9ddbb6fd429c63",
+  "question": "Which program is the v1 registry on devnet, and did its smoke test succeed?",
+  "evidence": [
+    {
+      "kind": "rpc_receipt",
+      "status": "local_checked",
+      "network": "devnet",
+      "scope": "Saved devnet RPC responses hold the registry program, its deploy and three smoke-test transactions; every transaction signature verifies.",
+      "command": "python3 scripts/devnet_receipts.py",
+      "artifacts": [
+        {
+          "path": "receipts/devnet/index.json",
+          "sha256": "edf22d2e85f97b7ec2c47c2b3e43cc72b37141eb1bafdaf61d7c1b328d59cdc0"
+        },
+        {
+          "path": "scripts/devnet_receipts.py",
+          "sha256": "af651aa4bfb50ddf6b771ec67696f1cfe5401ce742511bb45a64d75bf548d495"
+        }
+      ]
+    },
+    {
+      "kind": "artifact_correspondence",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "CI builds the program from source and compares it with this SHA-256 file.",
+      "command": "cargo build-sbf && sha256sum -c program.so.sha256",
+      "artifacts": [
+        {
+          "path": "registry/clawd-pq-registry-v1-program/program.so.sha256",
+          "sha256": "cbab2b5cedd7fc7045746af2b60aa1ebf53d3656fb1b462226a40861a1c87737"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The responses come from one RPC provider and do not prove that the cluster included the transactions.",
+    "The deployed program is not the CI build: its ELF has SHA-256 b8630c65d17731e4bb15538622cb9f4341b1db394600738be261fdc92c58518c, and the CI build has 97d2364f19d85c67842e12e5b7975662bc2607bd641d583362cb90a0a816bb8e. Tests of the CI build do not cover the deployed one.",
+    "Devnet only. This is not an audit or a mainnet readiness statement."
+  ],
+  "authorization": false
+}

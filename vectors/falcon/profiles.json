@@ -1,0 +1,19 @@
+{
+  "note": "Every Falcon or FN-DSA entry in vectors/ belongs to exactly one profile. The profiles are not interchangeable.",
+  "profiles": {
+    "falcon-round3": {
+      "status": "final submission to round 3 of NIST's process; not a FIPS standard",
+      "registry_v1_scheme_ids": ["0x0201", "0x0202"],
+      "verifier": "integrations/falcon-round3/falcon_round3.py",
+      "files": ["vectors/falcon/falcon-round3-512.json", "vectors/solana-pq-key-registry-v1/fn_dsa_r3.json",
+                "vectors/solana-pq-key-registry-v1/official-cross-impl.json"]
+    },
+    "fn-dsa-draft-0.4.0": {
+      "status": "draft format of the Rust crate fn-dsa 0.4.0; FIPS 206 is not final, and this may never match it",
+      "clawd_scheme_ids": ["0x0001"],
+      "verifier": "integrations/molt/falcon512.py",
+      "files": ["vectors/falcon/fn-dsa-draft-0.4.0-512.json", "vectors/pq-signatures-v1.json",
+                "vectors/pq-key-registry-v1.json", "vectors/bitsol-vm-v1.json"]
+    }
+  }
+}
