@@ -23,6 +23,7 @@ jobs:
       - run: python3 scripts/check_integrations.py
       - run: python3 scripts/check_upstream_pins.py
       - run: python3 scripts/devnet_receipts.py  # re-checks committed responses, no network
+      - run: python3 scripts/check_evidence.py
       - run: python3 src/bitsol_vm.py demo
       - run: python3 src/pqai_budget.py
       - name: Quantum readiness offline report

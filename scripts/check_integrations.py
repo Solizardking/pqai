@@ -31,11 +31,11 @@ pinned = tree[2] if len(tree) >= 3 else None
 check(bool(documented) and pinned == documented.group(1),
       "PQSB gitlink matches the revision in docs/integrations.md (%s)" % pinned)
 
-for mod in ("molt", "bunker-mode", "bunkr"):
+for mod in ("molt", "falcon-round3", "bunker-mode", "bunkr", "boundary"):
     check(os.path.isfile(os.path.join(ROOT, "integrations", mod, "README.md")),
           "integrations/%s/README.md exists" % mod)
 
-for mod in ("molt", "bunker-mode"):
+for mod in ("molt", "falcon-round3", "bunker-mode", "boundary"):
     r = run(sys.executable, "-m", "unittest", "discover", "-s",
             "integrations/%s/tests" % mod)
     check(r.returncode == 0, "integrations/%s tests pass" % mod)
