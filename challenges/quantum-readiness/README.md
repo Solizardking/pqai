@@ -5,7 +5,11 @@ PQai's community research track for the [official Solana devnet challenges](http
 ## Progress and evidence
 
 All ten challenge names were checked against the official listing on 2026-12-22.
-Local preparation, runtime measurements, and official judge acceptance are separate evidence levels. None of these rows has an official pass yet.
+Local preparation, runtime measurements, and official judge acceptance are separate evidence levels. The table below is the original preparation plan, not the current leaderboard.
+
+**December 22 results:** [evidence-scoped results JSON](results-2026-12-22.json) covers all ten challenge workflows with public program or transaction references where retained. Judge acceptance was observed for Challenge 1; the First Vector screenshot showed rank 6 at 15:37 ET (177,702 CU); the later judge referenced earlier passes for Challenges 3 and 7. Other results are labeled as reported local, setup, transaction, or simulation evidence, as applicable. Official acceptance and current placement are not established for every challenge. The tests below are unchanged and do not establish live results.
+
+See [Solana CLAWD crypto-notes](https://github.com/Solizardking/crypto-notes/blob/main/notes/solana-pq-readiness-clawd.md) for the context and [Crust's SVM research profile](https://github.com/Solizardking/Crust/blob/main/docs/svm-crypto-research.md) for evidence categories.
 
 | # | Challenge | PQai starting point | Next evidence |
 |---|---|---|---|
