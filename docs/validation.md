@@ -19,6 +19,24 @@ python3 scripts/check_integrations.py
 ```
 Checks the PQSB pin and runs the `molt` (Falcon verifier) and `bunker-mode` tests.
 
+## Devnet receipts
+
+```sh
+python3 scripts/devnet_receipts.py
+```
+Re-checks the raw RPC responses in `receipts/devnet/` without a network: hashes, the
+devnet genesis hash, every transaction signature, and the facts in `index.json`. It
+does **not** prove that the cluster included a transaction; that is the RPC's word.
+`--capture` fetches them again with read-only methods.
+
+## The v1 registry crates
+
+```sh
+(cd registry/clawd-pq-registry-v1-compat && cargo +1.98.1 test --release --locked)
+```
+43 tests, including the official known answers. The program crate also needs
+`cargo-build-sbf`; its README has the steps. Both run in CI.
+
 ## Rust
 
 Toolchain: Rust 1.97.1 (pinned in `rust-toolchain.toml`; LiteSVM 0.18 needs it).

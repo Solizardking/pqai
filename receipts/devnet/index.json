@@ -1,0 +1,411 @@
+{
+  "schema": "pqai/devnet-receipts/v1",
+  "network": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "captured_at": "2026-12-22T21:37:13Z",
+  "authorization": false,
+  "scope": "Bytes returned by one public RPC. Transaction signatures are verified; inclusion in the chain is not proved.",
+  "receipts": [
+    {
+      "name": "genesis",
+      "kind": "genesis",
+      "method": "getGenesisHash",
+      "raw": "raw/genesis.json.gz",
+      "raw_sha256": "9d0f36530a5526131672857c8ff1d2b6dbcbab3e18f347161fc36b2c3a0825c3",
+      "facts": {
+        "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+      }
+    },
+    {
+      "name": "registry-program",
+      "kind": "account",
+      "id": "42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj",
+      "method": "getAccountInfo",
+      "raw": "raw/registry-program.json.gz",
+      "raw_sha256": "3588c0bed2132c5bbbaff7a5a58286a82805a75521cecdf7911eba02fa77d1bb",
+      "facts": {
+        "found": true,
+        "slot": 536001105,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": true,
+        "data_bytes": 36,
+        "data_sha256": "f9a89260edc29ab73b04a6a05e3137c37a31feb952fed948b1be5776501ffb4f",
+        "program_data": "3CHkY5kTqyK3xnKcrE2tUsSGsf7h1yPMkLvk2Su7ehBT"
+      }
+    },
+    {
+      "name": "registry-program-data",
+      "kind": "account",
+      "id": "3CHkY5kTqyK3xnKcrE2tUsSGsf7h1yPMkLvk2Su7ehBT",
+      "method": "getAccountInfo",
+      "raw": "raw/registry-program-data.json.gz",
+      "raw_sha256": "b7882f3a1e61d07e24020e62a8458ec67f5e328d0124d5404db90a0eda99f06e",
+      "facts": {
+        "found": true,
+        "slot": 536001107,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": false,
+        "data_bytes": 77941,
+        "data_sha256": "1c4a31c7f84a70e73eb938c44270dd8ba6e5906bef89958707d467039efec315",
+        "deployed_slot": 529860867,
+        "upgrade_authority": "ELCkXT1GtrfE5X9MJ92kCibMcyFQoLzFC1e12PQyBM1u",
+        "elf_bytes": 77896,
+        "elf_sha256": "b8630c65d17731e4bb15538622cb9f4341b1db394600738be261fdc92c58518c"
+      }
+    },
+    {
+      "name": "registry-deploy",
+      "kind": "transaction",
+      "id": "4nxGDwRfxyB45d6wnKvtPYxaGkdN3q4fSWio26mWxyAe1PNZjVfhG7HN7S8JjuhXWkW45dKEAd1Mhx8eL5jgeHpe",
+      "method": "getTransaction",
+      "raw": "raw/registry-deploy.json.gz",
+      "raw_sha256": "23d2d17cefa1d2420107979c10c7e31d0d5e90aaf712c0b988c9bb025acd9b3b",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 529860867,
+        "block_time": 1796501898,
+        "version": "legacy",
+        "wire_bytes": 576,
+        "compute_units": 2820,
+        "fee_lamports": 10000,
+        "signers": [
+          "ELCkXT1GtrfE5X9MJ92kCibMcyFQoLzFC1e12PQyBM1u",
+          "42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "registry-smoke-register",
+      "kind": "transaction",
+      "id": "3zwWqbZEqgeu84ZBdRfZg3iwSCMAbGogjmqD7M6kohEcUDoxhxtQsFh4X5srHUWfnAwtYFK9hif8LYGodzW6rghe",
+      "method": "getTransaction",
+      "raw": "raw/registry-smoke-register.json.gz",
+      "raw_sha256": "147b989d68d9da5e04c8df36d363a7f52238d8b86a60ad0151ca64c2278535fb",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 529861444,
+        "block_time": 1796502036,
+        "version": "legacy",
+        "wire_bytes": 272,
+        "compute_units": 5311,
+        "fee_lamports": 5000,
+        "signers": [
+          "ELCkXT1GtrfE5X9MJ92kCibMcyFQoLzFC1e12PQyBM1u"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "registry-smoke-replace",
+      "kind": "transaction",
+      "id": "3NohUeYkrk53DoHxTPhNfozNwo1c7eiKkm6ebDuM8NDZ8LhignwWQEon5yAUKZV3usUXP6H9HrQVWeg3WyAg9w85",
+      "method": "getTransaction",
+      "raw": "raw/registry-smoke-replace.json.gz",
+      "raw_sha256": "dd631905f94852651ce76f2638014ff9edfb349c82abedb0a1e337ff58560822",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 529861616,
+        "block_time": 1796502078,
+        "version": "legacy",
+        "wire_bytes": 241,
+        "compute_units": 3186,
+        "fee_lamports": 5000,
+        "signers": [
+          "ELCkXT1GtrfE5X9MJ92kCibMcyFQoLzFC1e12PQyBM1u"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "registry-smoke-remove",
+      "kind": "transaction",
+      "id": "ePnZB5uqaKZMKGuRZqQJUQhfH5q6RNLdMtzc1dHU5QB6UW6xtsX3HBJFSpgznJW8N3yGcoYdbW7LZsEAEvZrqSK",
+      "method": "getTransaction",
+      "raw": "raw/registry-smoke-remove.json.gz",
+      "raw_sha256": "413c5b6c574339bb4b9cb783a3cb476216e7c46e695d24af5d87ab6e88f79a4a",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 529861806,
+        "block_time": 1796502123,
+        "version": "legacy",
+        "wire_bytes": 204,
+        "compute_units": 3173,
+        "fee_lamports": 5000,
+        "signers": [
+          "ELCkXT1GtrfE5X9MJ92kCibMcyFQoLzFC1e12PQyBM1u"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-01-transaction",
+      "kind": "transaction",
+      "id": "2mBUZECz2KGUXpPMwEaBZmS6Xr7RhzZCUNs4DvFG8RycSUcHNdmUnXY3VepGt5ak1xxtwP3797d1Veg6KbrvAvju",
+      "method": "getTransaction",
+      "raw": "raw/challenge-01-transaction.json.gz",
+      "raw_sha256": "eaa9221d78b5d3372184a377cd69a6d445cd5eb675a5a26bbffd3c1bbe36b281",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535973485,
+        "block_time": 1797968802,
+        "version": 1,
+        "wire_bytes": 206,
+        "compute_units": 287,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-03-program",
+      "kind": "account",
+      "id": "DaAvARGsSsamf4AUDgY3LvQGyWasSghsYCpLciYKiCzM",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-03-program.json.gz",
+      "raw_sha256": "c557701105dd91cc40b7b0061e56583eb77b519c701dcea5bf580eae29b445f8",
+      "facts": {
+        "found": true,
+        "slot": 536001127,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": true,
+        "data_bytes": 36,
+        "data_sha256": "75a90a951a1c270502952fa8fd8de5789a2c115c91f583c59c822be69e2e7461",
+        "program_data": "6YJiGBHSCC8Yu1gqpMTyy748M8WVHAqHoHQKCv4RQf2G"
+      }
+    },
+    {
+      "name": "challenge-03-program-data",
+      "kind": "account",
+      "id": "6YJiGBHSCC8Yu1gqpMTyy748M8WVHAqHoHQKCv4RQf2G",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-03-program-data.json.gz",
+      "raw_sha256": "447cab4ea539dfa8556ec269bdbf8c79b1590458524f2496d6511a91df4de912",
+      "facts": {
+        "found": true,
+        "slot": 536001129,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": false,
+        "data_bytes": 10253,
+        "data_sha256": "0738c9ed332ab74c6b13f42ea175fe47a4c24005885c645f0a0fb509b720ce49",
+        "deployed_slot": 535976762,
+        "upgrade_authority": "3VxA7DrNTw42EcRrd2k7BHGdj7imHuomWx2ULyruYR3q",
+        "elf_bytes": 10208,
+        "elf_sha256": "07ef455fcc49d1a813ce5f6c158b9e6ec175450c0c5375b2d719cd9cae14af2f"
+      }
+    },
+    {
+      "name": "challenge-04-program",
+      "kind": "account",
+      "id": "EaZ137rVv4L7nEhvuDFZ223A4F1euq5rHrbp7V1BHZmt",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-04-program.json.gz",
+      "raw_sha256": "b42b5fd6ce7f2bfcc1ede36667d4112c9737ea3b80d61786175f9e6abbdc74c5",
+      "facts": {
+        "found": true,
+        "slot": 536001131,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": true,
+        "data_bytes": 36,
+        "data_sha256": "63e3137e5ee4429e847e12b34852079c5327c451dee8c0a944d9e77b7b706b6f",
+        "program_data": "CL8yPCnaXgzZrKRpNE6qJnkYjFDaTyzfEnHCYzRCPhsj"
+      }
+    },
+    {
+      "name": "challenge-04-program-data",
+      "kind": "account",
+      "id": "CL8yPCnaXgzZrKRpNE6qJnkYjFDaTyzfEnHCYzRCPhsj",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-04-program-data.json.gz",
+      "raw_sha256": "a6763990b0ca2d7642454e70cae7b89bf7fc0a467bf8be5b7b6f677494c84f88",
+      "facts": {
+        "found": true,
+        "slot": 536001135,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": false,
+        "data_bytes": 115629,
+        "data_sha256": "387eeb53cf3877b1589af084f57185eb6b2a06e806a113e36e182bceb40545c4",
+        "deployed_slot": 535977517,
+        "upgrade_authority": "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje",
+        "elf_bytes": 115584,
+        "elf_sha256": "186cadee31d3a1b4937cb512d0469700b4db2d19c30b1968cdc830c7790be515"
+      }
+    },
+    {
+      "name": "challenge-05-program",
+      "kind": "account",
+      "id": "764SGbssUSLyx1fG71wzeaAyeDdJ2hnyov3fdvoHsFuf",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-05-program.json.gz",
+      "raw_sha256": "4d9f972a174a09bba87e9649243a7e7772fb1b8da91e10d9a1a43019bfd8b4bc",
+      "facts": {
+        "found": true,
+        "slot": 536001137,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": true,
+        "data_bytes": 36,
+        "data_sha256": "7ae2d7f2f160b446b4cb5af1d6f4c2704bb3a85b068e42e603eb14323bc5de4b",
+        "program_data": "2W8NDHE688yXcJdkJkZeUVifudKwAgZQ6oQGvJQ8Z9EW"
+      }
+    },
+    {
+      "name": "challenge-05-program-data",
+      "kind": "account",
+      "id": "2W8NDHE688yXcJdkJkZeUVifudKwAgZQ6oQGvJQ8Z9EW",
+      "method": "getAccountInfo",
+      "raw": "raw/challenge-05-program-data.json.gz",
+      "raw_sha256": "9e8d56f41e77c654ffbb635b2e8ffd14775af400cab915488538f1f5b0a99fd5",
+      "facts": {
+        "found": true,
+        "slot": 536001139,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "executable": false,
+        "data_bytes": 281677,
+        "data_sha256": "a4a7c7cc2eb3dd2c744b8cdbeb089d3835363b9c6ba96c8c22d34b8f0ccf260d",
+        "deployed_slot": 535978352,
+        "upgrade_authority": "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje",
+        "elf_bytes": 281632,
+        "elf_sha256": "5f76a87e30fe8f66e24dffd8a6e196db9d3101c91eefe9144d6905dbf088fe6a"
+      }
+    },
+    {
+      "name": "challenge-05-transaction",
+      "kind": "transaction",
+      "id": "4jP4CNnMME665BsvbYqmNxZmBe1oR6DeMLzKr3jq5xEFW7bnmtsH52NcRrzogiJCCazGsP6WkJNJm41gN5qwiZUa",
+      "method": "getTransaction",
+      "raw": "raw/challenge-05-transaction.json.gz",
+      "raw_sha256": "d9261c221562bd0212ec206e6a49cf10b73a6c706ef0834b908e4851a36af5e0",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535978523,
+        "block_time": 1797970009,
+        "version": 1,
+        "wire_bytes": 1599,
+        "compute_units": 1092603,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-06-transaction",
+      "kind": "transaction",
+      "id": "3dC1WfvVpgZvh236pV3pSLNDAZeXJb16NcFYKrF7TeDUWh9bnxwyfNJYLJHD1meVrbbq3sdHiJxnzWvo4rf6GuVs",
+      "method": "getTransaction",
+      "raw": "raw/challenge-06-transaction.json.gz",
+      "raw_sha256": "6558a6f7995803042d21ae60b0e78afeacdd77461e7cbdbc4e587ac1b8312e71",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535979608,
+        "block_time": 1797970270,
+        "version": 1,
+        "wire_bytes": 1579,
+        "compute_units": 232295,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-07-transaction",
+      "kind": "transaction",
+      "id": "4mcQy7qsZnu3rWuArnKNkfHgc7fNYxcNLhKcBmRiPJBBa8ScwCwuaoffdRGd5DcAQZDaQxai5GHEnFPKvSkTPjZt",
+      "method": "getTransaction",
+      "raw": "raw/challenge-07-transaction.json.gz",
+      "raw_sha256": "28bbcd784979dcea40573f88a066649bb773fb398ba315f47b6525ff6971cdfd",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535980761,
+        "block_time": 1797970546,
+        "version": 1,
+        "wire_bytes": 2428,
+        "compute_units": 238355,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-08-transaction",
+      "kind": "transaction",
+      "id": "21pbXE8LHmAJSk6ag3YTEqFPCVWwyfLyABmhBsDaosqPxfEdw3LQM95A9SVh84qrC6inTZdN9J86ioyT2zeNR675",
+      "method": "getTransaction",
+      "raw": "raw/challenge-08-transaction.json.gz",
+      "raw_sha256": "18836b3a2895de6f79a6a724ecb7bd7451df08f5ac5ed4da4b8332ff138db941",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535982148,
+        "block_time": 1797970878,
+        "version": 1,
+        "wire_bytes": 2823,
+        "compute_units": 1158233,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-09-transaction",
+      "kind": "transaction",
+      "id": "27KXQ7AxxFFDyAK3NBwBHfWxkzw6R7fZwEemg4EdRXtvfqMwgwjzYNdfVdHsdqF42raA27WohXwoUFDj9ADLNVki",
+      "method": "getTransaction",
+      "raw": "raw/challenge-09-transaction.json.gz",
+      "raw_sha256": "92a9af7dba060d0ee4671b482c2ec5961f5c7266f168b794433d792329b3c9ec",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535984607,
+        "block_time": 1797971468,
+        "version": 1,
+        "wire_bytes": 287,
+        "compute_units": 377146,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    },
+    {
+      "name": "challenge-10-transaction",
+      "kind": "transaction",
+      "id": "5LXmu9neXLprXtMfm5vhGGvguX5RKLx6qp3a5EmEjVhm25ZT3PgdbY7ZQsCQ3A5ze3goiWZczD4QEQaVWrH1Hb5L",
+      "method": "getTransaction",
+      "raw": "raw/challenge-10-transaction.json.gz",
+      "raw_sha256": "00e9b27882e8463066f84b52b6f92738853eb6ee481d9485fa624a91ca6cf494",
+      "facts": {
+        "found": true,
+        "succeeded": true,
+        "slot": 535985521,
+        "block_time": 1797971687,
+        "version": 1,
+        "wire_bytes": 1149,
+        "compute_units": 177790,
+        "fee_lamports": 5000,
+        "signers": [
+          "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje"
+        ],
+        "signatures_verified": true
+      }
+    }
+  ]
+}
