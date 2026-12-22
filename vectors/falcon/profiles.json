@@ -12,7 +12,8 @@
       "status": "draft format of the Rust crate fn-dsa 0.4.0; FIPS 206 is not final, and this may never match it",
       "clawd_scheme_ids": ["0x0001"],
       "verifier": "integrations/molt/falcon512.py",
-      "files": ["vectors/falcon/fn-dsa-draft-0.4.0-512.json", "vectors/pq-signatures-v1.json",
+      "files": ["vectors/falcon/fn-dsa-draft-0.4.0-512.json", "vectors/falcon/fn-dsa-draft-0.4.0-512-boundary.json",
+                "vectors/pq-signatures-v1.json",
                 "vectors/pq-key-registry-v1.json", "vectors/bitsol-vm-v1.json"]
     }
   }

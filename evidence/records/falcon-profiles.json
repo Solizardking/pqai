@@ -32,7 +32,7 @@
       "artifacts": [
         {
           "path": "integrations/molt/falcon512.py",
-          "sha256": "a576e5b106a186d963f15a76c041ef9b21f09f15771a33a64a93cd6e5573bb02"
+          "sha256": "50c932b15fcb27ebc7c0dea32533527fcc08a4480e751252f87ed07dd431e79b"
         },
         {
           "path": "vectors/falcon/fn-dsa-draft-0.4.0-512.json",
@@ -49,7 +49,7 @@
       "artifacts": [
         {
           "path": "vectors/falcon/profiles.json",
-          "sha256": "5d0885c383a01031ce759bf74d0dd797cc030dcc481192e125590ccf1cdf4acd"
+          "sha256": "acbb79306677a8e54049d4626db2d5886bae8a46c0359d079ad62f1eb7b17b34"
         }
       ]
     }
