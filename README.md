@@ -10,6 +10,10 @@ working repo for answering those questions with code, shared vectors, and reprod
 
 [![checks](https://github.com/Solizardking/pqai/actions/workflows/ci.yml/badge.svg)](https://github.com/Solizardking/pqai/actions/workflows/ci.yml)
 
+## Solana Quantum Readiness Challenges
+
+Follow the [challenge track](challenges/quantum-readiness/README.md) and run the offline preparation report with `python3 scripts/quantum_readiness.py`. Local checks are not official challenge passes.
+
 ## Is your wallet's quantum migration leaving a back door open?
 
 Bitcoin, Solana, Zcash, Ethereum, Tempo and Midnight are all converging on the same

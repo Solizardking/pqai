@@ -23,6 +23,21 @@ jobs:
       - run: python3 scripts/check_upstream_pins.py
       - run: python3 src/bitsol_vm.py demo
       - run: python3 src/pqai_budget.py
+      - name: Quantum readiness offline report
+        run: python3 scripts/quantum_readiness.py
+
+  quantum-signature-vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
+      - name: Run existing public test vectors (no RPC)
+        run: cargo test --locked --release -p clawd-pq-signatures --features all-schemes --test vectors --test v1_kat_probe
   rust-lean-conformance:
     runs-on: ubuntu-latest
     steps:
