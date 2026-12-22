@@ -1,0 +1,70 @@
+{
+  "schema": "solana-evidence/v1",
+  "project": "pqai",
+  "source_commit": "73fd5c1113e49e208e4a0ebe51dfc0ef990867af",
+  "question": "Which program is the Clawd-format key registry on devnet, does it match its source, and did its smoke test succeed?",
+  "evidence": [
+    {
+      "kind": "rpc_receipt",
+      "status": "local_checked",
+      "network": "devnet",
+      "scope": "Saved devnet RPC responses hold the registry program, its deploy and three smoke-test transactions; every transaction signature verifies.",
+      "command": "python3 scripts/devnet_receipts.py",
+      "artifacts": [
+        {
+          "path": "receipts/devnet/index.json",
+          "sha256": "edf22d2e85f97b7ec2c47c2b3e43cc72b37141eb1bafdaf61d7c1b328d59cdc0"
+        },
+        {
+          "path": "scripts/devnet_receipts.py",
+          "sha256": "af651aa4bfb50ddf6b771ec67696f1cfe5401ce742511bb45a64d75bf548d495"
+        }
+      ]
+    },
+    {
+      "kind": "artifact_correspondence",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "clawd-chain-sdk at 331d7abcd7bf9e1d4a69c72bf61da0ef373bb1d5, built with cargo-build-sbf 4.1.0, platform-tools v1.54 and --arch v3, gives the exact ELF in the saved devnet receipt: 77,896 bytes, SHA-256 b8630c65d17731e4bb15538622cb9f4341b1db394600738be261fdc92c58518c. The program and interface sources equal the copies in registry/.",
+      "command": "python3 scripts/reproduce_devnet_registry.py",
+      "artifacts": [
+        {
+          "path": "scripts/reproduce_devnet_registry.py",
+          "sha256": "a8baab71cfd92c63f05c4b7ee2e8165f3ac52a3a9f1b197863205e21366d9409"
+        },
+        {
+          "path": "scripts/ci_tools.py",
+          "sha256": "f4467392c4366ad01f0a5983dde1c30221708a7fa31066f36b00fa082777a46a"
+        },
+        {
+          "path": "receipts/devnet/index.json",
+          "sha256": "edf22d2e85f97b7ec2c47c2b3e43cc72b37141eb1bafdaf61d7c1b328d59cdc0"
+        },
+        {
+          "path": "registry/clawd-pq-key-registry-program/src/processor.rs",
+          "sha256": "a7fa628fe09f08fb6cc3fa3c891f7506133f689c20cfdfef6ce1b9825717450c"
+        }
+      ]
+    },
+    {
+      "kind": "local_replay",
+      "status": "local_checked",
+      "network": "local",
+      "scope": "The program tests pass in LiteSVM against those exact bytes.",
+      "command": "cargo test -p clawd-pq-key-registry-program --release --locked",
+      "artifacts": [
+        {
+          "path": "registry/clawd-pq-key-registry-program/tests/litesvm.rs",
+          "sha256": "d8103d52dd8714bd09a8a6a02e6bab5888a3a59ca593bd8bed3f03529a9713de"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The responses come from one RPC provider and do not prove that the cluster included the transactions.",
+    "This is clawd-pq-key-registry-program. The separate clawd-pq-registry-v1-program, which CI builds as 97d2364f19d85c67842e12e5b7975662bc2607bd641d583362cb90a0a816bb8e, is a different program and is not deployed. Its tests say nothing about this one.",
+    "The upgrade authority can replace the devnet program at any time. The match holds for the bytes in the saved receipt.",
+    "Devnet only. This is not an audit or a mainnet readiness statement."
+  ],
+  "authorization": false
+}

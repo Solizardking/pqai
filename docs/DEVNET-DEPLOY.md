@@ -1,10 +1,20 @@
 # PQ Key Registry — Solana DEVNET deployment record
 
-*Status: **STAGED, NOT YET DEPLOYED** — blocked on devnet faucet credit
-(2026-12-05). Everything below the blocker line is done and verified;
-the deploy itself is one command away once the deployer holds ≥ ~1.19
-devnet SOL. Devnet only throughout; no mainnet, no stash, no Clawd
-Chain changes were made or attempted.*
+*Status: **DEPLOYED 2026-12-05**, devnet only. The final outcome is [below](#deployed--2026-12-05-final-outcome);
+the sections before it are the log from before the deploy.*
+
+**Checked 2026-12-22: the deployed bytes can be rebuilt from source.** On x86-64 Linux,
+`clawd-chain-sdk` at `331d7abcd7bf9e1d4a69c72bf61da0ef373bb1d5`, built with `cargo-build-sbf`
+4.1.0 (Agave 4.2.2), platform-tools v1.54 and `--arch v3`, gives the same 77,896 bytes as
+the devnet account: SHA-256 `b8630c65d17731e4bb15538622cb9f4341b1db394600738be261fdc92c58518c`.
+
+```sh
+python3 scripts/ci_tools.py solana-devnet-registry
+python3 scripts/reproduce_devnet_registry.py
+```
+
+Building the copy in this repository gives different bytes (78,280), because the build
+paths and the Solana crates around the same source are different.
 
 ## What was ordered
 

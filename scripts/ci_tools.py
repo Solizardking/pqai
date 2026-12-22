@@ -3,6 +3,7 @@
 
     python3 scripts/ci_tools.py elan     Lean's version manager, into ~/.elan
     python3 scripts/ci_tools.py solana   cargo-build-sbf and its compiler, into ~/.cache
+    python3 scripts/ci_tools.py solana-devnet-registry   the older pair that built the devnet registry
 
 `elan-init.sh` is not used: even at a fixed commit it downloads whatever elan release is
 latest. Linux x86-64 only. When GITHUB_PATH is set, the tools are added to it.
@@ -24,6 +25,13 @@ AGAVE = (f"{GITHUB}/anza-xyz/agave/releases/download/v4.4.2/solana-release-x86_6
          "165d29fa81f8a0bce57c647124e38b3e0f1a03fedbb29c2d197df1a780467b1b")
 PLATFORM_TOOLS = (f"{GITHUB}/anza-xyz/platform-tools/releases/download/v1.57/platform-tools-linux-x86_64.tar.bz2",
                   "b0f7af104adf726fff2a6a09ea2eb2f2d2965c92295f4d7388c08d140e0c2b00")
+
+# What built the registry program on devnet (docs/DEVNET-DEPLOY.md).
+AGAVE_DEVNET = (f"{GITHUB}/anza-xyz/agave/releases/download/v4.2.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2",
+                "5fc8684f7430038105fde953d4308ed56addf627f658daa61709f345448247ee")
+PLATFORM_TOOLS_DEVNET = (
+    f"{GITHUB}/anza-xyz/platform-tools/releases/download/v1.54/platform-tools-linux-x86_64.tar.bz2",
+    "fcc41631c7f77561bf5412218bf297501dccf0305ea280f338f0ace2aab9f31e")
 
 
 def unpack(source, dest):
@@ -63,5 +71,11 @@ def solana():
     add_to_path(cache / "agave-4.4.2/solana-release/bin")
 
 
+def solana_devnet_registry():
+    cache = HOME / ".cache/solana"
+    unpack(AGAVE_DEVNET, cache / "agave-4.2.2")
+    unpack(PLATFORM_TOOLS_DEVNET, cache / "v1.54/platform-tools")
+
+
 if __name__ == "__main__":
-    {"elan": elan, "solana": solana}[sys.argv[1]]()
+    {"elan": elan, "solana": solana, "solana-devnet-registry": solana_devnet_registry}[sys.argv[1]]()
