@@ -1,0 +1,90 @@
+{
+  "schema": "pqai/quantum-readiness-reported-results/v1",
+  "network": "devnet",
+  "as_of": "2026-12-22",
+  "participant": "clawd",
+  "independently_replayed": false,
+  "production_authorization": false,
+  "results": [
+    {
+      "challenge": 1,
+      "name": "Harvest Now, Decrypt Later",
+      "level": "judge_pass_observed",
+      "transaction": "2mBUZECz2KGUXpPMwEaBZmS6Xr7RhzZCUNs4DvFG8RycSUcHNdmUnXY3VepGt5ak1xxtwP3797d1Veg6KbrvAvju",
+      "note": "Seven checks accepted in user-provided judge screenshot."
+    },
+    {
+      "challenge": 2,
+      "name": "First Vector",
+      "level": "leaderboard_observed",
+      "compute_units": 177702,
+      "rank": 6,
+      "observed_at": "2026-12-22T15:37:43-05:00",
+      "note": "Screenshot shows clawd in sixth place; time-specific, not current rank."
+    },
+    {
+      "challenge": 3,
+      "name": "One-Time Vault",
+      "level": "prior_pass_referenced_by_judge",
+      "program": "DaAvARGsSsamf4AUDgY3LvQGyWasSghsYCpLciYKiCzM",
+      "note": "Challenge 10 values recognize this Challenge 3 program."
+    },
+    {
+      "challenge": 4,
+      "name": "Falcon Gate",
+      "level": "local_build_reported",
+      "program": "EaZ137rVv4L7nEhvuDFZ223A4F1euq5rHrbp7V1BHZmt",
+      "note": "Build reported; no official judge pass receipt retained here."
+    },
+    {
+      "challenge": 5,
+      "name": "The Heavy Key",
+      "level": "setup_reported",
+      "program": "764SGbssUSLyx1fG71wzeaAyeDdJ2hnyov3fdvoHsFuf",
+      "transaction": "4jP4CNnMME665BsvbYqmNxZmBe1oR6DeMLzKr3jq5xEFW7bnmtsH52NcRrzogiJCCazGsP6WkJNJm41gN5qwiZUa",
+      "compute_units": 1092603,
+      "note": "Prepared key initialization (not verification score)."
+    },
+    {
+      "challenge": 6,
+      "name": "Quantum Swap",
+      "level": "transaction_reported",
+      "transaction": "3dC1WfvVpgZvh236pV3pSLNDAZeXJb16NcFYKrF7TeDUWh9bnxwyfNJYLJHD1meVrbbq3sdHiJxnzWvo4rf6GuVs",
+      "wire_bytes": 1579,
+      "note": "Starter reported success; judge rank not independently established."
+    },
+    {
+      "challenge": 7,
+      "name": "Airlock",
+      "level": "prior_pass_referenced_by_judge",
+      "transaction": "4mcQy7qsZnu3rWuArnKNkfHgc7fNYxcNLhKcBmRiPJBBa8ScwCwuaoffdRGd5DcAQZDaQxai5GHEnFPKvSkTPjZt",
+      "wire_bytes": 2428,
+      "note": "Challenge 8 values recognize the prior multisig."
+    },
+    {
+      "challenge": 8,
+      "name": "Crypto Agility",
+      "level": "transaction_reported",
+      "transaction": "21pbXE8LHmAJSk6ag3YTEqFPCVWwyfLyABmhBsDaosqPxfEdw3LQM95A9SVh84qrC6inTZdN9J86ioyT2zeNR675",
+      "compute_units": 1158233,
+      "wire_bytes": 2823,
+      "note": "Rotation reported; proof 3766 bytes; judge rank not independently established."
+    },
+    {
+      "challenge": 9,
+      "name": "SPHINCS+ the Hard Way",
+      "level": "simulation_reported",
+      "transaction": "27KXQ7AxxFFDyAK3NBwBHfWxkzw6R7fZwEemg4EdRXtvfqMwgwjzYNdfVdHsdqF42raA27WohXwoUFDj9ADLNVki",
+      "compute_units": 377146,
+      "note": "Six local known-answer stages passed. Simulation CU, not normalized board score; transaction sent."
+    },
+    {
+      "challenge": 10,
+      "name": "Q-Day Audit",
+      "level": "local_audit_reported",
+      "transaction": "5LXmu9neXLprXtMfm5vhGGvguX5RKLx6qp3a5EmEjVhm25ZT3PgdbY7ZQsCQ3A5ze3goiWZczD4QEQaVWrH1Hb5L",
+      "wire_bytes": 1149,
+      "note": "Nine local audit checks green, mint proof; official judge result not retained."
+    }
+  ]
+}
