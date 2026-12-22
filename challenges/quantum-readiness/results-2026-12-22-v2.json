@@ -1,0 +1,218 @@
+{
+  "schema": "pqai/quantum-readiness-results/v2",
+  "network": "devnet",
+  "as_of": "2026-12-22",
+  "participant": "clawd",
+  "builder_key": "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje",
+  "profile_url": "https://solana.com/quantum/readiness-challenges/u/1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje",
+  "boards_url": "https://solana.com/quantum/readiness-challenges/boards",
+  "challenges_passed": "10/10 (official profile, read 2026-12-22)",
+  "evidence_classes": {
+    "official_pass": "shown on the official builder profile",
+    "leaderboard": "public board row, time-specific; ranks change",
+    "devnet_receipt": "transaction fetched from devnet RPC with getTransaction (confirmed); err null means it succeeded"
+  },
+  "production_authorization": false,
+  "keys": "dedicated devnet builder key only; no mainnet keys or funds",
+  "supersedes": "results-2026-12-22.json",
+  "results": [
+    {
+      "challenge": 1,
+      "name": "Harvest Now, Decrypt Later",
+      "official_pass": true,
+      "leaderboard": null,
+      "devnet_receipt": {
+        "signature": "2mBUZECz2KGUXpPMwEaBZmS6Xr7RhzZCUNs4DvFG8RycSUcHNdmUnXY3VepGt5ak1xxtwP3797d1Veg6KbrvAvju",
+        "slot": 535973485,
+        "blockTime": 1797968802,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 287,
+        "wire_bytes": 206,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Join transaction; no board."
+    },
+    {
+      "challenge": 2,
+      "name": "First Vector",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the transfer",
+        "value": 177702,
+        "rank": 6,
+        "entries": 7,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": null
+    },
+    {
+      "challenge": 3,
+      "name": "One-Time Vault",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the spend",
+        "value": 35552,
+        "rank": 5,
+        "entries": 7,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": null,
+      "program": "DaAvARGsSsamf4AUDgY3LvQGyWasSghsYCpLciYKiCzM"
+    },
+    {
+      "challenge": 4,
+      "name": "Falcon Gate",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the transfer",
+        "value": 173397,
+        "rank": 7,
+        "entries": 7,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": null,
+      "program": "EaZ137rVv4L7nEhvuDFZ223A4F1euq5rHrbp7V1BHZmt"
+    },
+    {
+      "challenge": 5,
+      "name": "The Heavy Key",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the verify",
+        "value": 263787,
+        "rank": 6,
+        "entries": 7,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": {
+        "signature": "4jP4CNnMME665BsvbYqmNxZmBe1oR6DeMLzKr3jq5xEFW7bnmtsH52NcRrzogiJCCazGsP6WkJNJm41gN5qwiZUa",
+        "slot": 535978523,
+        "blockTime": 1797970009,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 1092603,
+        "wire_bytes": 1599,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "program": "764SGbssUSLyx1fG71wzeaAyeDdJ2hnyov3fdvoHsFuf",
+      "note": "Receipt is the prepared-key initialization, not the scored verify."
+    },
+    {
+      "challenge": 6,
+      "name": "Quantum Swap",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the swap",
+        "value": 232295,
+        "rank": 5,
+        "entries": 6,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": {
+        "signature": "3dC1WfvVpgZvh236pV3pSLNDAZeXJb16NcFYKrF7TeDUWh9bnxwyfNJYLJHD1meVrbbq3sdHiJxnzWvo4rf6GuVs",
+        "slot": 535979608,
+        "blockTime": 1797970270,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 232295,
+        "wire_bytes": 1579,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Receipt CU equals the board value."
+    },
+    {
+      "challenge": 7,
+      "name": "Airlock",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "transaction bytes",
+        "value": 2428,
+        "rank": 3,
+        "entries": 6,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": {
+        "signature": "4mcQy7qsZnu3rWuArnKNkfHgc7fNYxcNLhKcBmRiPJBBa8ScwCwuaoffdRGd5DcAQZDaQxai5GHEnFPKvSkTPjZt",
+        "slot": 535980761,
+        "blockTime": 1797970546,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 238355,
+        "wire_bytes": 2428,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Receipt bytes equal the board value."
+    },
+    {
+      "challenge": 8,
+      "name": "Crypto Agility",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the migration",
+        "value": 1158233,
+        "rank": 6,
+        "entries": 6,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": {
+        "signature": "21pbXE8LHmAJSk6ag3YTEqFPCVWwyfLyABmhBsDaosqPxfEdw3LQM95A9SVh84qrC6inTZdN9J86ioyT2zeNR675",
+        "slot": 535982148,
+        "blockTime": 1797970878,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 1158233,
+        "wire_bytes": 2823,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Receipt CU equals the board value."
+    },
+    {
+      "challenge": 9,
+      "name": "SPHINCS+ the Hard Way",
+      "official_pass": true,
+      "leaderboard": {
+        "metric": "CU of the verify, normalized",
+        "value": 376466,
+        "rank": 5,
+        "entries": 5,
+        "read_at": "2026-12-22T16:35-05:00"
+      },
+      "devnet_receipt": {
+        "signature": "27KXQ7AxxFFDyAK3NBwBHfWxkzw6R7fZwEemg4EdRXtvfqMwgwjzYNdfVdHsdqF42raA27WohXwoUFDj9ADLNVki",
+        "slot": 535984607,
+        "blockTime": 1797971468,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 377146,
+        "wire_bytes": 287,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Receipt CU (377,146) is the raw transaction; the board scores a normalized verify (376,466)."
+    },
+    {
+      "challenge": 10,
+      "name": "Q-Day Audit",
+      "official_pass": true,
+      "leaderboard": null,
+      "devnet_receipt": {
+        "signature": "5LXmu9neXLprXtMfm5vhGGvguX5RKLx6qp3a5EmEjVhm25ZT3PgdbY7ZQsCQ3A5ze3goiWZczD4QEQaVWrH1Hb5L",
+        "slot": 535985521,
+        "blockTime": 1797971687,
+        "err": null,
+        "version": 1,
+        "compute_units_consumed": 177790,
+        "wire_bytes": 1149,
+        "fee_lamports": 5000,
+        "replayed_at": "2026-12-22T16:42-05:00"
+      },
+      "note": "Q-Day Audit has no board."
+    }
+  ]
+}
