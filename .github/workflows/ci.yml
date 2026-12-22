@@ -76,6 +76,25 @@ jobs:
       - name: Run the program tests against that build
         run: cargo +1.98.1 test --release --locked
 
+  # The program on devnet is clawd-pq-key-registry-program. It is not the v1 program above.
+  devnet-registry-program:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --no-self-update
+      - name: Install the tools that built the devnet program
+        run: python3 scripts/ci_tools.py solana-devnet-registry
+      - name: Rebuild the devnet program and compare every byte
+        run: python3 scripts/reproduce_devnet_registry.py
+      - name: Run the program tests against those bytes
+        run: |
+          sha256sum target/deploy/clawd_pq_key_registry_program.so > /tmp/before
+          cargo test -p clawd-pq-key-registry-program --release --locked
+          sha256sum -c /tmp/before
+
   rust-lean-conformance:
     runs-on: ubuntu-24.04
     steps:
