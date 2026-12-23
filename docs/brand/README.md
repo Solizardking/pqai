@@ -9,11 +9,20 @@ python3 src/bitsol_vm.py demo
 
 | File | What it is |
 |---|---|
-| [`bitsol-vm-poster.pdf`](bitsol-vm-poster.pdf) | Explainer poster: policy → canonical bytes → 32-byte commitment → six chains, the migration timeline and lint verdicts |
+| [`bitsol-vm-poster.pdf`](bitsol-vm-poster.pdf) | **Archived v1 sample.** Explainer poster: policy → canonical bytes → 32-byte commitment → six chains, the migration timeline and lint verdicts. Its slots (400,000,000 and 420,000,000) are past on Solana mainnet, so it is stamped as archived. Use v2 for the live clock. |
 | [`design/Main.dc.html`](design/Main.dc.html) | Source of that poster (1600 px wide) |
-| [`design/Cypherpunk.dc.html`](design/Cypherpunk.dc.html) | Cypherpunk poster: PGP-style policy block, one column per chain |
+| [`design/Cypherpunk.dc.html`](design/Cypherpunk.dc.html) | Cypherpunk poster: PGP-style policy block, one column per chain. Re-anchored to the v2 schedule (commitment `ab7d9061…bdaa`) with the live CLAWD PQ Key Registry in the Solana column |
 | [`design/BrandKit.dc.html`](design/BrandKit.dc.html) | Mark, wordmarks, palette, type and voice |
 | [`design/XCard.dc.html`](design/XCard.dc.html) | 1200×675 social card |
+| [`bitsol-vm-v2.html`](bitsol-vm-v2.html) · [`.pdf`](bitsol-vm-v2.pdf) · [`.png`](bitsol-vm-v2.png) | **v2, mainnet-anchored.** The policy is re-scheduled after the current slot (hybrid until 500,000,000, recovery from 520,000,000; commitment `ab7d9061…bdaa`). It adds the live CLAWD PQ Key Registry and the verification receipts, including off-chain verification of all four registrable PQ schemes by pQ-verifier v0.2 and its Crust replay. Self-contained, with fonts embedded. |
+
+The v2 files are generated. `render-bitsol-v2.py` computes every byte, commitment and lint verdict with `src/bitsol_vm.py`; only the dated mainnet observations are constants. To rebuild:
+
+```sh
+python3 docs/brand/render-bitsol-v2.py FONT_DIR docs/brand/bitsol-vm-v2.html
+```
+
+FONT_DIR holds the Fontsource woff2 files for Space Mono and JetBrains Mono. v1 sample slots 400,000,000 and 420,000,000 are already in the past on Solana mainnet. Use v2 when you mean the live clock.
 
 The `.dc.html` files are Design canvas sources. They expect the canvas runtime
 (`support.js`), which is not vendored here, so open them in a Design canvas or

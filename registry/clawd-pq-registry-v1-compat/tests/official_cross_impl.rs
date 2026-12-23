@@ -168,7 +168,7 @@ fn pda_account_and_instructions_match() {
     let program: Pubkey = cwd["program_id"].as_str().unwrap().parse().unwrap();
     let payer: Pubkey = cwd["payer"].as_str().unwrap().parse().unwrap();
     let deposit = cwd["deposit"].as_u64().unwrap();
-    assert_eq!(deposit, state::RENT_EXEMPT_MINIMUM_DEFAULT);
+    assert_eq!(deposit, state::RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT);
     let [t, c] =
         instruction::create_with_deposit(&program, &payer, &wallet, deposit, root, n1, w.lock(&n1));
     let metas = |ix: &solana_instruction::Instruction| -> Value {

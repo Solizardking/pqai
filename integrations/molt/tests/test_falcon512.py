@@ -72,5 +72,20 @@ class Vector(unittest.TestCase):
                          [194, 12129, 12230, 68, 174])
 
 
+class BoundaryVectors(unittest.TestCase):
+    """Verdicts of fn-dsa-vrfy 0.4.0 itself, including |s1_i| and |s2_i| at 840 and 841."""
+
+    def test_all(self):
+        path = os.path.join(HERE, "..", "..", "..", "vectors", "falcon", "fn-dsa-draft-0.4.0-512-boundary.json")
+        with open(path) as fh:
+            doc = json.load(fh)
+        cases = doc if isinstance(doc, list) else doc["vectors"]
+        self.assertEqual(len(cases), 52)
+        h = bytes.fromhex
+        for c in cases:
+            with self.subTest(c["name"]):
+                self.assertEqual(f.verify(h(c["pk"]), h(c["msg"]), h(c["sig"]), ctx=h(c["ctx"])), c["expect"])
+
+
 if __name__ == "__main__":
     unittest.main()

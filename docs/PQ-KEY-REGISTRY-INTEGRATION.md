@@ -21,11 +21,11 @@ ideally from a record written before Ed25519 is at risk.
 |---|---|
 | Program id | `ArWFpGyeMPSno5dVwcYoHoCuSR2qA8RMHn845AADPWvD` (`PROGRAM_ID` in `clawd-pq-key-registry-interface`) |
 | Live on | **Clawd Chain only** — deployed 2026-12-04 as an upgradeable BPF (loader v3) program, slot 19,392,805; see POST-QUANTUM-PLAN.md §5a for the deployment tx and ProgramData account |
-| Live on Solana | **No deployment exists** — not on mainnet, devnet or testnet |
+| Live on Solana devnet | `42u3sULmoTU9FTL26CXeXnDGEHevNy6sqmVQCE4VDDFj`, a test deployment since 2026-12-05. See [DEVNET-DEPLOY.md](DEVNET-DEPLOY.md) and the [raw receipts](../receipts/devnet/). CI rebuilds it from the deployed source and gets the same bytes. It is not the separate Solana v1 program in `registry/clawd-pq-registry-v1-program`, which has never been deployed |
 | Retired placeholder | `C1awdPQKeyRegistry1111111111111111111111111` was never deployed; do not use it |
 
-A Solana deployment is a separate, pending decision (new deployment,
-program-id and upgrade-authority choices). Nothing in this document
+The devnet program is for tests only. A mainnet deployment is a separate decision
+(program ID and upgrade authority). Nothing in this document
 implies the Clawd Chain program id controls an account on any Solana
 cluster. The wire formats below are cluster-agnostic: they are the
 formats a Solana deployment would use unchanged.

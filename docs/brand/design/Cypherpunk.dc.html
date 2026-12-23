@@ -18,9 +18,9 @@ a{color:#00E5FF}a:hover{color:#8AF3FF}
 <div style="width: 1600px; height: 1000px; box-sizing: border-box; padding: 56px 64px; background: #050607; color: #D9E4DD; font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 28px">
 
 <div style="display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: #8C9A92; letter-spacing: 0.04em; border-bottom: 1px dashed #2A3330; padding-bottom: 12px">
-<span><span style="color: {{accent}}">■</span> PQai // bitSOL VM // policy/v1</span>
-<span>commit 0x1f8bd56c…444e290940</span>
-<span>BTC · SOL · ZEC · ETH</span>
+<span><span style="color: {{accent}}">■</span> PQai // bitSOL VM // policy/v1 · v2 schedule</span>
+<span>commit 0xab7d9061…ac5e93bdaa</span>
+<span>anchored to Solana slot 483,998,758 · BTC · SOL · ZEC · ETH</span>
 </div>
 
 <section style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start">
@@ -33,14 +33,14 @@ a{color:#00E5FF}a:hover{color:#8AF3FF}
 </div>
 <div style="background: #0B0F0E; border: 1px solid #2A3330; border-radius: 4px; padding: 20px 22px; font-size: 14px; line-height: 22px; color: #C9D6CF; white-space: pre">-----BEGIN BITSOL POLICY-----
 Version: bitsol-vm/policy/v1
-Text: hybrid → PQ-only → recovery
+Text: hybrid → PQ-only @500,000,000 → recovery @520,000,000
 
-4253564d0103030203050084d717000000000101800101000202
-060084d7170000000001010002020600b1081900000000011000
+4253564d0103030203050065cd1d000000000101800101000202
+060065cd1d000000000101000202060092fe1e00000000011000
 -----END BITSOL POLICY-----
 <span style="color: #8C9A92">sha256(domain ‖ policy) =</span>
-<span style="color: {{accent}}">1f8bd56c815c66060bdffdd9d79c9f0c
-79f536e78d7ebe3eea3897444e290940</span></div>
+<span style="color: {{accent}}">ab7d9061368d66e4b39183b001f5f0e1
+c3b54da268d67a788b5ab8ac5e93bdaa</span></div>
 </section>
 
 <section aria-label="Chains" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
@@ -53,7 +53,7 @@ Text: hybrid → PQ-only → recovery
 <div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #14F195; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Mono', monospace; font-weight: 700; font-size: 22px; color: #14F195">Solana</span><span style="font-size: 12px; color: #8C9A92">chain(2)</span></div>
 <div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">today</span> Ed25519</div>
-<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> PQ key registry (PQai) on a phased path</div>
+<div style="font-size: 13px; line-height: 20px; color: #A9B8B0"><span style="color: #D9E4DD">pq path</span> CLAWD PQ Key Registry live on mainnet: commits keys, verifies no PQ signature</div>
 <div style="font-size: 12px; color: #8C9A92">clock: slot</div>
 </div>
 <div style="background: #0B0F0E; border: 1px solid #2A3330; border-top: 4px solid #F4B728; border-radius: 4px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
@@ -84,7 +84,7 @@ Text: hybrid → PQ-only → recovery
 </div>
 </section>
 
-<footer style="font-size: 11px; line-height: 16px; color: #7F8C85; border-top: 1px dashed #2A3330; padding-top: 10px">Chain names and colours identify networks only; PQai is not affiliated with or endorsed by any of them. Chain PQ paths are third-party proposals as of 2026-12-08. Reference interpreter: verifies no signature, runs on no chain. Unaudited.</footer>
+<footer style="font-size: 11px; line-height: 16px; color: #7F8C85; border-top: 1px dashed #2A3330; padding-top: 10px">Chain names and colours identify networks only; PQai is not affiliated with or endorsed by any of them. Other chains’ PQ paths are third-party proposals as of 2026-12-08; Solana registry state read 2026-12-21. Reference interpreter: verifies no signature, runs on no chain. Unaudited.</footer>
 
 </div>
 </x-dc>

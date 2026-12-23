@@ -118,8 +118,9 @@ Aristotle verifies Rust sources directly and writes its own Lean; it does not
 verify Lean-only projects. An Aristotle run over these Rust crates is recorded
 in the clawd-chain-sdk history (run `53cc44c7`): **0 proved / 0 refuted / 12
 unresolved** — that run neither proved nor refuted any property. The Lean model
-in `formal/` is hand-written and is the standing proof artifact; its open
-goals are the `sorry`s marked ⏳ in the table above.
+in `formal/` is hand-written and is the standing proof artifact. It has no
+`sorry` left: the six goals once marked ⏳ are proved, and
+`scripts/check_lean_axioms.py` checks they use only standard Lean axioms.
 
 ---
 

@@ -21,6 +21,8 @@ project with a similar name and carry no third-party license.
 | Path | What it is | Checked by |
 |---|---|---|
 | `integrations/molt` | Pure-Python FN-DSA-512 verifier from the `fn-dsa` 0.4.0 source | Accepts `vectors/pq-signatures-v1.json`; matches Rust intermediates; negative tests |
+| `integrations/falcon-round3` | Pure-Python Falcon-512 round-3 verifier, kept apart from the draft format | Three official known answers; each verifier rejects the other's vectors |
+| `integrations/boundary` | Read-only, human-approved, test-key rules for Bunker Mode and Clawd Wallet (not connected yet) | Unit tests |
 | `integrations/bunker-mode` | Model of policy modes, attester quorum, timelocked recovery, receipt chain | Unit tests |
 | `integrations/bunkr` | Static synthetic signing-intent page | Manual inspection only |
 

@@ -11,7 +11,10 @@ registry/clawd-pq-registry-v1-compat, which runs the official KATs, and
 pass them in.
 
 Checked byte-for-byte against vectors/solana-pq-key-registry-v1/
-official-cross-impl.json, produced by the official crates.
+official-cross-impl.json, produced by the official crates. Synced with
+upstream a1fb25a (2026-12-18): ML-DSA-44 is mandatory in every key set
+(09fdd36, #37), and the deposit is read from the Rent sysvar rather than
+hard-coded (456fd02, #52).
 """
 
 import base64
@@ -65,6 +68,7 @@ SCHEMES = {
     0x0306: ("SlhDsaShake256s", 64, 96),
 }
 
+ML_DSA_44 = 0x0101  # mandatory first entry of every key set (upstream #37)
 DEFAULT_KEY_SET = "0x0101=1,0x0201=1,0x0301=1"
 
 # Clawd scheme id -> v1 scheme id (same parameter set, NOT the same keys:
@@ -147,6 +151,10 @@ def canonical_key_set(entries):
             raise ValueError("count must be 1..255")
     if sum(n for _, n in entries) > NUM_LEAVES:
         raise ValueError("more than 32 keys")
+    # Upstream 09fdd36 (#37): every key set starts with ML-DSA-44, so leaf 0
+    # is always (0x0101, 0). IDs are sorted, so it can only be the first.
+    if entries[0][0] != ML_DSA_44:
+        raise ValueError("the first key must be ML-DSA-44 (0x0101); add 0x0101=1")
     return entries
 
 
@@ -294,7 +302,21 @@ def verify_key_file(doc) -> bytes:
 REGISTRY_SEED = b"registry"
 ACCOUNT_LEN = 114
 ACCOUNT_VERSION = 1
-RENT_EXEMPT_MINIMUM_DEFAULT = (128 + ACCOUNT_LEN) * 6960
+def deposit_at(lamports_per_byte: int) -> int:
+    """Rent-exempt minimum for the registry account at the Rent sysvar's
+    rate: (128 + ACCOUNT_LEN) x lamports_per_byte."""
+    return (128 + ACCOUNT_LEN) * lamports_per_byte
+
+
+# Agave's built-in Rent::default() (6960/byte), which Mollusk and a fresh test
+# validator use; the cross-impl vectors' deposit. NOT the network value:
+# clients must read the deposit from the Rent sysvar or
+# getMinimumBalanceForRentExemption (PROTOCOL.md since upstream 456fd02).
+RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT = deposit_at(6960)  # 1,684,320
+RENT_EXEMPT_MINIMUM_DEFAULT = RENT_EXEMPT_MINIMUM_AGAVE_DEFAULT  # old name
+# The mainnet/devnet deposit PROTOCOL.md quotes for 2026-12-11 (2,575/byte).
+# Informational: the rate can change.
+DEPOSIT_MAINNET_2026_12_11 = deposit_at(2575)  # 623,150
 
 _P = 2**255 - 19
 _D = (-121665 * pow(121666, _P - 2, _P)) % _P

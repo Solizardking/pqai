@@ -31,12 +31,12 @@ entrypoint = []
 pinocchio = "0.11.2"
 pinocchio-system = "0.6.1"
 solana-sha256-hasher = { version = "3.1.0", features = ["sha2"] }
-solana-address = { version = "2", features = ["decode"] }
-
-# Off-chain builds (tests, IDE) need a software curve check for
-# `find_program_address`; on SBF it is a syscall.
-[target.'cfg(not(any(target_os = "solana", target_arch = "bpf")))'.dependencies]
-solana-address = { version = "2", features = ["curve25519"] }
+# As upstream since 23c9451 (#61): `derive_program_address` needs the curve
+# check on every target, and the account and instruction data are read
+# zero-copy with wincode.
+solana-address = { version = "2", features = ["decode", "curve25519"] }
+solana-hash = { version = "4", features = ["copy", "wincode"] }
+wincode = { version = "0.6", default-features = false, features = ["derive"] }
 
 [dev-dependencies]
 # The v1 client in this repo: the tests build every instruction with it.
@@ -45,6 +45,9 @@ hex = "0.4"
 mollusk-svm = "0.18"
 serde_json = "1.0.157"
 solana-account = "5"
+solana-address = { version = "2", features = ["atomic"] }
+solana-hash = { version = "4", features = ["copy"] }
+wincode = { version = "0.6", features = ["alloc", "derive"] }
 solana-instruction = "4"
 solana-program-error = "3"
 solana-pubkey = "4"

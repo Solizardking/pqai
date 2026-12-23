@@ -295,7 +295,7 @@
       "registry_hex": "0c14709e662a421461b5e0cdf1e15fd25bcc1a55f92e44740b73d9043a45f080"
     }
   ],
-  "source": "Generated with the official solana-program/pq-key-registry crates (keygen + interface, shallow clone at /workspace/work/pqcompat/official) via RustCryptoBackend. Cross-implementation vectors for v1 clients.",
+  "source": "Generated with the official solana-program/pq-key-registry crates (keygen + interface) via RustCryptoBackend, first at commit eed3366291b2a1dbcf17eb9664efc059a97a437b and regenerated at a1fb25a305e828acde95acdd8f8425756772489f (2026-12-20, clients/keys + interface): every other field byte-identical. The create_with_deposit deposit (1,684,320) is Agave Rent::default(), not the network rate. Cross-implementation vectors for v1 clients.",
   "wallet": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
   "wallet_hex": "ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c",
   "wallet_seed": "0707070707070707070707070707070707070707070707070707070707070707"

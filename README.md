@@ -10,6 +10,10 @@ working repo for answering those questions with code, shared vectors, and reprod
 
 [![checks](https://github.com/Solizardking/pqai/actions/workflows/ci.yml/badge.svg)](https://github.com/Solizardking/pqai/actions/workflows/ci.yml)
 
+## Solana Quantum Readiness Challenges
+
+Follow the [challenge track](challenges/quantum-readiness/README.md) and run the offline preparation report with `python3 scripts/quantum_readiness.py`. Local checks are not official challenge passes.
+
 ## Is your wallet's quantum migration leaving a back door open?
 
 Bitcoin, Solana, Zcash, Ethereum, Tempo and Midnight are all converging on the same
@@ -54,7 +58,7 @@ unchanged so that renaming the project doesn't silently change anyone's keys.
 | [`registry/`](registry/) | Solana-compatible program and interface for PQ key commitments | Stores commitments; does **not** check PQ signatures. Mutations use classical authority signatures. |
 | [`registry/clawd-pq-registry-v1-compat`](registry/clawd-pq-registry-v1-compat) + [`registry/clawd-pq-registry-v1-program`](registry/clawd-pq-registry-v1-program) | Client and on-chain program for the official [Solana PQ Key Registry v1](https://github.com/solana-program/pq-key-registry) format | Byte-compatible with the official crates and program; experimental, unaudited, **not deployed**. Separate from the Clawd-format program above. |
 | [`signatures/`](signatures/) | Host-side SLH-DSA, Falcon/FN-DSA and ML-DSA wrappers | A host verifier is not an on-chain verifier. Exact schemes and encodings matter. |
-| [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | Six upstream proof goals remain open. Model proofs are not proofs of deployed bytes. |
+| [`formal/`](formal/) + [`vectors/`](vectors/) | Lean registry model and common Rust/Python/Lean vectors | The six inherited goals have proof bodies; the [named axiom audit](docs/validation.md#named-lean-axiom-audit) checks their dependencies. Model proofs are not proofs of deployed bytes. |
 | [`src/bitsol_vm.py`](src/bitsol_vm.py) + [`vectors/bitsol-vm-v1.json`](vectors/bitsol-vm-v1.json) | bitSOL VM: canonical cross-chain PQ policy bytecode, commitment, evaluator and exact escape-hatch/liveness lint | Takes already-verified schemes as input; verifies no signature, binds no message, runs on no chain. |
 | [`bitsol-vm/`](bitsol-vm/) | Rust twin of the bitSOL VM: `no_std`, no heap, depth/node-bounded validator, commitment and evaluator, tested against the same vectors as the Python | Reference code. Not deployed to any chain, no signature verification, unaudited. |
 | [`integrations/pqsb`](integrations/pqsb) | Pinned [PQSB](https://github.com/Solizardking/PQSB) research and Bitcoin implementation | Bitcoin introspection/signing-work research, not a completed Solana port. |
