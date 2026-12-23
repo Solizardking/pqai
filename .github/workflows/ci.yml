@@ -107,6 +107,7 @@ jobs:
       - run: cargo test -p clawd-pq-key-registry-interface --release --locked --test vectors --test lean_conformance
         env:
           CLAWD_REQUIRE_LEAN: "1"
+      - run: cargo test -p bitsol-vm --release --locked
 
   lean-model-audit:
     runs-on: ubuntu-24.04
