@@ -57,6 +57,22 @@ POLICIES = [
         ("zcash", 3000000, ["redpallas", "slh-dsa-shake-128s"], True),
         ("midnight", 3000000, ["redpallas", "slh-dsa-shake-128s"], False),
     ]),
+    # Mainnet-anchored schedule used by the v2 poster (docs/brand/bitsol-vm-v2.*).
+    # Appended after the v1 entries so existing vectors and commitments are unchanged.
+    ("hybrid-then-pq-with-recovery-mainnet-anchored",
+     "any(all(before(500000000), sig(ed25519), sig(fn-dsa-512)),"
+     " all(after(500000000), sig(fn-dsa-512)),"
+     " all(after(520000000), sig(slh-dsa-sha2-128s)))", [
+        ("solana", 0, ["ed25519", "fn-dsa-512"], True),
+        ("solana", 499999999, ["ed25519", "fn-dsa-512"], True),
+        ("solana", 499999999, ["fn-dsa-512"], False),
+        ("solana", 499999999, ["ed25519"], False),
+        ("solana", 500000000, ["fn-dsa-512"], True),
+        ("solana", 500000000, ["ed25519"], False),
+        ("solana", 519999999, ["slh-dsa-sha2-128s"], False),
+        ("solana", 520000000, ["slh-dsa-sha2-128s"], True),
+        ("bitcoin", 500000000, ["fn-dsa-512"], True),
+    ]),
 ]
 
 # Each must be rejected by decode().
