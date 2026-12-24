@@ -649,6 +649,7 @@ version = "0.1.0"
 dependencies = [
  "clawd-pq-key-registry-interface",
  "litesvm",
+ "serde_json",
  "solana-account",
  "solana-account-info",
  "solana-address 2.8.0",
