@@ -16,7 +16,15 @@ These are excerpted facts, not execution measurements. Sizes do not establish So
 | Stateful signature | 548–4615 |
 | Stateless signature | 5777 |
 
+Stateful size depends on how deep the signing leaf sits in the tree. 548 bytes is the shallowest leaf only, and each further level adds 16 bytes, plus a wider index field at some depths.
+
 Measure future comparisons under equal workload and equivalent assurance scope. Never treat smaller signatures alone as security or performance superiority.
+
+## Stated limits of the draft
+- The only security property claimed is EUF-CMA, provided the signer manages state as specified.
+- Message binding is weak. A malicious signer can make one signature valid for two messages with about 2^70 SHA-256 compressions. Do not use a signature as proof of a single choice.
+- Comprehensive test vectors are still TODO, and the draft needs them to advance from Draft.
+- The reference implementation is Python, not constant-time and not for production.
 
 ## Project boundaries
 **PQai:** maintain an independent standards and conformance record. The registry records commitments, not signature validity. Do not assign a production scheme identifier, alter existing v1 wire formats, or register a research key as supported.
@@ -29,8 +37,8 @@ Measure future comparisons under equal workload and equivalent assurance scope. 
 1. Verify the pinned specification and license, including draft status and documented size range.
 2. Compare interoperability and resource constraints with standardized ML-DSA and SLH-DSA, explicitly distinguishing estimated from measured results.
 3. Document the engineering assurance requirements for stateful signer storage, recovery, and independent cryptographic review. The draft requires rollback-resistant signer state; ordinary chain storage alone does not meet that requirement.
-4. Identify the minimum scope of a future offline conformance study. Published public vectors and established reviewed implementations only; no original cryptography, key reuse experiments, signing, live transactions, or deployed verifier changes.
-5. Produce a dated evidence matrix with source revisions, reviewer attribution, status and hard limits.
+4. Identify the minimum scope of a future offline conformance study. The study itself is blocked until comprehensive upstream vectors are published. Published public vectors and established reviewed implementations only; no original cryptography, key reuse experiments, signing, live transactions, or deployed verifier changes.
+5. Produce a dated evidence matrix with source revisions, reviewer attribution, status and hard limits. First version: [SHRINCS-EVIDENCE-MATRIX.md](SHRINCS-EVIDENCE-MATRIX.md).
 
 ## Release gates
 Do not enable a signing or verification adapter, custody feature, scheme registration or production deployment based on this document. Future work requires an independently reviewed stable specification, suitable implementations and explicit owner approval. This research does not claim Solana Foundation, Bitcoin developers, or SHRINCS authors endorse the project.
