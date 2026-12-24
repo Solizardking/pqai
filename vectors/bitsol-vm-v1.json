@@ -504,6 +504,150 @@
           ]
         }
       ]
+    },
+    {
+      "name": "hybrid-then-pq-with-recovery-mainnet-anchored",
+      "text": "any(all(before(500000000), sig(ed25519), sig(fn-dsa-512)), all(after(500000000), sig(fn-dsa-512)), all(after(520000000), sig(slh-dsa-sha2-128s)))",
+      "policy_hex": "4253564d0103030203050065cd1d000000000101800101000202060065cd1d000000000101000202060092fe1e00000000011000",
+      "commitment": "ab7d9061368d66e4b39183b001f5f0e1c3b54da268d67a788b5ab8ac5e93bdaa",
+      "cases": [
+        {
+          "chain": "solana",
+          "height": 0,
+          "verified": [
+            "ed25519",
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 499999999,
+          "verified": [
+            "ed25519",
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 499999999,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 499999999,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 500000000,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "solana",
+          "height": 500000000,
+          "verified": [
+            "ed25519"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 519999999,
+          "verified": [
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": false
+        },
+        {
+          "chain": "solana",
+          "height": 520000000,
+          "verified": [
+            "slh-dsa-sha2-128s"
+          ],
+          "authorized": true
+        },
+        {
+          "chain": "bitcoin",
+          "height": 500000000,
+          "verified": [
+            "fn-dsa-512"
+          ],
+          "authorized": true
+        }
+      ],
+      "lint": [
+        {
+          "chain": "bitcoin",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        },
+        {
+          "chain": "solana",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        },
+        {
+          "chain": "zcash",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        },
+        {
+          "chain": "ethereum",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        },
+        {
+          "chain": "tempo",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        },
+        {
+          "chain": "midnight",
+          "classical_only": [],
+          "pq_unreachable": [
+            [
+              0,
+              500000000
+            ]
+          ]
+        }
+      ]
     }
   ],
   "invalid": [
