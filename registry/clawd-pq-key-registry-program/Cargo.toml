@@ -36,6 +36,7 @@ solana-system-interface = { workspace = true, features = ["bincode"] }
 # solana-address is shared: the workspace pin must stay within LiteSVM's range (>=2.7,<2.9).
 [dev-dependencies]
 litesvm = "0.18.3"
+serde_json = { workspace = true }
 solana-address = { workspace = true }
 solana-instruction = { workspace = true, features = ["std"] }
 sv-account = { package = "solana-account", version = "4.3.0" }
