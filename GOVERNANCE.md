@@ -15,7 +15,9 @@ PQai is a small research collaboration maintained by Solizardking.
 - **Licensing.** Root code and original docs are Apache-2.0. Integrated modules
   keep their own licenses and exclusions (see `docs/integrations.md`); nothing
   is copied from a module whose license is unclear.
-- **Security.** See `SECURITY.md`. No bug bounty or response-time guarantee.
+- **Security.** See `SECURITY.md`. No bug bounty or response-time guarantee for
+  vulnerability reports. Formal-verification and replay bounties are run
+  separately on the [Crust bounty board](https://github.com/Solizardking/Crust/blob/main/BOUNTIES.md).
 - **Conduct.** Challenge ideas, not people.
 
 This file may change by pull request.
