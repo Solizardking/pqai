@@ -18,6 +18,13 @@
 
 `BIP:n` below means line n of `bip-0363.md` at that pin. `src/shrincs_sizes.py` (pqai #39, still a draft) was not used.
 
+Kinds of evidence, kept apart:
+
+- **Proof:** only the theorems in `ShrincsState.lean`, about its abstract model. This review adds none.
+- **Exhaustive check:** the leaf positions of two small trees (5 and 16 counters).
+- **Samples:** 12 stateful signatures at chosen depths and one stateless signature, all for one 32-byte message.
+- **Calculation:** the remaining sizes and counts, from formulas.
+
 ## Findings
 
 ### Wrong
@@ -106,24 +113,24 @@ The right-hand column is the relevant one for a syscall without midstate support
 
 P = published, C = calculated, M = measured here.
 
-| | SHRINCS (BIP 363 draft) | ML-DSA-44 | SLH-DSA-SHA2-128s |
-| --- | --- | --- | --- |
-| Public key | 48 B (P, M) | 1,312 B (P) | 32 B (P) |
-| Secret key | 82 B, plus the counter (P) | 2,560 B, or a 32 B seed (P) | 64 B (C, 4n) |
-| Signature | 548–4,615 B stateful, 5,777 B stateless (P, C, M) | 2,420 B (P) | 7,856 B (P, C) |
-| NIST category | targets 1 (P) | 2 (P) | 1 (P) |
-| Status | Draft BIP, not a NIST standard | FIPS 204, final, 2024-08-13 | FIPS 205, final, 2024-08-13 |
-| Signer state | Counter for the stateful path, none for the stateless path (P) | None in the algorithm interface (our reading; FIPS 204 has no explicit statement) | None (P) |
-| Signatures per key | Stateful: 256 for an unbalanced tree of depth 255, up to 2^32 balanced. Stateless: 2^40 (P) | No limit stated | 2^64 (P) |
-| After a seed restore | Stateless signatures only (P) | Same key, full use (P) | Same key, full use, if the private key or its seeds are kept (P) |
+| | SHRINCS (BIP 363 draft) | ML-DSA-44 | SLH-DSA-SHA2-128s | Source |
+| --- | --- | --- | --- | --- |
+| Public key | 48 B (P, M) | 1,312 B (P) | 32 B (P) | BIP:87; 204 Table 2; 205 Table 2 |
+| Secret key | 82 B, plus the counter (P) | 2,560 B, or a 32 B seed (P) | 64 B (C, 4n) | BIP:3077; 204 Table 2, p. 16; 205 p. 9 |
+| Signature | 548–4,615 B stateful, 5,777 B stateless (P, C, M) | 2,420 B (P) | 7,856 B (P, C) | BIP:88–89; 204 Table 2; 205 Table 2 |
+| NIST category | targets 1 (P) | 2 (P) | 1 (P) | BIP:24; 204 p. 15; 205 Table 2 |
+| Status | Draft BIP, not a NIST standard (P) | FIPS 204, final, 2024-08-13 (P) | FIPS 205, final, 2024-08-13 (P) | BIP:11–13; FIPS covers |
+| Signer state | Counter for the stateful path, none for the stateless path (P) | None in the algorithm interface (our reading; FIPS 204 has no explicit statement) | None (P) | BIP:58, 65; 205 p. 7 |
+| Signatures per key | Stateful: 256 for an unbalanced tree of depth 255, up to 2^32 balanced. Stateless: 2^40 (P) | No limit stated | 2^64 (P) | BIP:67, 140, 363–364; 205 p. 43 |
+| Recovery from a seed | Stateless signatures only (P) | Same key, full use (P) | Same key, full use, if the private key or its seeds are kept (P) | BIP:311, 3042; 204 pp. 12, 22; 205 p. 9 |
 
-Sources: BIP:11–13, 24, 67, 87–89, 140, 311, 362–364, 3042, 3077. FIPS 204 pp. 12, 15, 16, 22 and Table 2. FIPS 205 pp. 7, 9, 43 and Table 2.
+204 = FIPS 204, 205 = FIPS 205.
 
 The numbers are not like for like:
 
 - 548 bytes needs safe signer state. After a restore the figure is 5,777 bytes, which is more than twice ML-DSA-44.
 - ML-DSA-44 targets a higher category than the other two.
-- A smaller signing budget gives smaller signatures: 2^40 against 2^64. NIST's draft [SP 800-230](https://csrc.nist.gov/pubs/sp/800/230/ipd) (April 2026) goes to 2^24, with 3,856-byte signatures in category 1.
+- A smaller signing budget gives smaller signatures: 2^40 against 2^64. NIST's draft [SP 800-230](https://csrc.nist.gov/pubs/sp/800/230/ipd) (April 2026) goes to 2^24, with 3,856-byte signatures in category 1 (P, Table 1).
 - The SHRINCS draft claims EUF-CMA only (BIP:183–184). FIPS 204 describes ML-DSA as designed for the stronger SUF-CMA (p. 9).
 
 NIST lists potential corrections for FIPS 204 (last updated 2026-07-31). None changes the values above.
@@ -160,8 +167,16 @@ get bunker Solizardking/bunker-mode 328bbf6778292c19633c835ad1e6259cd4a9ff53
 get crust Solizardking/Crust 9582b20b601ef917eee1964c1d6b2b353d72ed35
 sha256sum bips/bip-0363.md bips/bip-0363/impl/shrincs.py bips/bip-0363/docs/state.md \
   pqai/docs/SHRINCS-*.md bunker/docs/SHRINCS-*.md crust/ShrincsState.lean
-python3 "$P/scripts/shrincs_review.py" bips/bip-0363/impl/shrincs.py
+python3 "$P/scripts/shrincs_review.py" bips/bip-0363/impl/shrincs.py | tee out.txt
+sha256sum "$P/scripts/shrincs_review.py" out.txt
 lean +leanprover/lean4:v4.36.0 crust/ShrincsState.lean
+```
+
+Expected hashes of the script and its output:
+
+```
+27a3d70a51af8ad17c4936dacc428714af607b62ee8fb0432ccf95ab04707174  shrincs_review.py
+18cc68db7c173a026e68aeac77b476d5321c698818d54cd058a59393196bb5a6  out.txt
 ```
 
 The public vectors in F4 (about 4 minutes, third-party code), from the same temporary folder:
