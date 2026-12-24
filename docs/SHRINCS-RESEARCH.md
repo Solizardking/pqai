@@ -43,3 +43,14 @@ Do not enable a signing or verification adapter, custody feature, scheme registr
 - [Bunker Mode](https://github.com/Solizardking/bunker-mode)
 
 Original documentation only. No third-party source code or cryptographic implementation copied.
+
+
+## Repository capability inventory (December 24)
+- PQai [signature wrapper](https://github.com/Solizardking/pqai/blob/4b21567b00151d40d66ba5a6076554f692f14fe7/signatures/README.md) uses maintained SLH-DSA-SHA2/SHAKE-128s, FN-DSA draft and ML-DSA-44 libraries. This establishes existing standardized hash-based wrappers, not FXMSS or SHRINCS support. [Scheme registry](https://github.com/Solizardking/pqai/blob/4b21567b00151d40d66ba5a6076554f692f14fe7/registry/clawd-pq-key-registry-interface/src/scheme.rs) reserves XMSS/LMS; they are not implemented or registrable. A research-only source and evidence directory can hold the pinned profile and references to public vectors. Do not implement new primitives here.
+- The [official-v1 compatibility matrix](https://github.com/Solizardking/pqai/blob/4b21567b00151d40d66ba5a6076554f692f14fe7/docs/PQ-REGISTRY-V1-COMPAT.md) describes a different scheme namespace from the CLAWD legacy interface. The latter defines ML-DSA-44 as 0x0020; it does not currently define ML-DSA-65 at 0x0021. Official v1 uses 0x0101–0x0103 for ML-DSA. Do not allocate an ID based on a reserved range or assume cross-format interoperability. Use a draft-version text label in research metadata only.
+- Bunker Mode's fixed three-slot design and existing derivation do not establish safe stateful backup/restore. Review rollback resistance, durable state custody, recovery behavior and independent device guarantees; an old backup must not silently restore signing eligibility. Keep the research mode disabled and do not modify seed derivation or the vault policy.
+- Crust's intended specification-first work should establish clearly scoped abstract lifecycle properties with a kernel-checked checker where supported, using fictional event records rather than signature generation. Verification claims need pinned toolchains, explicit assumptions, separate fixtures and independent statement review. No proof is asserted by this document.
+- A commitment-only registry record is distinct from actual authorization. A future verification tier would require separate protocol and resource review; do not describe it as implemented or silently adapt the current registry. Compare signature byte lengths and the applicable transaction format separately from measured end-to-end cost. Reference the network-specific size-limit documentation rather than assuming the legacy 1,232-byte limit applies universally.
+
+### Acceptance boundary
+The research owner may accept a dated compatibility inventory, a standards review and a scoped abstract model/evidence report. No new scheme ID, production registration, transaction staging or cryptographic implementation is part of this milestone.
