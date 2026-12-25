@@ -26,6 +26,25 @@ Measure future comparisons under equal workload and equivalent assurance scope. 
 - Comprehensive test vectors are still TODO, and the draft needs them to advance from Draft.
 - The reference implementation is Python, not constant-time and not for production.
 
+## Checked against the pinned draft (December 24, 2026)
+
+This covers step 1 of the review below. It was an AI-assisted source check, not an independent cryptographic review, so the independent review stays open.
+
+- The pinned file has SHA-256 `23cbc91d65e6e42c0313cf5f304dd85a869c4a985e6213a3f74c7eb6984e5e1b`. Its header gives status Draft, version 0.2.0, assigned 2026-12-15 and license CC0-1.0 OR MIT. It calls its security proof work in progress and its stateless parameter set non-standard, as stated above.
+- All four published sizes follow from the draft's own parameters. `python3 src/shrincs_sizes.py` recomputes them without implementing the scheme, and `tests/test_shrincs_sizes.py` checks them.
+
+### What the sizes mean for Solana
+
+| Signature | Bytes | Within the 1,232-byte packet | Within the 4,096-byte v1 transaction |
+| --- | ---: | --- | --- |
+| Smallest stateful | 548 | Yes | Yes |
+| Largest stateful | 4615 | No | No |
+| Stateless | 5777 | No | No |
+
+These compare the signature alone. Counting only the 48-byte public key as well, a stateful signature fits up to leaf depth 40 in a packet and 219 in a v1 transaction. Accounts, the blockhash and the Ed25519 fee-payer signature lower both figures.
+
+**The recovery path is the one that does not fit.** The draft says an implementation MUST refuse stateful signing when its counter is lost, corrupted or uncertain, and that a key restored from its seed signs with the stateless component. On Solana that 5,777-byte signature cannot travel in a single transaction of either size. A design that budgets only for the small stateful signature therefore has no single-transaction recovery. Splitting the signature across transactions would need its own protocol and resource review, and is not proposed here.
+
 ## Project boundaries
 **PQai:** maintain an independent standards and conformance record. The registry records commitments, not signature validity. Do not assign a production scheme identifier, alter existing v1 wire formats, or register a research key as supported.
 
