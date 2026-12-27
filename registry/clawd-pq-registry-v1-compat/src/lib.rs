@@ -43,6 +43,7 @@ pub mod lock;
 pub mod merkle;
 pub mod scheme;
 pub mod state;
+pub mod reference_layout;
 pub mod tree;
 
 mod fixtures;
