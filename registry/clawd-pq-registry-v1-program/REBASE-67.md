@@ -13,4 +13,4 @@ Source: [upstream PR #67](https://github.com/solana-program/pq-key-registry/pull
 
 ## Current result
 
-This PR is a documentation compatibility hold and migration plan, not an implementation of #67. No new library, network call, signing, deployment or tests are claimed.
+The pinned upstream merge tree's `interface/src/state.rs` is the authoritative reference: 74 bytes, not the 82 described in the earlier PR narrative. The older pinned port has 114 bytes; both share version byte 1. This PR adds a read-only metadata classifier that requires an explicit recognized reference pin and checks only version and length. Rust 1.100.1 standalone metadata tests passed (3/3). No account decoder, transaction builder, lifecycle authorization implementation, full-crate test, migration, or deployment claim. Existing legacy behavior and program bytes remain unchanged.
