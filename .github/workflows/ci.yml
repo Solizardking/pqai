@@ -26,6 +26,7 @@ jobs:
       - run: python3 scripts/check_evidence.py
       - run: python3 src/bitsol_vm.py demo
       - run: python3 src/pqai_budget.py
+      - run: python3 src/shrincs_sizes.py
       - name: Quantum readiness offline report
         run: python3 scripts/quantum_readiness.py
 
