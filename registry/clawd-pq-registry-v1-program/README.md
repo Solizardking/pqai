@@ -1,5 +1,7 @@
 # clawd-pq-registry-v1-program (EXPERIMENTAL, UNAUDITED)
 
+> **Compatibility hold (2026-12-26):** The implementation and receipts below remain pinned to historical upstream `a1fb25a`. Upstream [PR #67](https://github.com/solana-program/pq-key-registry/pull/67) changed Update/Close authorization and the registry layout; it was merged at `c9fedb9979a0d928b78c2cc9db03fadb90734958`. This port does **not** yet implement that revision. Do not use its legacy instruction builders or account decoder for the newer protocol or for real assets. The separate Clawd-format deployment remains unchanged. See [compatibility upgrade plan](REBASE-67.md).
+
 On-chain program for the **Solana PQ Key Registry v1** protocol
 (`solana-program/pq-key-registry`, `docs/PROTOCOL.md`, frozen v1). It binds a
 wallet to a 32-byte Merkle root over post-quantum public keys and is
